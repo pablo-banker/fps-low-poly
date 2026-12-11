@@ -34,6 +34,9 @@ extends Node
 @export var drop_upward_speed: float = 0.2
 @export var drop_spin: float = 2.0
 
+@export_category("Spawn Protection")
+
+@export_flags_3d_physics var spawn_obstacle_mask: int = 1
 
 # ==================================================
 # INTERNAL STATE
@@ -54,13 +57,17 @@ var cached_world_scene: PackedScene
 var is_holding_throw: bool = false
 var throw_aim_point_passed: bool = false
 
+var _pending_release: bool = false
+var _pending_release_transform: Transform3D
+var _finish_after_release: bool = false
+
 
 # ==================================================
 # INITIALIZATION
 # ==================================================
 
 func _ready() -> void:
-	set_process(false)
+	set_physics_process(false)
 
 	initialize.call_deferred()
 
@@ -94,20 +101,42 @@ func initialize() -> void:
 		on_equipment_changed
 	)
 
-	set_process(true)
+	set_physics_process(true)
 
 
 # ==================================================
 # INPUT
 # ==================================================
 
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if view_model.is_switching:
 		cancel_throw()
 		return
 
 	if player.is_dead:
 		cancel_throw()
+		return
+
+	# Process the queued animation release.
+
+	if _pending_release:
+
+		var release_transform := (
+			_pending_release_transform
+		)
+
+		var should_finish := _finish_after_release
+
+		_pending_release = false
+		_finish_after_release = false
+
+		release_throw(release_transform)
+
+		if should_finish and is_throwing:
+			finish_throw.call_deferred(
+				throw_animation
+			)
+
 		return
 
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -118,7 +147,9 @@ func _process(_delta: float) -> void:
 	if is_throwing:
 
 		if is_holding_throw:
-			if not Input.is_action_pressed(throw_action):
+			if not Input.is_action_pressed(
+				throw_action
+			):
 				resume_throw()
 
 		return
@@ -135,7 +166,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed(throw_action):
 		if can_throw():
 			start_throw()
-				
+			
 # ==================================================
 # VALIDATION
 # ==================================================
@@ -179,6 +210,9 @@ func can_throw() -> bool:
 		return false
 
 	return true
+	
+	
+	
 
 func can_drop() -> bool:
 	if player.is_dead:
@@ -264,6 +298,122 @@ func start_throw() -> void:
 		0.0
 	)
 
+func release_throw(
+	desired_transform: Transform3D
+) -> void:
+
+	if not is_throwing:
+		return
+
+	if item_released or is_holding_throw:
+		return
+
+	if player.is_dead or view_model.is_switching:
+		return
+
+	if throwing_item == null:
+		return
+
+	if throwing_item.data == null:
+		return
+
+	if view_model.equipped_item != throwing_item:
+		return
+
+	if inventory.get_item(throwing_slot) != throwing_item:
+		return
+
+	if cached_world_scene == null:
+		return
+
+	var world := get_tree().current_scene
+
+	if not is_instance_valid(world):
+		return
+
+	var instance := cached_world_scene.instantiate()
+
+	var body := instance as RigidBody3D
+
+	if body == null:
+		instance.free()
+		return
+
+	# Validate the spawn position.
+
+	var result: Variant = get_safe_spawn_transform(
+		body,
+		throwing_item.data,
+		desired_transform
+	)
+
+	# No safe position found.
+
+	if result == null:
+
+		body.free()
+
+		view_model.apply_idle_pose()
+
+		cancel_throw()
+
+		return
+
+	var spawn_transform: Transform3D = result
+
+	# Configure the physical item.
+
+	var pickup := instance as ItemPickup
+
+	if pickup != null:
+		pickup.item_data = throwing_item.data
+		pickup.interaction_enabled = false
+
+	world.add_child(body)
+
+	body.global_transform = spawn_transform
+
+	body.add_collision_exception_with(player)
+
+	body.continuous_cd = true
+	body.freeze = false
+	body.sleeping = false
+
+	# Apply throw physics.
+
+	apply_throw_velocity(body)
+
+	# Enable impact damage.
+
+	var impact_component := body.get_node_or_null(
+		"ImpactComponent"
+	) as ItemImpactComponent
+
+	if is_instance_valid(impact_component):
+		impact_component.arm_throw(player)
+
+	# Play throw audio.
+
+	ItemAudio.play_local(
+		player,
+		throwing_item.data.throw_sound
+	)
+
+	# Release the visual item.
+
+	item_released = true
+
+	view_model.release_item_visual()
+
+	inventory.remove_item(throwing_slot)
+
+	# Cooldowns.
+
+	start_collision_cooldown(body)
+
+	if pickup != null:
+		start_pickup_cooldown(pickup)
+
 func drop_item() -> void:
 	if not can_drop():
 		return
@@ -303,11 +453,17 @@ func drop_item() -> void:
 
 	# Capture the current item transform.
 
-	var spawn_transform := model.global_transform
-
-	spawn_transform.basis = (
-		spawn_transform.basis.orthonormalized()
+	var result: Variant = get_safe_spawn_transform(
+		body,
+		item.data,
+		model.global_transform
 	)
+
+	if result == null:
+		body.free()
+		return
+
+	var spawn_transform: Transform3D = result
 
 	# Spawn the physical item.
 
@@ -359,13 +515,13 @@ func drop_item() -> void:
 # ==================================================
 
 func on_item_throw_requested() -> void:
-	if is_holding_throw:
-		return
-	
 	if not is_throwing:
 		return
 
-	if item_released:
+	if item_released or is_holding_throw:
+		return
+
+	if _pending_release:
 		return
 
 	if player.is_dead or view_model.is_switching:
@@ -377,84 +533,15 @@ func on_item_throw_requested() -> void:
 	if inventory.get_item(throwing_slot) != throwing_item:
 		return
 
-	if cached_world_scene == null:
-		return
-
 	var model := view_model.get_item_model()
 
 	if not is_instance_valid(model):
 		return
 
-	var world := get_tree().current_scene
+	_pending_release_transform = model.global_transform
 
-	if not is_instance_valid(world):
-		return
-
-	# Capture the item's release transform.
-
-	var spawn_transform := model.global_transform
-
-	spawn_transform.basis = (
-		spawn_transform.basis.orthonormalized()
-	)
-
-	# Create the physical item.
-
-	var instance := cached_world_scene.instantiate()
-	var body := instance as RigidBody3D
-
-	if body == null:
-		instance.free()
-
-		push_warning(
-			"GrabComponent: World scene must be RigidBody3D."
-		)
-
-		return
-
-	var pickup := instance as ItemPickup
-
-	if pickup != null:
-		pickup.item_data = throwing_item.data
-		pickup.interaction_enabled = false
-
-	world.add_child(body)
-
-	body.global_transform = spawn_transform
-
-	body.add_collision_exception_with(player)
-
-	body.continuous_cd = true
-	body.freeze = false
-	body.sleeping = false
-
-	apply_throw_velocity(body)
+	_pending_release = true
 	
-	var impact_component := body.get_node_or_null(
-		"ImpactComponent"
-	) as ItemImpactComponent
-
-	if is_instance_valid(impact_component):
-		impact_component.arm_throw(player)
-	
-	ItemAudio.play_local(
-		player,
-		throwing_item.data.throw_sound
-	)
-
-	# Release the visual item.
-
-	item_released = true
-
-	view_model.release_item_visual()
-
-	inventory.remove_item(throwing_slot)
-
-	start_collision_cooldown(body)
-
-	if pickup != null:
-		start_pickup_cooldown(pickup)
-
 # ==================================================
 # THROW AIM
 # ==================================================
@@ -598,6 +685,10 @@ func finish_throw(animation_name: StringName) -> void:
 
 	if animation_name != throw_animation:
 		return
+		
+	if _pending_release:
+		_finish_after_release = true
+		return
 
 	if view_model.is_switching:
 		cancel_throw()
@@ -675,3 +766,26 @@ func cancel_throw() -> void:
 
 	weapon_holder.is_item_throwing = false
 	weapon_holder.is_item_aiming = false
+	
+	_pending_release = false
+	_finish_after_release = false
+	_pending_release_transform = Transform3D.IDENTITY
+
+
+# ==================================================
+# SPAWN PROTECTION
+# ==================================================
+
+func get_safe_spawn_transform(
+	body: RigidBody3D,
+	data: ItemData,
+	desired_transform: Transform3D
+) -> Variant:
+
+	return ItemSpawnValidator.resolve(
+		camera,
+		player,
+		desired_transform,
+		data.spawn_clearance_radius,
+		body.collision_mask | spawn_obstacle_mask
+	)

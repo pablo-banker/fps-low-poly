@@ -32,6 +32,20 @@ extends Resource
 
 
 # ==================================================
+# IMPACT DAMAGE
+# ==================================================
+
+@export_category("Impact Damage")
+
+@export var impact_damage_enabled: bool = true
+@export var impact_min_damage: int = 5
+@export var impact_max_damage: int = 25
+
+@export var impact_damage_min_speed: float = 4.0
+@export var impact_damage_max_speed: float = 12.0
+
+
+# ==================================================
 # DESTRUCTION
 # ==================================================
 
@@ -47,6 +61,15 @@ extends Resource
 @export var fragment_spin: float = 8.0
 
 # ==================================================
+# SPAWN PROTECTION
+# ==================================================
+
+@export_category("Spawn Protection")
+
+@export_range(0.01, 1.0, 0.01)
+var spawn_clearance_radius: float = 0.15
+
+# ==================================================
 # AUDIO
 # ==================================================
 
@@ -60,13 +83,3 @@ extends Resource
 
 @export var impact_min_speed: float = 1.5
 @export var impact_sound_cooldown: float = 0.15
-
-
-@export_category("Impact Damage")
-
-@export var impact_damage_enabled: bool = true
-@export var impact_min_damage: int = 5
-@export var impact_max_damage: int = 25
-
-@export var impact_damage_min_speed: float = 4.0
-@export var impact_damage_max_speed: float = 12.0

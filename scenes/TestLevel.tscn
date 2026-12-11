@@ -26,18 +26,13 @@ environment = SubResource("Environment_dojpo")
 transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 7.087406, 0)
 shadow_enabled = true
 
-[node name="Floor" type="CSGBox3D" parent="." unique_id=2064336006]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.098579764, -0.041888237, -0.043676257)
-visible = false
-use_collision = true
-size = Vector3(30, 0.2, 30)
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1188538539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
 
-[node name="Floor2" type="StaticBody3D" parent="." unique_id=1188538539]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2" unique_id=1300429992]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1300429992]
 mesh = SubResource("BoxMesh_df0lk")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2" unique_id=1403464544]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1403464544]
 shape = SubResource("BoxShape3D_i6x8u")
 
 [node name="Walls" type="Node3D" parent="." unique_id=1332972728]
@@ -80,12 +75,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7862177, 0.1, -7.4140644)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.724335, 0.1, 3.686225)
 
 [node name="Interactable" type="Node3D" parent="." unique_id=1041189265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105728865, 0)
 
 [node name="Bottle" parent="Interactable" unique_id=472402023 instance=ExtResource("2_df0lk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.883072, 0.07344502, 4.579786)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.883, 0, 4.58)
 
 [node name="Bottle2" parent="Interactable" unique_id=1082005388 instance=ExtResource("2_df0lk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4819183, 0.07700014, 2.9577246)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.482, 0, 2.958)
 
 [node name="Player" parent="." unique_id=1723173031 instance=ExtResource("1_dojpo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 5)
