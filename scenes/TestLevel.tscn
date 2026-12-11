@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://bjns22nrx28i1"]
+
+[ext_resource type="PackedScene" uid="uid://dwqihf4j8jlbj" path="res://scenes/character/enemy.tscn" id="1_1fpmp"]
+[ext_resource type="PackedScene" uid="uid://j4bwq00gcb4y" path="res://scenes/character/player.tscn" id="1_dojpo"]
+[ext_resource type="PackedScene" uid="uid://isdljatdugfd" path="res://scenes/items/bottle/bottle.tscn" id="2_df0lk"]
+
+[sub_resource type="Environment" id="Environment_dojpo"]
+background_mode = 1
+background_color = Color(0.3254902, 0.3254902, 0.3254902, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_df0lk"]
+size = Vector3(30, 0.5, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i6x8u"]
+size = Vector3(30, 0.6, 30)
+
+[node name="TestLevel" type="Node3D" unique_id=1763775107]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=873382428]
+environment = SubResource("Environment_dojpo")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=935823759]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 7.087406, 0)
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=2064336006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.098579764, -0.041888237, -0.043676257)
+visible = false
+use_collision = true
+size = Vector3(30, 0.2, 30)
+
+[node name="Floor2" type="StaticBody3D" parent="." unique_id=1188538539]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2" unique_id=1300429992]
+mesh = SubResource("BoxMesh_df0lk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2" unique_id=1403464544]
+shape = SubResource("BoxShape3D_i6x8u")
+
+[node name="Walls" type="Node3D" parent="." unique_id=1332972728]
+
+[node name="Wall01" type="CSGBox3D" parent="Walls" unique_id=498228698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -15)
+use_collision = true
+size = Vector3(30, 4, 0.2)
+
+[node name="Wall02" type="CSGBox3D" parent="Walls" unique_id=915767006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 15)
+use_collision = true
+size = Vector3(30, 4, 0.2)
+
+[node name="Wall03" type="CSGBox3D" parent="Walls" unique_id=678501861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2, 0)
+use_collision = true
+size = Vector3(0.2, 4, 30)
+
+[node name="Wall04" type="CSGBox3D" parent="Walls" unique_id=1869971038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2, 0)
+use_collision = true
+size = Vector3(0.2, 4, 30)
+
+[node name="Enemies" type="Node3D" parent="." unique_id=703152607]
+
+[node name="Enemy" parent="Enemies" unique_id=81947372 instance=ExtResource("1_1fpmp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.883708, 0.1, -4.7065306)
+
+[node name="Enemy2" parent="Enemies" unique_id=1891129189 instance=ExtResource("1_1fpmp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7616863, 0.1, -9.987452)
+
+[node name="Enemy3" parent="Enemies" unique_id=1748889286 instance=ExtResource("1_1fpmp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8488035, 0.1, -5.9503355)
+
+[node name="Enemy4" parent="Enemies" unique_id=1683913002 instance=ExtResource("1_1fpmp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7862177, 0.1, -7.4140644)
+
+[node name="Enemy5" parent="Enemies" unique_id=1992351501 instance=ExtResource("1_1fpmp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.724335, 0.1, 3.686225)
+
+[node name="Interactable" type="Node3D" parent="." unique_id=1041189265]
+
+[node name="Bottle" parent="Interactable" unique_id=472402023 instance=ExtResource("2_df0lk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.883072, 0.07344502, 4.579786)
+
+[node name="Bottle2" parent="Interactable" unique_id=1082005388 instance=ExtResource("2_df0lk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4819183, 0.07700014, 2.9577246)
+
+[node name="Player" parent="." unique_id=1723173031 instance=ExtResource("1_dojpo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 5)

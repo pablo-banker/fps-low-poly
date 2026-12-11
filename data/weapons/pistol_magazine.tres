@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Magazine" format=3 uid="uid://bp6w7yhiqd3r1"]
+
+[ext_resource type="Script" uid="uid://clxjs3gmupp6m" path="res://scripts/magazines/magazine.gd" id="1_b06mr"]
+
+[resource]
+script = ExtResource("1_b06mr")
+metadata/_custom_type_script = "uid://clxjs3gmupp6m"

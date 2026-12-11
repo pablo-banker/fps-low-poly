@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bfso4pqyl2vgp"]
+
+[ext_resource type="PackedScene" uid="uid://boe441xxx28n7" path="res://ui/weapon_slots/weapon_slot.tscn" id="1_raqxg"]
+[ext_resource type="Texture2D" uid="uid://dp2ii78bg8rjn" path="res://assets/textures/icons/punch.png" id="2_r7i0h"]
+
+[node name="PunchSlot" unique_id=392694341 instance=ExtResource("1_raqxg")]
+
+[node name="Number" parent="Content/Panel" parent_id_path=PackedInt32Array(312378716) index="0" unique_id=1565998668]
+text = "3"
+typeface_source = 2
+
+[node name="Texture" parent="Content/Icon" parent_id_path=PackedInt32Array(397295793) index="0" unique_id=295065711]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -47.15056
+offset_top = -38.932983
+offset_right = 23.150558
+offset_bottom = 38.932983
+texture = ExtResource("2_r7i0h")

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bxjrofe8j2ym"]
+
+[ext_resource type="PackedScene" uid="uid://c8cwm0ejtjxv" path="res://ui/weapon_slots/colt_slot.tscn" id="1_bwd0n"]
+[ext_resource type="Script" uid="uid://btu72la5mjnr1" path="res://ui/weapon_slots/weapons_slots.gd" id="1_ss6fk"]
+[ext_resource type="PackedScene" uid="uid://bdhsg7q3ccil2" path="res://ui/weapon_slots/pistol_slot.tscn" id="2_ss6fk"]
+[ext_resource type="PackedScene" uid="uid://bfso4pqyl2vgp" path="res://ui/weapon_slots/punch_slot.tscn" id="3_j0vdg"]
+
+[node name="WeaponsSlots" type="VBoxContainer" unique_id=1135930403]
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/separation = 30
+script = ExtResource("1_ss6fk")
+
+[node name="ColtSlot" parent="." unique_id=392694341 instance=ExtResource("1_bwd0n")]
+layout_mode = 2
+
+[node name="PistolSlot" parent="." unique_id=308359772 instance=ExtResource("2_ss6fk")]
+layout_mode = 2
+
+[node name="PunchSlot" parent="." unique_id=367701801 instance=ExtResource("3_j0vdg")]
+layout_mode = 2

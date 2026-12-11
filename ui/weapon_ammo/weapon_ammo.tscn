@@ -1,0 +1,288 @@
+[gd_scene format=3 uid="uid://dp3m0id0j5qp2"]
+
+[ext_resource type="Script" uid="uid://dgahcg6i2r7s" path="res://ui/weapon_ammo/weapon_ammo.gd" id="1_6av38"]
+[ext_resource type="PackedScene" uid="uid://dvoraertpo83" path="res://ui/weapon_ammo/magazine_indicator.tscn" id="2_df1al"]
+[ext_resource type="Script" uid="uid://4dciq3uq3q1c" path="res://ui/theme/resources/themed_style_box_flat.gd" id="3_df1al"]
+[ext_resource type="Script" uid="uid://cv6v3mjyd07ns" path="res://ui/theme/controls/themed_label.gd" id="5_c0a3x"]
+[ext_resource type="Texture2D" uid="uid://bww001fg5j4vy" path="res://assets/textures/icons/pistol.png" id="6_7vug7"]
+[ext_resource type="Script" uid="uid://c2ouco5udjtkg" path="res://ui/theme/controls/themed_texture_rect.gd" id="6_c0a3x"]
+[ext_resource type="Texture2D" uid="uid://ckf6ibh6m447b" path="res://assets/textures/icons/colt.png" id="7_kist1"]
+[ext_resource type="Texture2D" uid="uid://dp2ii78bg8rjn" path="res://assets/textures/icons/punch.png" id="9_yqprw"]
+[ext_resource type="FontFile" uid="uid://1aeolef8w0js" path="res://assets/font/Rajdhani/Rajdhani-Bold.ttf" id="10_4owd6"]
+[ext_resource type="FontFile" uid="uid://krrpcrk4uqah" path="res://assets/font/Rajdhani/Rajdhani-SemiBold.ttf" id="11_fxfvj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6av38"]
+bg_color = Color(0.10980392, 0.13725491, 0.16862746, 0.8)
+skew = Vector2(0.2, 0)
+border_color = Color(0.1882353, 0.21960784, 0.25882354, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+script = ExtResource("3_df1al")
+background_alpha = 0.8
+metadata/_custom_type_script = "uid://4dciq3uq3q1c"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pp4qh"]
+bg_color = Color(0.10980392, 0.13725491, 0.16862746, 1)
+draw_center = false
+skew = Vector2(0.2, 0)
+border_width_left = 6
+border_width_bottom = 6
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+script = ExtResource("3_df1al")
+border_source = 0
+metadata/_custom_type_script = "uid://4dciq3uq3q1c"
+
+[sub_resource type="Gradient" id="Gradient_w40b0"]
+offsets = PackedFloat32Array(0.3735119, 0.84375)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hb3dw"]
+gradient = SubResource("Gradient_w40b0")
+width = 40
+height = 46
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_pp4qh"]
+offsets = PackedFloat32Array(0, 0.5833333, 0.84375)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pp4qh"]
+gradient = SubResource("Gradient_pp4qh")
+width = 389
+height = 46
+
+[node name="WeaponAmmo" type="Control" unique_id=721458348]
+custom_minimum_size = Vector2(400, 170)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -132.0
+offset_right = 150.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_6av38")
+magazine_indicator_scene = ExtResource("2_df1al")
+
+[node name="Bg" type="Panel" parent="." unique_id=332843653]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6av38")
+
+[node name="Border" type="Panel" parent="." unique_id=922179134]
+clip_children = 1
+custom_minimum_size = Vector2(400, 160)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -201.0
+offset_top = -160.0
+offset_right = 199.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pp4qh")
+
+[node name="Side" type="TextureRect" parent="Border" unique_id=670807359]
+self_modulate = Color(0.19607843, 0.8901961, 0.41568628, 1)
+layout_mode = 0
+offset_left = -13.0
+offset_top = 96.0
+offset_right = 10.5
+offset_bottom = 161.0
+texture = SubResource("GradientTexture2D_hb3dw")
+expand_mode = 1
+script = ExtResource("6_c0a3x")
+color_source = 1
+metadata/_custom_type_script = "uid://c2ouco5udjtkg"
+
+[node name="Bottom" type="TextureRect" parent="Border" unique_id=1922347512]
+self_modulate = Color(0.19607843, 0.8901961, 0.41568628, 1)
+layout_mode = 0
+offset_left = -17.0
+offset_top = 150.0
+offset_right = 372.0
+offset_bottom = 161.0
+texture = SubResource("GradientTexture2D_pp4qh")
+expand_mode = 1
+script = ExtResource("6_c0a3x")
+color_source = 1
+metadata/_custom_type_script = "uid://c2ouco5udjtkg"
+
+[node name="Container" type="VBoxContainer" parent="." unique_id=1578193544]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -177.0
+offset_top = -67.5
+offset_right = 173.0
+offset_bottom = 59.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Container" unique_id=2105349442]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Name" type="Label" parent="Container/Header" unique_id=951307302]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("11_fxfvj")
+theme_override_font_sizes/font_size = 28
+text = "Glock"
+uppercase = true
+script = ExtResource("5_c0a3x")
+typeface_source = 3
+metadata/_custom_type_script = "uid://cv6v3mjyd07ns"
+
+[node name="Icons" type="Control" parent="Container/Header" unique_id=518848381]
+modulate = Color(1, 1, 1, 0.5)
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Colt" type="TextureRect" parent="Container/Header/Icons" unique_id=588357267]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -49.0
+offset_right = 52.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_kist1")
+expand_mode = 1
+script = ExtResource("6_c0a3x")
+metadata/_custom_type_script = "uid://c2ouco5udjtkg"
+
+[node name="Pistol" type="TextureRect" parent="Container/Header/Icons" unique_id=1087572174]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 6.9375
+offset_top = -23.0625
+offset_right = 53.0625
+offset_bottom = 23.0625
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_7vug7")
+expand_mode = 1
+flip_h = true
+script = ExtResource("6_c0a3x")
+metadata/_custom_type_script = "uid://c2ouco5udjtkg"
+
+[node name="Punch" type="TextureRect" parent="Container/Header/Icons" unique_id=1827945583]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 15.46875
+offset_top = -20.53125
+offset_right = 54.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_yqprw")
+expand_mode = 1
+script = ExtResource("6_c0a3x")
+metadata/_custom_type_script = "uid://c2ouco5udjtkg"
+
+[node name="Footer" type="HBoxContainer" parent="Container" unique_id=1156687023]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Ammo" type="Control" parent="Container/Footer" unique_id=993623800]
+custom_minimum_size = Vector2(154, 80)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="CurrentAmmo" type="Label" parent="Container/Footer/Ammo" unique_id=760118938]
+layout_mode = 0
+offset_top = -15.0
+offset_right = 77.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("10_4owd6")
+theme_override_font_sizes/font_size = 88
+text = "14"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("5_c0a3x")
+typeface_source = 4
+metadata/_custom_type_script = "uid://cv6v3mjyd07ns"
+
+[node name="TotalAmmo" type="Label" parent="Container/Footer/Ammo" unique_id=2014629926]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 27.0
+offset_right = 154.0
+offset_bottom = 79.0
+theme_override_colors/font_color = Color(0.49019608, 0.53333336, 0.5803922, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("11_fxfvj")
+theme_override_font_sizes/font_size = 40
+text = "/ 45"
+script = ExtResource("5_c0a3x")
+color_source = 7
+typeface_source = 3
+metadata/_custom_type_script = "uid://cv6v3mjyd07ns"
+
+[node name="Magazines" type="HBoxContainer" parent="Container/Footer" unique_id=1423770736]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Magazine" parent="Container/Footer/Magazines" unique_id=1894871525 instance=ExtResource("2_df1al")]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Magazine2" parent="Container/Footer/Magazines" unique_id=1810953877 instance=ExtResource("2_df1al")]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Magazine3" parent="Container/Footer/Magazines" unique_id=1153113780 instance=ExtResource("2_df1al")]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Magazine4" parent="Container/Footer/Magazines" unique_id=1298717780 instance=ExtResource("2_df1al")]
+layout_mode = 2
+size_flags_vertical = 8

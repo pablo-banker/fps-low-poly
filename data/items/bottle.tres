@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://pmqbo6w33mwt"]
+
+[ext_resource type="AudioStream" uid="uid://uryja1x4sq1o" path="res://audio/items/bottle/bottle_break.wav" id="1_2am18"]
+[ext_resource type="PackedScene" uid="uid://cddpbpvpnv6ym" path="res://scenes/items/bottle/bottle_fragments.tscn" id="1_a6y8v"]
+[ext_resource type="Script" uid="uid://d20h6t4df6cou" path="res://scripts/items/item_data.gd" id="1_hnpiu"]
+[ext_resource type="Texture2D" uid="uid://j2vl4il10u1" path="res://assets/textures/icons/bottle.png" id="1_ynpd1"]
+[ext_resource type="AudioStream" uid="uid://bjcs23lstp61y" path="res://audio/items/bottle/bottle_equip.wav" id="2_ieq45"]
+[ext_resource type="PackedScene" uid="uid://ct0wte2ot32cp" path="res://scenes/items/bottle/bottle_view_model.tscn" id="3_6ihwg"]
+[ext_resource type="AudioStream" uid="uid://doro3fajqb1mw" path="res://audio/items/bottle/bottle_impact.wav" id="4_a6y8v"]
+[ext_resource type="AudioStream" uid="uid://c278vhtaijmxo" path="res://audio/items/bottle/bottle_pickup.wav" id="5_17bod"]
+[ext_resource type="AudioStream" uid="uid://biss1fr6mjj2t" path="res://audio/items/bottle/bottle_throw.wav" id="7_ieq45"]
+
+[resource]
+script = ExtResource("1_hnpiu")
+item_id = &"bottle"
+display_name = "Bottle"
+icon = ExtResource("1_ynpd1")
+world_scene_path = "uid://isdljatdugfd"
+view_model_scene = ExtResource("3_6ihwg")
+animation_library = &"item_bottle"
+breakable = true
+break_scene = ExtResource("1_a6y8v")
+fragment_lifetime = 8.0
+fragment_speed = 6.5
+fragment_spin = 18.0
+pickup_sound = ExtResource("5_17bod")
+equip_sound = ExtResource("2_ieq45")
+throw_sound = ExtResource("7_ieq45")
+impact_sound = ExtResource("4_a6y8v")
+break_sound = ExtResource("1_2am18")
+metadata/_custom_type_script = "uid://d20h6t4df6cou"

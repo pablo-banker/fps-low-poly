@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://dvoraertpo83"]
+
+[ext_resource type="Script" uid="uid://cyednpjyhyvck" path="res://ui/weapon_ammo/magazine_indicator.gd" id="1_8q6af"]
+[ext_resource type="Script" uid="uid://41adyk1yhaxm" path="res://ui/theme/nodes_2d/themed_line_2d.gd" id="2_3pwx3"]
+[ext_resource type="Script" uid="uid://bm6ktwv5ibuwk" path="res://ui/theme/nodes_2d/themed_polygon_2d.gd" id="3_lqra2"]
+
+[node name="MagazineIndicator" type="Control" unique_id=1894871525]
+custom_minimum_size = Vector2(25, 60)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_8q6af")
+
+[node name="Border" type="Line2D" parent="." unique_id=441662651]
+position = Vector2(1.7241615, 1.8749981)
+scale = Vector2(0.8620713, 0.9375)
+points = PackedVector2Array(6, 0, 19.191399, 0, 21, 2, 24, 3, 20, 55, 23, 56, 25, 60, 0, 60, 2, 56)
+closed = true
+width = 1.5
+default_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+script = ExtResource("2_3pwx3")
+palette_source = 1
+metadata/_custom_type_script = "uid://41adyk1yhaxm"
+
+[node name="Stock" type="VBoxContainer" parent="." unique_id=941767787]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.094898656
+offset_top = 3.253438
+offset_right = -0.094898224
+offset_bottom = -0.0013847351
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.029160462
+theme_override_constants/separation = 2
+
+[node name="Bullet1" type="Control" parent="Stock" unique_id=1275565441]
+custom_minimum_size = Vector2(0, 5)
+clip_contents = true
+layout_mode = 2
+
+[node name="Mask" type="Polygon2D" parent="Stock/Bullet1" unique_id=1034667295]
+position = Vector2(4.001724, 0.027207084)
+rotation = -0.030364301
+scale = Vector2(0.6773838, 0.8927263)
+color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+polygon = PackedVector2Array(6.916992, 0.3355713, 19.955688, 0.01776123, 21.487183, 2.293213, 24.55542, 3.4329224, 19.565063, 57.042786, 24.342041, 58.180786, 25, 60, 12.616264, 59.999992, 0, 60, 2, 56)
+script = ExtResource("3_lqra2")
+palette_source = 1
+metadata/_custom_type_script = "uid://bm6ktwv5ibuwk"
+
+[node name="Bullet2" type="Control" parent="Stock" unique_id=916079357]
+custom_minimum_size = Vector2(0, 5)
+clip_contents = true
+layout_mode = 2
+
+[node name="Mask" type="Polygon2D" parent="Stock/Bullet2" unique_id=154991011]
+position = Vector2(4.0075793, -7.3703303)
+rotation = -0.030364301
+scale = Vector2(0.67946935, 0.89461434)
+color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+polygon = PackedVector2Array(6.916992, 0.3355713, 19.955688, 0.01776123, 21.487183, 2.293213, 24.55542, 3.4329224, 19.565063, 57.042786, 24.342041, 58.180786, 25, 60, 12.616264, 59.999992, 0, 60, 2, 56)
+script = ExtResource("3_lqra2")
+palette_source = 1
+metadata/_custom_type_script = "uid://bm6ktwv5ibuwk"
+
+[node name="Bullet3" type="Control" parent="Stock" unique_id=1018872270]
+custom_minimum_size = Vector2(0, 5)
+clip_contents = true
+layout_mode = 2
+
+[node name="Mask" type="Polygon2D" parent="Stock/Bullet3" unique_id=447464943]
+position = Vector2(3.6720636, -7.3601394)
+rotation = -0.030364301
+scale = Vector2(0.6828275, 0.89461434)
+color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+polygon = PackedVector2Array(6.916992, 0.3355713, 19.955688, 0.01776123, 21.487183, 2.293213, 24.55542, 3.4329224, 19.565063, 57.042786, 24.342041, 58.180786, 25, 60, 12.616264, 59.999992, 0, 60, 2, 56)
+script = ExtResource("3_lqra2")
+palette_source = 1
+metadata/_custom_type_script = "uid://bm6ktwv5ibuwk"
+
+[node name="Bullet4" type="Control" parent="Stock" unique_id=559763399]
+custom_minimum_size = Vector2(0, 5)
+clip_contents = true
+layout_mode = 2
+
+[node name="Mask" type="Polygon2D" parent="Stock/Bullet4" unique_id=981660608]
+position = Vector2(3.3368058, -7.3499565)
+rotation = -0.030364301
+scale = Vector2(0.6844948, 0.89461434)
+color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+polygon = PackedVector2Array(6.916992, 0.3355713, 19.955688, 0.01776123, 21.487183, 2.293213, 24.55542, 3.4329224, 19.565063, 57.042786, 24.342041, 58.180786, 25, 60, 12.616264, 59.999992, 0, 60, 2, 56)
+script = ExtResource("3_lqra2")
+palette_source = 1
+metadata/_custom_type_script = "uid://bm6ktwv5ibuwk"
+
+[node name="Bullet5" type="Control" parent="Stock" unique_id=1363627165]
+custom_minimum_size = Vector2(0, 5)
+clip_contents = true
+layout_mode = 2
+
+[node name="Mask" type="Polygon2D" parent="Stock/Bullet5" unique_id=1445691873]
+position = Vector2(2.959388, -7.338493)
+rotation = -0.030364301
+scale = Vector2(0.68618035, 0.89461434)
+color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+polygon = PackedVector2Array(6.916992, 0.3355713, 19.955688, 0.01776123, 21.487183, 2.293213, 24.55542, 3.4329224, 19.565063, 57.042786, 24.342041, 58.180786, 25, 60, 12.616264, 59.999992, 0, 60, 2, 56)
+script = ExtResource("3_lqra2")
+palette_source = 1
+metadata/_custom_type_script = "uid://bm6ktwv5ibuwk"
+
+[node name="Bullet6" type="Control" parent="Stock" unique_id=1090765355]
+custom_minimum_size = Vector2(0, 5)
+clip_contents = true
+layout_mode = 2
+
+[node name="Mask" type="Polygon2D" parent="Stock/Bullet6" unique_id=1599025231]
+position = Vector2(2.7498279, -7.3321276)
+rotation = -0.030364301
+scale = Vector2(0.6845009, 0.89461434)
+color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+polygon = PackedVector2Array(6.916992, 0.3355713, 19.955688, 0.01776123, 21.487183, 2.293213, 24.55542, 3.4329224, 19.565063, 57.042786, 24.342041, 58.180786, 25, 60, 12.616264, 59.999992, 0, 60, 2, 56)
+script = ExtResource("3_lqra2")
+palette_source = 1
+metadata/_custom_type_script = "uid://bm6ktwv5ibuwk"
+
+[node name="Bullet7" type="Control" parent="Stock" unique_id=1190844307]
+custom_minimum_size = Vector2(0, 5)
+clip_contents = true
+layout_mode = 2
+
+[node name="Mask" type="Polygon2D" parent="Stock/Bullet7" unique_id=410864111]
+position = Vector2(2.406733, -7.3217063)
+rotation = -0.030364301
+scale = Vector2(0.68755305, 0.89461434)
+color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+polygon = PackedVector2Array(6.916992, 0.3355713, 19.955688, 0.01776123, 21.487183, 2.293213, 24.55542, 3.4329224, 19.565063, 57.042786, 24.342041, 58.180786, 25, 60, 12.616264, 59.999992, 0, 60, 2, 56)
+script = ExtResource("3_lqra2")
+palette_source = 1
+metadata/_custom_type_script = "uid://bm6ktwv5ibuwk"
+
+[node name="Bullet8" type="Control" parent="Stock" unique_id=1552451111]
+custom_minimum_size = Vector2(0, 5)
+clip_contents = true
+layout_mode = 2
+
+[node name="Mask" type="Polygon2D" parent="Stock/Bullet8" unique_id=1068986105]
+position = Vector2(3.7105396, -49.36808)
+rotation = -0.030364301
+scale = Vector2(0.6916186, 0.8986018)
+color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+polygon = PackedVector2Array(6.916992, 0.3355713, 19.955688, 0.01776123, 21.487183, 2.293213, 24.55542, 3.4329224, 19.565063, 57.042786, 24.342041, 58.180786, 25, 60, 12.616264, 59.999992, 0, 60, 1.8977051, 57.876526)
+script = ExtResource("3_lqra2")
+palette_source = 1
+metadata/_custom_type_script = "uid://bm6ktwv5ibuwk"

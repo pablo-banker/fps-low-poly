@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ct0wte2ot32cp"]
+
+[ext_resource type="PackedScene" uid="uid://dxgass0lib1iv" path="res://assets/3d_models/bottle/bottle.fbx" id="1_lf0gr"]
+
+[node name="BottleViewModel" type="Node3D" unique_id=1780334343]
+
+[node name="BottleModel" parent="." unique_id=523715514 instance=ExtResource("1_lf0gr")]
+
+[node name="Grip_R" type="Marker3D" parent="." unique_id=1794623121]
+transform = Transform3D(-0.17363346, 0.8109118, -0.5588149, 0.793066, -0.22127855, -0.56752264, -0.58386433, -0.54171795, -0.60468525, 0.07735046, 0.04553163, 0.058883667)
+metadata/_edit_lock_ = true
+
+[editable path="BottleModel"]

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bdhsg7q3ccil2"]
+
+[ext_resource type="PackedScene" uid="uid://boe441xxx28n7" path="res://ui/weapon_slots/weapon_slot.tscn" id="1_0jqej"]
+[ext_resource type="Texture2D" uid="uid://bww001fg5j4vy" path="res://assets/textures/icons/pistol.png" id="2_iqwnw"]
+
+[node name="PistolSlot" unique_id=392694341 instance=ExtResource("1_0jqej")]
+
+[node name="Number" parent="Content/Panel" parent_id_path=PackedInt32Array(312378716) index="0" unique_id=1565998668]
+text = "2"
+
+[node name="Texture" parent="Content/Icon" parent_id_path=PackedInt32Array(397295793) index="0" unique_id=295065711]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.3125
+offset_top = -45.75802
+offset_right = 42.3125
+offset_bottom = 45.75802
+texture = ExtResource("2_iqwnw")
+flip_h = true

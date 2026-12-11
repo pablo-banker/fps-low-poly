@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://d4aofdf1f2wck"]
+
+[ext_resource type="Script" uid="uid://4dciq3uq3q1c" path="res://ui/theme/resources/themed_style_box_flat.gd" id="1_i5f8o"]
+[ext_resource type="Script" uid="uid://i2e5nvr2qtkl" path="res://ui/interaction/interaction.gd" id="2_dh4h7"]
+[ext_resource type="Script" uid="uid://c2ouco5udjtkg" path="res://ui/theme/controls/themed_texture_rect.gd" id="2_jt8ru"]
+[ext_resource type="FontFile" uid="uid://1aeolef8w0js" path="res://assets/font/Rajdhani/Rajdhani-Bold.ttf" id="3_dh4h7"]
+[ext_resource type="Script" uid="uid://cv6v3mjyd07ns" path="res://ui/theme/controls/themed_label.gd" id="4_ssv1n"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rwile"]
+bg_color = Color(0.10980392, 0.13725491, 0.16862746, 1)
+skew = Vector2(0.2, 0)
+border_color = Color(0.1882353, 0.21960784, 0.25882354, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+script = ExtResource("1_i5f8o")
+metadata/_custom_type_script = "uid://4dciq3uq3q1c"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tcyh3"]
+bg_color = Color(0.10980392, 0.13725491, 0.16862746, 1)
+draw_center = false
+skew = Vector2(0.2, 0)
+border_width_left = 6
+border_width_bottom = 6
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+script = ExtResource("1_i5f8o")
+border_source = 0
+metadata/_custom_type_script = "uid://4dciq3uq3q1c"
+
+[sub_resource type="Gradient" id="Gradient_w40b0"]
+offsets = PackedFloat32Array(0.3735119, 0.84375)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rwile"]
+gradient = SubResource("Gradient_w40b0")
+width = 40
+height = 46
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_pp4qh"]
+offsets = PackedFloat32Array(0, 0.5833333, 0.84375)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7jfl7"]
+gradient = SubResource("Gradient_pp4qh")
+width = 389
+height = 46
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ce5c"]
+bg_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+border_color = Color(0.1882353, 0.21960784, 0.25882354, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+script = ExtResource("1_i5f8o")
+background_source = 1
+metadata/_custom_type_script = "uid://4dciq3uq3q1c"
+
+[node name="Interaction" type="PanelContainer" unique_id=198134881]
+custom_minimum_size = Vector2(240, 0)
+offset_left = 41.0
+offset_right = 281.0
+offset_bottom = 96.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rwile")
+script = ExtResource("2_dh4h7")
+
+[node name="Border" type="Panel" parent="." unique_id=1785708136]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tcyh3")
+
+[node name="Side" type="TextureRect" parent="Border" unique_id=820498200]
+self_modulate = Color(0.19607843, 0.8901961, 0.41568628, 1)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -17.0
+offset_top = -65.0
+offset_right = 6.5
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_rwile")
+expand_mode = 1
+script = ExtResource("2_jt8ru")
+color_source = 1
+metadata/_custom_type_script = "uid://c2ouco5udjtkg"
+
+[node name="Bottom" type="TextureRect" parent="Border" unique_id=141796298]
+self_modulate = Color(0.19607843, 0.8901961, 0.41568628, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.020833334
+anchor_top = 0.8958333
+anchor_right = 0.8666667
+anchor_bottom = 1.0
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_7jfl7")
+expand_mode = 1
+script = ExtResource("2_jt8ru")
+color_source = 1
+metadata/_custom_type_script = "uid://c2ouco5udjtkg"
+metadata/_edit_use_anchors_ = true
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=870908251]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="Content" type="HBoxContainer" parent="Margin" unique_id=1640095878]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Key" type="Panel" parent="Margin/Content" unique_id=74789830]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_1ce5c")
+
+[node name="KeyLabel" type="Label" parent="Margin/Content/Key" unique_id=1846535759]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.10980392, 0.13725491, 0.16862746, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("3_dh4h7")
+theme_override_font_sizes/font_size = 28
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_ssv1n")
+color_source = 4
+typeface_source = 4
+metadata/_custom_type_script = "uid://cv6v3mjyd07ns"
+
+[node name="ActionLabel" type="Label" parent="Margin/Content" unique_id=2025756917]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("3_dh4h7")
+theme_override_font_sizes/font_size = 28
+text = "ACTIVATE"
+script = ExtResource("4_ssv1n")
+typeface_source = 4
+metadata/_custom_type_script = "uid://cv6v3mjyd07ns"

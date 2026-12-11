@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://celly5ucvgw63"]
+
+[ext_resource type="PackedScene" uid="uid://c8b52dypg486p" path="res://assets/3d_models/gun/gun.fbx" id="1_bejhc"]
+[ext_resource type="Script" uid="uid://cojc6w2ltwy5m" path="res://scripts/weapons/gun.gd" id="2_3rtrd"]
+[ext_resource type="Resource" uid="uid://bp6w7yhiqd3r1" path="res://data/weapons/pistol_magazine.tres" id="3_2ml1f"]
+[ext_resource type="PackedScene" uid="uid://b0weseckh5x32" path="res://scenes/shell/Shell.tscn" id="4_5lwwo"]
+[ext_resource type="Script" uid="uid://dcahrpelgjdaj" path="res://scripts/weapons/muzzle_flash.gd" id="5_x6agr"]
+[ext_resource type="Texture2D" uid="uid://ig7kbwuvfhht" path="res://assets/textures/vfx/effects/muzzle_02.png" id="6_u1n4y"]
+[ext_resource type="AudioStream" uid="uid://d0ok7ufbkxi1b" path="res://audio/gun.mp3" id="7_s3v1u"]
+[ext_resource type="AudioStream" uid="uid://01ojmf7abqeo" path="res://audio/dry-fire-gun.mp3" id="8_asskm"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_52a0a"]
+angle_min = 90.000015
+angle_max = 90.000015
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = 359.99997
+gravity = Vector3(0, 0, 0)
+scale_min = 1.5
+scale_max = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_52a0a"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.85490197, 0.52156866, 1)
+albedo_texture = ExtResource("6_u1n4y")
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_52a0a"]
+material = SubResource("StandardMaterial3D_52a0a")
+size = Vector2(0.15, 0.15)
+center_offset = Vector3(0, 0.03, 0)
+
+[sub_resource type="Animation" id="Animation_4p84b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gun:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.5707964, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Gun/Trigger:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.03459163, 0.15310821, -0.17903821)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Gun/Trigger:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Gun:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.1705715, 0.045113154, 0.03684704)]
+}
+
+[sub_resource type="Animation" id="Animation_4wi1h"]
+resource_name = "shoot"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gun/Slide:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.099999994),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.033622954, 0.23539853, -0.19984686), Vector3(0.033622954, 0.23539853, -0.10610536), Vector3(0.033622954, 0.23539853, -0.19984686)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Gun:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.5707964, 0), Vector3(0.08726646, 1.5707964, 0), Vector3(0, 1.5707964, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Gun/Trigger:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.03459163, 0.15310821, -0.17903821), Vector3(0.03459163, 0.15726733, -0.16698118), Vector3(0.03459163, 0.15310821, -0.17903821)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Gun/Trigger:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.45968965, 3.15799e-09, -2.1116213e-08), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p08g4"]
+_data = {
+&"RESET": SubResource("Animation_4p84b"),
+&"shoot": SubResource("Animation_4wi1h")
+}
+
+[node name="Glock" unique_id=553257364 node_paths=PackedStringArray("shoot_sound", "dry_fire_sound", "shell_eject_point", "grip_r", "grip_l", "animation_player", "muzzle", "magazine_mesh", "slide_mesh", "trigger_mesh") instance=ExtResource("1_bejhc")]
+script = ExtResource("2_3rtrd")
+weapon_id = &"pistol_glock"
+display_name = "Glock"
+fire_rate = 8.0
+magazine_template = ExtResource("3_2ml1f")
+shoot_sound = NodePath("ShootSound")
+dry_fire_sound = NodePath("DryFireSound")
+shell_scene = ExtResource("4_5lwwo")
+shell_scale = Vector3(0.7, 0.7, 0.7)
+shell_eject_point = NodePath("SheelEjectPoint")
+animation_library = &"pistol_glock"
+grip_r = NodePath("Grip_R")
+grip_l = NodePath("Grip_L")
+init_position = Vector3(0.19423485, -0.0061569214, -0.08105087)
+init_rotation = Vector3(0, -90, 0)
+animation_player = NodePath("AnimationPlayer")
+muzzle = NodePath("MuzzleFlash")
+magazine_mesh = NodePath("Gun/Magazine")
+slide_mesh = NodePath("Gun/Slide")
+trigger_mesh = NodePath("Gun/Trigger")
+
+[node name="Gun" parent="." index="0" unique_id=1494012181]
+transform = Transform3D(-4.371139e-08, 0, 0.9999994, 0, 0.99999934, 0, -1, 0, -4.3711363e-08, 0.1705715, 0.045113154, 0.03684704)
+
+[node name="Trigger" parent="Gun" index="1" unique_id=491006296]
+transform = Transform3D(1, 0, 0, 0, 1.0000002, 0, 0, 0, 1.0000002, 0.03459163, 0.15310821, -0.17903821)
+
+[node name="SheelEjectPoint" type="Marker3D" parent="." index="1" unique_id=307460884]
+transform = Transform3D(0.9999999, 0, 2.9799738e-08, 0, 1, -7.71412e-10, 2.7159677e-10, 9.306653e-10, 1, -0.11295523, 0.27398688, 0.0311452)
+metadata/_edit_lock_ = true
+
+[node name="MuzzleFlash" type="Marker3D" parent="." index="2" unique_id=1858911577]
+transform = Transform3D(0.9999999, 0, 2.9800773e-08, 0, 1.0000005, -5.554195e-10, 2.7159677e-10, -6.3238303e-13, 0.9999995, -0.19910116, 0.2737938, 0.0011493713)
+script = ExtResource("5_x6agr")
+metadata/_edit_lock_ = true
+
+[node name="FlashLight" type="OmniLight3D" parent="MuzzleFlash" index="0" unique_id=818832519]
+transform = Transform3D(1.0000001, 1.7174014e-22, -3.007239e-08, 2.5849394e-26, 0.9999995, 5.5605187e-10, 0, 0, 1.0000005, -1.4150133, 0, 5.820766e-10)
+light_color = Color(1, 0.73333335, 0.4, 1)
+light_energy = 3.0
+omni_range = 2.0
+
+[node name="Flash" type="GPUParticles3D" parent="MuzzleFlash" index="1" unique_id=1015793600]
+transform = Transform3D(-6.4255744e-08, -1.47, 0, 1.47, -6.4255744e-08, 0, 0, 1.3877788e-16, 1.47, -0.05361657, 0.00083109736, 0.0065923813)
+emitting = false
+amount = 1
+lifetime = 0.06
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_52a0a")
+draw_pass_1 = SubResource("QuadMesh_52a0a")
+
+[node name="ShootSound" type="AudioStreamPlayer3D" parent="." index="3" unique_id=1860685498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13362408, 0.24885756, 0)
+stream = ExtResource("7_s3v1u")
+volume_db = -5.0
+max_distance = 50.0
+max_polyphony = 4
+
+[node name="DryFireSound" type="AudioStreamPlayer3D" parent="." index="4" unique_id=1549097041]
+stream = ExtResource("8_asskm")
+volume_db = -15.0
+
+[node name="Grip_R" type="Marker3D" parent="." index="5" unique_id=503660257]
+transform = Transform3D(-0.46812308, -0.11535111, -0.8761023, 0.8533023, 0.19864559, -0.4820948, 0.22964416, -0.9732596, 0.005438649, 0.14252612, 0.085235596, -0.063317746)
+metadata/_edit_lock_ = true
+
+[node name="Grip_L" type="Marker3D" parent="." index="6" unique_id=1291404432]
+transform = Transform3D(0.45977196, 0.09945229, 0.8824507, -0.8855278, -0.023309415, 0.46400207, 0.066715345, -0.9947694, 0.07735064, 0.16513062, 0.058441162, 0.055596933)
+metadata/_edit_lock_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="7" unique_id=1859071889]
+libraries/ = SubResource("AnimationLibrary_p08g4")

@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://cddpbpvpnv6ym"]
+
+[ext_resource type="PackedScene" uid="uid://b74mveevd2c04" path="res://assets/3d_models/bottle/bottle_fragments.fbx" id="1_x6fom"]
+
+[node name="bottle_fragments" unique_id=769146810 instance=ExtResource("1_x6fom")]
+
+[node name="Fragment11" parent="BottleFragments" parent_id_path=PackedInt32Array(668710047) index="0" unique_id=1980549599]
+collision_layer = 0
+mass = 0.025
+freeze = true
+contact_monitor = true
+linear_damp = 0.2
+angular_damp = 0.5
+
+[node name="Fragment10" parent="BottleFragments" parent_id_path=PackedInt32Array(668710047) index="1" unique_id=61351355]
+collision_layer = 0
+mass = 0.025
+freeze = true
+contact_monitor = true
+linear_damp = 0.2
+angular_damp = 0.5
+
+[node name="Fragment9" parent="BottleFragments" parent_id_path=PackedInt32Array(668710047) index="2" unique_id=201419322]
+collision_layer = 0
+mass = 0.025
+freeze = true
+contact_monitor = true
+linear_damp = 0.2
+angular_damp = 0.5
+
+[node name="Fragment8" parent="BottleFragments" parent_id_path=PackedInt32Array(668710047) index="3" unique_id=887244533]
+collision_layer = 0
+mass = 0.025
+freeze = true
+contact_monitor = true
+linear_damp = 0.2
+angular_damp = 0.5
+
+[node name="Fragment7" parent="BottleFragments" parent_id_path=PackedInt32Array(668710047) index="4" unique_id=454727802]
+collision_layer = 0
+mass = 0.025
+freeze = true
+contact_monitor = true
+linear_damp = 0.2
+angular_damp = 0.5
+
+[node name="Fragment6" parent="BottleFragments" parent_id_path=PackedInt32Array(668710047) index="5" unique_id=1334602970]
+collision_layer = 0
+mass = 0.025
+freeze = true
+contact_monitor = true
+linear_damp = 0.2
+angular_damp = 0.5
+
+[node name="Fragment5" parent="BottleFragments" parent_id_path=PackedInt32Array(668710047) index="6" unique_id=1108172110]
+collision_layer = 0
+mass = 0.025
+freeze = true
+contact_monitor = true
+linear_damp = 0.2
+angular_damp = 0.5
+
+[node name="Fragment4" parent="BottleFragments" parent_id_path=PackedInt32Array(668710047) index="7" unique_id=1483098794]
+collision_layer = 0
+mass = 0.025
+freeze = true
+contact_monitor = true
+linear_damp = 0.2
+angular_damp = 0.5
+
+[node name="Fragment3" parent="BottleFragments" parent_id_path=PackedInt32Array(668710047) index="8" unique_id=92923435]
+collision_layer = 0
+mass = 0.025
+freeze = true
+contact_monitor = true
+linear_damp = 0.2
+angular_damp = 0.5
+
+[node name="Fragment2" parent="BottleFragments" parent_id_path=PackedInt32Array(668710047) index="9" unique_id=1019568446]
+collision_layer = 0
+mass = 0.025
+freeze = true
+contact_monitor = true
+linear_damp = 0.2
+angular_damp = 0.5
+
+[node name="Fragment1" parent="BottleFragments" parent_id_path=PackedInt32Array(668710047) index="10" unique_id=2050269109]
+collision_layer = 0
+mass = 0.025
+freeze = true
+contact_monitor = true
+linear_damp = 0.2
+angular_damp = 0.5

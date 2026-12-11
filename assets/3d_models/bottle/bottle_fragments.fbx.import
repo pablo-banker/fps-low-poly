@@ -1,0 +1,107 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://b74mveevd2c04"
+path="res://.godot/imported/bottle_fragments.fbx-f1b79cfd83401560d8aeb66fc08c48fb.scn"
+
+[deps]
+
+source_file="res://assets/3d_models/bottle/bottle_fragments.fbx"
+dest_files=["res://.godot/imported/bottle_fragments.fbx-f1b79cfd83401560d8aeb66fc08c48fb.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=5.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=true
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"nodes": {
+"PATH:AnimationPlayer": {
+"import/skip_import": true
+},
+"PATH:BottleFragments/Fragment1": {
+"generate/physics": true,
+"physics/body_type": 1,
+"physics/shape_type": 1
+},
+"PATH:BottleFragments/Fragment10": {
+"generate/physics": true,
+"physics/body_type": 1,
+"physics/shape_type": 1
+},
+"PATH:BottleFragments/Fragment11": {
+"generate/physics": true,
+"physics/body_type": 1,
+"physics/shape_type": 1
+},
+"PATH:BottleFragments/Fragment2": {
+"generate/physics": true,
+"physics/body_type": 1,
+"physics/shape_type": 1
+},
+"PATH:BottleFragments/Fragment3": {
+"generate/physics": true,
+"physics/body_type": 1,
+"physics/shape_type": 1
+},
+"PATH:BottleFragments/Fragment4": {
+"generate/physics": true,
+"physics/body_type": 1,
+"physics/shape_type": 1
+},
+"PATH:BottleFragments/Fragment5": {
+"generate/physics": true,
+"physics/body_type": 1,
+"physics/shape_type": 3
+},
+"PATH:BottleFragments/Fragment6": {
+"generate/physics": true,
+"physics/body_type": 1,
+"physics/shape_type": 1
+},
+"PATH:BottleFragments/Fragment7": {
+"generate/physics": true,
+"physics/body_type": 1,
+"physics/shape_type": 3
+},
+"PATH:BottleFragments/Fragment8": {
+"generate/physics": true,
+"physics/body_type": 1,
+"physics/shape_type": 3
+},
+"PATH:BottleFragments/Fragment9": {
+"generate/physics": true,
+"physics/body_type": 1,
+"physics/shape_type": 3
+}
+}
+}
+fbx/importer=0
+fbx/allow_geometry_helper_nodes=false
+fbx/embedded_image_handling=1
+fbx/naming_version=2

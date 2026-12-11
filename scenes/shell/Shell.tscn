@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b0weseckh5x32"]
+
+[ext_resource type="PackedScene" uid="uid://dcedg62imc5en" path="res://assets/3d_models/shell/shell.fbx" id="1_rlgd8"]
+[ext_resource type="Script" uid="uid://r5n1gxbcmfxk" path="res://scripts/shell/shell.gd" id="2_daq1l"]
+[ext_resource type="AudioStream" uid="uid://cgc38740leybh" path="res://audio/shell.mp3" id="3_14e7x"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_daq1l"]
+friction = 0.6
+bounce = 0.35
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_14e7x"]
+radius = 0.020019531
+height = 0.09423828
+
+[node name="Shell" unique_id=836761929 instance=ExtResource("1_rlgd8")]
+collision_layer = 8
+mass = 0.05
+physics_material_override = SubResource("PhysicsMaterial_daq1l")
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("2_daq1l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=991706268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03658083, 0)
+shape = SubResource("CapsuleShape3D_14e7x")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." index="2" unique_id=1489380816]
+stream = ExtResource("3_14e7x")
+
+[node name="Timer" type="Timer" parent="." index="3" unique_id=548429225]
+wait_time = 5.0
+one_shot = true
+autostart = true

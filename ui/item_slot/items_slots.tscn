@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dwv5up75ub72h"]
+
+[ext_resource type="PackedScene" uid="uid://05o46ln1neuc" path="res://ui/item_slot/item_slot.tscn" id="1_ifh38"]
+[ext_resource type="Script" uid="uid://dh5k0kux5ki3j" path="res://ui/item_slot/items_slots.gd" id="1_t8nj4"]
+
+[node name="ItemsSlots" type="HBoxContainer" unique_id=819606182]
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/separation = 30
+script = ExtResource("1_t8nj4")
+
+[node name="ItemSlot1" parent="." unique_id=392694341 instance=ExtResource("1_ifh38")]
+layout_mode = 2
+
+[node name="ItemSlot2" parent="." unique_id=610724753 instance=ExtResource("1_ifh38")]
+layout_mode = 2
+slot_number = 5
+
+[node name="ItemSlot3" parent="." unique_id=333921187 instance=ExtResource("1_ifh38")]
+layout_mode = 2
+slot_number = 6
+
+[node name="ItemSlot4" parent="." unique_id=971740695 instance=ExtResource("1_ifh38")]
+layout_mode = 2
+slot_number = 7

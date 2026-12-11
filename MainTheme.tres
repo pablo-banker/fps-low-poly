@@ -1,0 +1,31 @@
+[gd_resource type="Theme" format=3 uid="uid://da45axknl83mc"]
+
+[ext_resource type="FontFile" uid="uid://dtblsne1cel2b" path="res://assets/font/Rajdhani/Rajdhani-Regular.ttf" id="1_4as0w"]
+[ext_resource type="FontFile" uid="uid://1aeolef8w0js" path="res://assets/font/Rajdhani/Rajdhani-Bold.ttf" id="2_rfn4m"]
+[ext_resource type="FontFile" uid="uid://8hpu2ag6nvao" path="res://assets/font/Rajdhani/Rajdhani-Medium.ttf" id="3_u23kh"]
+[ext_resource type="FontFile" uid="uid://krrpcrk4uqah" path="res://assets/font/Rajdhani/Rajdhani-SemiBold.ttf" id="4_u23kh"]
+[ext_resource type="FontFile" uid="uid://1xqd50y4r5yh" path="res://assets/font/Inter/Inter_28pt-Regular.ttf" id="5_nwvi7"]
+[ext_resource type="FontFile" uid="uid://b6uth6do328ah" path="res://assets/font/Inter/Inter_28pt-Bold.ttf" id="6_hyskk"]
+[ext_resource type="FontFile" uid="uid://ias1kn6cwxe2" path="res://assets/font/Inter/Inter_28pt-Medium.ttf" id="7_n7spb"]
+[ext_resource type="FontFile" uid="uid://spjmtcf6q8my" path="res://assets/font/Inter/Inter_28pt-SemiBold.ttf" id="8_m2b53"]
+
+[resource]
+default_font = ExtResource("1_4as0w")
+default_font_size = 16
+GameFont/fonts/primary = ExtResource("1_4as0w")
+GameFont/fonts/primary_bold = ExtResource("2_rfn4m")
+GameFont/fonts/primary_medium = ExtResource("3_u23kh")
+GameFont/fonts/primary_semibold = ExtResource("4_u23kh")
+GameFont/fonts/secondary = ExtResource("5_nwvi7")
+GameFont/fonts/secondary_bold = ExtResource("6_hyskk")
+GameFont/fonts/secondary_medium = ExtResource("7_n7spb")
+GameFont/fonts/secondary_semibold = ExtResource("8_m2b53")
+GamePalette/colors/background = Color(0.06666667, 0.09019608, 0.10980392, 1)
+GamePalette/colors/border = Color(0.1882353, 0.21960784, 0.25882354, 1)
+GamePalette/colors/danger = Color(1, 0.27058825, 0.27058825, 1)
+GamePalette/colors/primary = Color(0.19607843, 0.8901961, 0.41568628, 1)
+GamePalette/colors/primary_dark = Color(0.14509805, 0.6509804, 0.3254902, 1)
+GamePalette/colors/surface = Color(0.10980392, 0.13725491, 0.16862746, 1)
+GamePalette/colors/text_primary = Color(0.9411765, 0.95686275, 0.9490196, 1)
+GamePalette/colors/text_secondary = Color(0.49019608, 0.53333336, 0.5803922, 1)
+GamePalette/colors/warning = Color(1, 0.81960785, 0.1764706, 1)
