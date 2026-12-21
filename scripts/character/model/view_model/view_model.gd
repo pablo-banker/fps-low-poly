@@ -269,6 +269,7 @@ func has_animation(animation_name: StringName) -> bool:
 		get_animation_path(animation_name)
 	)
 
+
 func apply_base_pose() -> void:
 	var animation_path = get_animation_path(&"base_pose")
 
@@ -293,6 +294,14 @@ func apply_idle_pose() -> void:
 	animation_player.seek(0.0, true, true)
 	animation_player.pause()
 
+
+func play_idle() -> void:
+	var path := get_animation_path(&"idle")
+
+	if not animation_player.has_animation(path):
+		return
+
+	animation_player.play(path, 0.15)
 
 # ==================================================
 # WEAPON TRANSITIONS

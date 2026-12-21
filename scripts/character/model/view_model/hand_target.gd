@@ -1,5 +1,6 @@
 @tool
-extends Marker3D
+extends BoneSnapMarker
+class_name HandTarget
 
 
 @export var grip: Node3D:

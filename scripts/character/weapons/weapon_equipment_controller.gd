@@ -349,8 +349,6 @@ func _advance_weapon_switch(
 			_finish_weapon_switch()
 
 func _finish_weapon_switch() -> void:
-	view_model.apply_idle_pose()
-
 	_switch_phase = SwitchPhase.IDLE
 
 	_expected_animation = &""
@@ -360,6 +358,11 @@ func _finish_weapon_switch() -> void:
 	_pending_item_slot = -1
 
 	view_model.is_switching = false
+
+	if view_model.current_library == &"unarmed":
+		view_model.play_idle()
+	else:
+		view_model.apply_idle_pose()
 
 
 # ==================================================

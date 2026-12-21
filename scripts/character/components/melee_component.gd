@@ -355,9 +355,10 @@ func finish_attack(animation_name: StringName) -> void:
 		cancel_attack()
 		return
 
-	view_model.apply_idle_pose()
-
 	cancel_attack()
+
+	if not view_model.has_item():
+		view_model.play_idle()
 
 
 # ==================================================
