@@ -148,11 +148,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3_yj68g")
-dynamic_spread_enabled = null
-spread_pixels_per_degree = null
-max_spread_offset = null
-spread_open_speed = null
-spread_close_speed = null
 
 [node name="WeaponContainer" type="HBoxContainer" parent="Head/HUD" unique_id=1750515584]
 anchors_preset = 7

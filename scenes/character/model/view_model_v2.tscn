@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://ct0wte2ot32cp" path="res://scenes/items/bottle/bottle_view_model.tscn" id="7_5ef15"]
 [ext_resource type="Script" uid="uid://cl1k64r4b7p4r" path="res://scripts/character/weapons/weapon_animation_controller.gd" id="8_0f4qb"]
 [ext_resource type="AnimationLibrary" uid="uid://dhdrhow1q61xy" path="res://data/animations/viewmodels/new/unarmed-anim.res" id="11_kbsiw"]
-[ext_resource type="AnimationLibrary" uid="uid://djwtwqbdysw04" path="res://data/animations/viewmodels/new/throw_battle-anim.res" id="12_3pxv7"]
+[ext_resource type="AnimationLibrary" uid="uid://djwtwqbdysw04" path="res://data/animations/viewmodels/new/item_bottle-anim.res" id="12_3pxv7"]
 [ext_resource type="AnimationLibrary" uid="uid://dvnqsj60clbuu" path="res://data/animations/viewmodels/new/pistol_glock-anim.res" id="12_4k7ic"]
 
 [sub_resource type="Animation" id="Animation_kbsiw"]
@@ -271,122 +271,122 @@ tracks/20/keys = {
 tracks/21/type = "value"
 tracks/21/imported = false
 tracks/21/enabled = true
-tracks/21/path = NodePath("ItemPivot:visible")
+tracks/21/path = NodePath("WeaponPivot:position")
 tracks/21/interp = 1
 tracks/21/loop_wrap = true
 tracks/21/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [Vector3(-0.755, -0.419, 0.041)]
 }
 tracks/22/type = "value"
 tracks/22/imported = false
 tracks/22/enabled = true
-tracks/22/path = NodePath("WeaponPivot:position")
+tracks/22/path = NodePath("WeaponPivot:rotation")
 tracks/22/interp = 1
 tracks/22/loop_wrap = true
 tracks/22/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.755, -0.419, 0.041)]
+"values": [Vector3(0, 1.5707964, 0)]
 }
 tracks/23/type = "value"
 tracks/23/imported = false
 tracks/23/enabled = true
-tracks/23/path = NodePath("WeaponPivot:rotation")
+tracks/23/path = NodePath("WeaponAnimationController:slide_position")
 tracks/23/interp = 1
 tracks/23/loop_wrap = true
 tracks/23/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 1.5707964, 0)]
+"values": [Vector3(0.033622954, 0.23539853, -0.19984686)]
 }
 tracks/24/type = "value"
 tracks/24/imported = false
 tracks/24/enabled = true
-tracks/24/path = NodePath("WeaponAnimationController:slide_position")
+tracks/24/path = NodePath("HandTarget_L:slide_grip_weight")
 tracks/24/interp = 1
 tracks/24/loop_wrap = true
 tracks/24/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.033622954, 0.23539853, -0.19984686)]
+"values": [0.0]
 }
 tracks/25/type = "value"
 tracks/25/imported = false
 tracks/25/enabled = true
-tracks/25/path = NodePath("HandTarget_L:slide_grip_weight")
+tracks/25/path = NodePath("WeaponAnimationController:magazine_position")
 tracks/25/interp = 1
 tracks/25/loop_wrap = true
 tracks/25/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
+"values": [Vector3(0.033721607, 0.07269978, -0.06394185)]
 }
 tracks/26/type = "value"
 tracks/26/imported = false
 tracks/26/enabled = true
-tracks/26/path = NodePath("WeaponAnimationController:magazine_position")
+tracks/26/path = NodePath("WeaponAnimationController:magazine_rotation")
 tracks/26/interp = 1
 tracks/26/loop_wrap = true
 tracks/26/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.033721607, 0.07269978, -0.06394185)]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/27/type = "value"
 tracks/27/imported = false
 tracks/27/enabled = true
-tracks/27/path = NodePath("WeaponAnimationController:magazine_rotation")
+tracks/27/path = NodePath("HandTarget_L:magazine_grip_weight")
 tracks/27/interp = 1
 tracks/27/loop_wrap = true
 tracks/27/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [0.0]
 }
 tracks/28/type = "value"
 tracks/28/imported = false
 tracks/28/enabled = true
-tracks/28/path = NodePath("HandTarget_L:magazine_grip_weight")
+tracks/28/path = NodePath("ItemPivot:rotation")
 tracks/28/interp = 1
 tracks/28/loop_wrap = true
 tracks/28/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/29/type = "value"
 tracks/29/imported = false
 tracks/29/enabled = true
-tracks/29/path = NodePath("ItemPivot:rotation")
+tracks/29/path = NodePath("ItemPivot:position")
 tracks/29/interp = 1
 tracks/29/loop_wrap = true
 tracks/29/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(-0.896, -0.327, -0.24)]
 }
 tracks/30/type = "value"
 tracks/30/imported = false
 tracks/30/enabled = true
-tracks/30/path = NodePath("ItemPivot:position")
+tracks/30/path = NodePath("ItemPivot:visible")
 tracks/30/interp = 1
 tracks/30/loop_wrap = true
 tracks/30/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-0.896, -0.327, -0.24)]
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_l0jsl"]
@@ -638,7 +638,7 @@ pinky_03_rotation = Vector3(0, -60, 0)
 metadata/_custom_type_script = "uid://b577lawdmanar"
 
 [node name="ClavicleTarget_R" type="Marker3D" parent="." index="1" unique_id=1678339438 node_paths=PackedStringArray("snap_skeleton")]
-transform = Transform3D(0.99999946, 0, 0, 0, 0.9999994, 0, 0, 0, 0.9999998, 0.1007558, 0.103683606, -0.350046)
+transform = Transform3D(0.99999946, 0, 0, 0, 0.9999993, 0, 0, 0, 0.9999998, 0.1007558, 0.103683606, -0.350046)
 script = ExtResource("3_6egkg")
 snap_skeleton = NodePath("../Skeleton3D")
 snap_bone_name = "Clavicle_R"
@@ -650,16 +650,17 @@ snap_skeleton = NodePath("../Skeleton3D")
 snap_bone_name = "Forearm_R"
 
 [node name="HandTarget_R" type="Marker3D" parent="." index="3" unique_id=1441107566 node_paths=PackedStringArray("grip", "snap_skeleton")]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.9999989, 0, 0, 0, 0.99999815, 0.21509804, -0.040296778, -1.683782)
+transform = Transform3D(0.9999999, 0, 0, 0, 0.99999887, 0, 0, 0, 0.99999815, 0.21509804, -0.040296778, -1.683782)
 script = ExtResource("2_ys6k4")
 grip = NodePath("../ItemPivot/BottleViewModel/Grip_R")
 snap_skeleton = NodePath("../Skeleton3D")
 snap_bone_name = "Hand_R"
 
 [node name="ResolvedTarget" type="Marker3D" parent="HandTarget_R" index="0" unique_id=1186402772]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
 
 [node name="ClavicleTarget_L" type="Marker3D" parent="." index="4" unique_id=1092424907 node_paths=PackedStringArray("snap_skeleton")]
-transform = Transform3D(0.9999982, 0, 0, 0, 0.9999995, 0, 0, 0, 0.99999887, 0.1007558, 0.103683606, 0.350046)
+transform = Transform3D(0.99999815, 0, 0, 0, 0.9999995, 0, 0, 0, 0.99999887, 0.1007558, 0.103683606, 0.350046)
 script = ExtResource("3_6egkg")
 snap_skeleton = NodePath("../Skeleton3D")
 snap_bone_name = "Clavicle_L"
@@ -716,8 +717,8 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="12" unique_id=1242355247]
 libraries/ = SubResource("AnimationLibrary_l0jsl")
+libraries/item_bottle = ExtResource("12_3pxv7")
 libraries/pistol_glock = ExtResource("12_4k7ic")
-libraries/throw_bottle = ExtResource("12_3pxv7")
 libraries/unarmed = ExtResource("11_kbsiw")
 
 [editable path="WeaponPivot/Glock"]

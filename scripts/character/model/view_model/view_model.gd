@@ -277,8 +277,18 @@ func get_animation_path(
 func play_animation(animation_name: StringName) -> void:
 	var path = get_animation_path(animation_name)
 
-	if animation_player.has_animation(path):
-		animation_player.play(path)
+	if not animation_player.has_animation(path):
+		return
+
+	if animation_name == &"throw":
+
+		animation_player.stop(true)
+		animation_player.play(path, 0.0)
+		animation_player.advance(0.0)
+
+		return
+
+	animation_player.play(path)
 
 
 func has_animation(animation_name: StringName) -> bool:

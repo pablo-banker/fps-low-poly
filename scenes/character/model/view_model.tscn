@@ -567,11 +567,11 @@ metadata/_custom_type_script = "uid://b577lawdmanar"
 [node name="ElbowTarget_R" type="Marker3D" parent="." index="1" unique_id=2081336900]
 
 [node name="HandTarget_R" type="Marker3D" parent="." index="2" unique_id=1753098322]
-transform = Transform3D(0.79362726, 0.062955566, 0.60513693, -0.008258853, 0.99565464, -0.0927516, -0.6083475, 0.068612576, 0.79069805, 0.8392606, 1.8669391, 0)
+transform = Transform3D(0.79362726, 0.062955566, 0.60513693, -0.008258853, 0.99565464, -0.0927516, -0.6083474, 0.068612576, 0.79069805, 0.8392606, 1.8669391, 0)
 script = ExtResource("5_twr5n")
 
 [node name="ResolvedTarget" type="Marker3D" parent="HandTarget_R" index="0" unique_id=695048387]
-transform = Transform3D(0.9999999, 3.7252903e-09, 0, 0, 0.99999994, 3.7252903e-09, 5.9604645e-08, 0, 0.9999999, 0, 0, 0)
+transform = Transform3D(1, 3.7252903e-09, 0, 0, 1, -3.7252903e-09, 2.9802322e-08, -3.7252903e-09, 1, 0, 0, 0)
 
 [node name="ElbowTarget_L" type="Marker3D" parent="." index="3" unique_id=1206047768]
 
@@ -583,10 +583,10 @@ script = ExtResource("5_twr5n")
 transform = Transform3D(1, 0, 2.9802322e-08, -3.7252903e-09, 1, 0, -5.9604645e-08, 0, 1, 0, 0, 0)
 
 [node name="ClavicleTarget_R" type="Marker3D" parent="." index="5" unique_id=506348429]
-transform = Transform3D(0.994437, 0.09984571, -0.033545356, -0.10474546, 0.9709358, -0.21520187, 0.011083402, 0.21751846, 0.9759933, 0.0616842, 1.9292022, 0.040195294)
+transform = Transform3D(0.9944369, 0.09984571, -0.033545356, -0.104745455, 0.9709358, -0.21520187, 0.011083402, 0.21751846, 0.9759933, 0.0616842, 1.9292022, 0.040195294)
 
 [node name="ClavicleTarget_L" type="Marker3D" parent="." index="6" unique_id=225392895]
-transform = Transform3D(0.9883873, 0.14475903, 0.046190605, 0.13059287, -0.96467215, 0.22880492, 0.07768035, -0.22011572, -0.9723759, -0.1502262, 1.9292026, 0.040195387)
+transform = Transform3D(0.9883872, 0.14475901, 0.046190605, 0.13059287, -0.9646721, 0.22880492, 0.07768034, -0.22011572, -0.9723759, -0.1502262, 1.9292026, 0.040195387)
 
 [node name="PreviewCamera" type="Camera3D" parent="." index="7" unique_id=1278067375]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.212, 2.014, -0.11)

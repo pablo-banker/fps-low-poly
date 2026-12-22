@@ -293,10 +293,7 @@ func start_throw() -> void:
 
 	throw_animation = animation_path
 
-	view_model.animation_player.play(
-		throw_animation,
-		0.0
-	)
+	view_model.play_animation(&"throw")
 
 func release_throw(
 	desired_transform: Transform3D

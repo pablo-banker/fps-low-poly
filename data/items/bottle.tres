@@ -18,6 +18,7 @@ icon = ExtResource("1_ynpd1")
 world_scene_path = "uid://isdljatdugfd"
 view_model_scene = ExtResource("3_6ihwg")
 animation_library = &"item_bottle"
+throw_hold_time = 0.32
 breakable = true
 break_scene = ExtResource("1_a6y8v")
 fragment_lifetime = 8.0
