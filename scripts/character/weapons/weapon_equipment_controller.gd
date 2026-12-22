@@ -92,6 +92,15 @@ func equip_weapon(weapon: WeaponInstance, instant: bool = false) -> void:
 	request_equipment(weapon, null, -1, instant)
 
 
+func get_equip_animation() -> StringName:
+	if is_instance_valid(gun):
+		if gun.is_empty():
+			if view_model.has_animation(&"equip_empty"):
+				return &"equip_empty"
+
+	return &"equip"
+
+
 # ==================================================
 # SWITCH STATE MACHINE
 # ==================================================
@@ -307,11 +316,13 @@ func _commit_weapon_switch(
 		_finish_weapon_switch()
 		return
 
+	var equip_animation: StringName = get_equip_animation()
+
 	_expected_animation = (
-		view_model.get_animation_path(&"equip")
+		view_model.get_animation_path(equip_animation)
 	)
 
-	if not view_model.start_transition(&"equip"):
+	if not view_model.start_transition(equip_animation):
 		_finish_weapon_switch()
 
 func _on_switch_animation_finished(
@@ -363,6 +374,13 @@ func _finish_weapon_switch() -> void:
 		view_model.play_idle()
 	else:
 		view_model.apply_idle_pose()
+		
+	if is_instance_valid(gun):
+		if is_instance_valid(gun.slide_mesh):
+			print(
+				"Slide position after idle: ",
+				gun.slide_mesh.position
+			)
 
 
 # ==================================================

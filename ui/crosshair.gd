@@ -214,6 +214,41 @@ var shot_recovery_duration: float = 0.15
 
 
 # ==================================================
+# ADS
+# ==================================================
+
+@export_category("ADS")
+
+@export var hide_on_ads: bool = true:
+	set(value):
+		hide_on_ads = value
+		queue_redraw()
+
+@export_range(0.0, 1.0, 0.01)
+var ads_alpha: float = 0.0:
+	set(value):
+		ads_alpha = value
+		queue_redraw()
+
+
+# ==================================================
+# DYNAMIC SPREAD
+# ==================================================
+
+@export_category("Dynamic Spread")
+
+@export var dynamic_spread_enabled: bool = true
+
+@export_range(0.0, 20.0, 0.1)
+var spread_pixels_per_degree: float = 6.0
+
+@export_range(0.0, 100.0, 0.1)
+var max_spread_offset: float = 50.0
+
+@export var spread_open_speed: float = 22.0
+@export var spread_close_speed: float = 12.0
+
+# ==================================================
 # INTERNAL STATE
 # ==================================================
 
@@ -261,12 +296,22 @@ var shot_tween: Tween
 var _last_hit_was_kill: bool = false
 var _main_theme: Theme
 
+var aim_weight: float = 0.0:
+	set(value):
+		aim_weight = clampf(value, 0.0, 1.0)
+		queue_redraw()
+		
+var spread_offset: float = 0.0:
+	set(value):
+		spread_offset = value
+		queue_redraw()
 
 # ==================================================
 # INITIALIZATION
 # ==================================================
 
 func _ready() -> void:
+	
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	resized.connect(queue_redraw)
@@ -402,7 +447,29 @@ func _draw() -> void:
 # ==================================================
 
 func draw_crosshair(center: Vector2) -> void:
-	var current_gap: float = gap + shot_offset
+	var visibility_weight: float = 1.0
+
+	if hide_on_ads:
+		visibility_weight = lerpf(
+			1.0,
+			ads_alpha,
+			aim_weight
+		)
+
+	if visibility_weight <= 0.001:
+		return
+
+	var current_color: Color = resolved_crosshair_color
+	var current_outline: Color = resolved_outline_color
+
+	current_color.a *= visibility_weight
+	current_outline.a *= visibility_weight
+
+	var current_gap: float = (
+		gap
+		+ shot_offset
+		+ spread_offset
+	)
 
 	for direction in CROSSHAIR_DIRECTIONS:
 
@@ -431,14 +498,14 @@ func draw_crosshair(center: Vector2) -> void:
 			draw_line(
 				outline_start,
 				outline_end,
-				resolved_outline_color,
+				current_outline,
 				line_width + outline_width * 2.0
 			)
 
 		draw_line(
 			start,
 			end,
-			resolved_crosshair_color,
+			current_color,
 			line_width
 		)
 
@@ -450,15 +517,14 @@ func draw_crosshair(center: Vector2) -> void:
 			draw_circle(
 				center,
 				radius + outline_width,
-				resolved_outline_color
+				current_outline
 			)
 
 		draw_circle(
 			center,
 			radius,
-			resolved_crosshair_color
+			current_color
 		)
-
 
 # ==================================================
 # HITMARKER
@@ -636,3 +702,44 @@ func _kill_shot_tween() -> void:
 		shot_tween.kill()
 
 	shot_tween = null
+
+
+# ==================================================
+# DYNAMIC SPREAD UPDATE
+# ==================================================
+
+func update_weapon_spread(
+	spread: float,
+	delta: float
+) -> void:
+
+	var target: float = 0.0
+
+	if dynamic_spread_enabled:
+		target = clampf(
+			spread * spread_pixels_per_degree,
+			0.0,
+			max_spread_offset
+		)
+
+	var speed: float = (
+		spread_open_speed
+		if target > spread_offset
+		else spread_close_speed
+	)
+
+	var next_offset: float = lerpf(
+		spread_offset,
+		target,
+		1.0 - exp(-maxf(speed, 0.0) * delta)
+	)
+
+	if absf(next_offset - target) < 0.01:
+		next_offset = target
+
+	if not is_equal_approx(spread_offset, next_offset):
+		spread_offset = next_offset
+
+
+func reset_weapon_spread() -> void:
+	spread_offset = 0.0

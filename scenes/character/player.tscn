@@ -112,9 +112,12 @@ camera = NodePath("..")
 player = NodePath("../../..")
 
 [node name="ViewModel" parent="Head/Camera3D/WeaponHolder" unique_id=263123410 instance=ExtResource("7_s1cdg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 
-[node name="AimController" type="Node" parent="Head/Camera3D/WeaponHolder" unique_id=1677131706]
+[node name="AimController" type="Node" parent="Head/Camera3D/WeaponHolder" unique_id=1677131706 node_paths=PackedStringArray("crosshair")]
 script = ExtResource("6_7jfl7")
+ads_position = Vector3(-0.15, 0.165, 0.28)
+crosshair = NodePath("../../../HUD/Crosshair")
 
 [node name="MotionController" type="Node" parent="Head/Camera3D/WeaponHolder" unique_id=750344443]
 script = ExtResource("7_eff70")
@@ -145,6 +148,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3_yj68g")
+dynamic_spread_enabled = null
+spread_pixels_per_degree = null
+max_spread_offset = null
+spread_open_speed = null
+spread_close_speed = null
 
 [node name="WeaponContainer" type="HBoxContainer" parent="Head/HUD" unique_id=1750515584]
 anchors_preset = 7
@@ -216,10 +224,11 @@ max_distance = 20.0
 
 [node name="Components" type="Node" parent="." unique_id=378777130]
 
-[node name="CombatComponent" type="Node" parent="Components" unique_id=1281465691 node_paths=PackedStringArray("player", "weapon_holder", "shoot_raycast", "crosshair")]
+[node name="CombatComponent" type="Node" parent="Components" unique_id=1281465691 node_paths=PackedStringArray("player", "weapon_holder", "movement_component", "shoot_raycast", "crosshair")]
 script = ExtResource("8_j4nxn")
 player = NodePath("../..")
 weapon_holder = NodePath("../../Head/Camera3D/WeaponHolder")
+movement_component = NodePath("../MovementComponent")
 shoot_raycast = NodePath("../../Head/Camera3D/ShootRayCast")
 crosshair = NodePath("../../Head/HUD/Crosshair")
 bullet_impact_scene = ExtResource("9_28m0y")

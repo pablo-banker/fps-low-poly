@@ -6,8 +6,8 @@ extends Node3D
 @onready var weapon_pivot: Node3D = $WeaponPivot
 @onready var weapon_animation_controller: WeaponAnimationController = $WeaponAnimationController
 
-@onready var hand_target_r = $HandTarget_R
-@onready var hand_target_l = $HandTarget_L
+@onready var hand_target_r: HandTarget = $HandTarget_R
+@onready var hand_target_l: HandTarget = $HandTarget_L
 
 @onready var item_pivot: Node3D = $ItemPivot
 
@@ -54,32 +54,50 @@ func clean_item_pivot() -> void:
 # ==================================================
 
 func set_gun(new_gun: Gun) -> void:
-	hand_target_r.grip_weight = 0.0
-	hand_target_l.grip_weight = 0.0
 
-	gun = new_gun
-	
+	# Clear previous grips and weights.
+
+	hand_target_r.clear_grips()
+	hand_target_l.clear_grips()
+
 	weapon_animation_controller.clear_parts()
 
-	if is_instance_valid(gun):
-		weapon_animation_controller.bind_parts(
-			gun.magazine_mesh,
-			gun.slide_mesh,
-			gun.trigger_mesh
-		)
+	gun = new_gun
 
 	if not is_instance_valid(gun):
 		current_library = &"unarmed"
-
-		hand_target_r.grip = null
-		hand_target_l.grip = null
-
 		return
 
 	current_library = gun.animation_library
 
+	# Bind animated parts.
+
+	weapon_animation_controller.bind_parts(
+		gun.magazine_mesh,
+		gun.slide_mesh,
+		gun.trigger_mesh
+	)
+
+	# Primary grips.
+
 	hand_target_r.grip = gun.grip_r
 	hand_target_l.grip = gun.grip_l
+
+	# Secondary grips.
+
+	hand_target_r.slide_grip = gun.slide_grip
+	hand_target_l.slide_grip = gun.slide_grip
+
+	hand_target_r.magazine_grip = gun.magazine_grip
+	hand_target_l.magazine_grip = gun.magazine_grip
+	
+	print("Gun SlideGrip: ", gun.slide_grip)
+	print("Gun MagazineGrip: ", gun.magazine_grip)
+
+	print("HandTarget_L SlideGrip: ", hand_target_l.slide_grip)
+	print("HandTarget_L MagazineGrip: ", hand_target_l.magazine_grip)
+
+	# Enable primary grips.
 
 	hand_target_r.grip_weight = (
 		1.0 if is_instance_valid(gun.grip_r) else 0.0
@@ -88,10 +106,9 @@ func set_gun(new_gun: Gun) -> void:
 	hand_target_l.grip_weight = (
 		1.0 if is_instance_valid(gun.grip_l) else 0.0
 	)
-	
-	weapon_pivot.visible = is_instance_valid(new_gun)
-	item_pivot.hide()
 
+	weapon_pivot.show()
+	item_pivot.hide()
 
 func get_gun() -> Gun:
 	return gun
@@ -143,6 +160,9 @@ func set_item(item: ItemInstance) -> bool:
 		return false
 
 	clear_item()
+	
+	hand_target_r.clear_grips()
+	hand_target_l.clear_grips()
 
 	equipped_item = item
 	item_model = model
@@ -169,11 +189,8 @@ func clear_item() -> void:
 	if equipped_item == null:
 		return
 
-	hand_target_r.grip_weight = 0.0
-	hand_target_l.grip_weight = 0.0
-
-	hand_target_r.grip = null
-	hand_target_l.grip = null
+	hand_target_r.clear_grips()
+	hand_target_l.clear_grips()
 
 	if is_instance_valid(item_model):
 		item_model.hide()

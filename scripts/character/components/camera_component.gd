@@ -1,36 +1,78 @@
-extends Node
 class_name PlayerCameraComponent
+extends Node
+
+
+# ==================================================
+# REFERENCES
+# ==================================================
 
 @export_category("References")
+
 @export var player: CharacterBody3D
 @export var head: Node3D
 @export var camera: Camera3D
 @export var weapon_holder: WeaponHolder
 
+
+# ==================================================
+# MOUSE LOOK
+# ==================================================
+
 @export_category("Mouse Look")
+
 @export var mouse_sensitivity: float = 0.002
 
+
+# ==================================================
+# HEAD BOBBING
+# ==================================================
+
 @export_category("Head Bobbing")
+
 @export var head_bob_frequency: float = 12.0
 @export var head_bob_amount: float = 0.015
 @export var head_bob_speed: float = 12.0
 
+
+# ==================================================
+# CAMERA TILT
+# ==================================================
+
 @export_category("Camera Tilt")
+
 @export var tilt_amount: float = 0.2
 @export var tilt_speed: float = 12.0
 
+
+# ==================================================
+# LANDING EFFECT
+# ==================================================
+
 @export_category("Landing Effect")
+
 @export var landing_intensity: float = 0.008
 @export var landing_recovery: float = 12.0
 @export var landing_max_offset: float = 0.12
 
-@export_category("Camera Recoil")
+
+# ==================================================
+# CAMERA RECOIL FALLBACK
+# ==================================================
+
+@export_category("Camera Recoil Fallback")
+
 @export var recoil_strength: float = 1.5
 @export var recoil_speed: float = 25.0
 @export var recoil_recovery: float = 12.0
+@export var recoil_max: float = 4.0
 
+
+# ==================================================
+# INTERNAL STATE
+# ==================================================
 
 var camera_initial_position: Vector3
+var camera_initial_rotation: Vector3
 
 var head_bob_time: float = 0.0
 var head_bob_offset: Vector3 = Vector3.ZERO
@@ -41,22 +83,37 @@ var landing_offset: float = 0.0
 var recoil_target: float = 0.0
 var recoil_current: float = 0.0
 
-
 var gun: Gun
+
+
+# ==================================================
+# INITIALIZATION
+# ==================================================
 
 func _ready() -> void:
 	camera_initial_position = camera.position
+	camera_initial_rotation = camera.rotation
 
-	weapon_holder.weapon_changed.connect(on_weapon_changed)
+	weapon_holder.weapon_changed.connect(
+		on_weapon_changed
+	)
 
 	on_weapon_changed(weapon_holder.gun)
 
+
+# ==================================================
+# INPUT
+# ==================================================
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			handle_mouse_look(event)
 
+
+# ==================================================
+# UPDATE
+# ==================================================
 
 func update_camera(delta: float) -> void:
 	handle_landing_recovery(delta)
@@ -65,6 +122,10 @@ func update_camera(delta: float) -> void:
 	handle_recoil(delta)
 
 
+# ==================================================
+# WEAPON CHANGE
+# ==================================================
+
 func on_weapon_changed(new_gun: Gun) -> void:
 	if is_instance_valid(gun):
 		if gun.fired.is_connected(add_recoil):
@@ -72,13 +133,15 @@ func on_weapon_changed(new_gun: Gun) -> void:
 
 	gun = new_gun
 
-	recoil_target = 0.0
-	recoil_current = 0.0
+	reset_recoil()
 
 	if is_instance_valid(gun):
 		gun.fired.connect(add_recoil)
 
+
+# ==================================================
 # MOUSE LOOK
+# ==================================================
 
 func handle_mouse_look(
 	event: InputEventMouseMotion
@@ -99,7 +162,9 @@ func handle_mouse_look(
 	)
 
 
+# ==================================================
 # HEAD BOBBING
+# ==================================================
 
 func handle_head_bobbing(delta: float) -> void:
 	var real_velocity = player.get_real_velocity()
@@ -119,7 +184,9 @@ func handle_head_bobbing(delta: float) -> void:
 		)
 
 		head_bob_time += (
-			delta * head_bob_frequency * multiplier
+			delta
+			* head_bob_frequency
+			* multiplier
 		)
 
 		target.x = sin(head_bob_time * 0.5)
@@ -129,17 +196,19 @@ func handle_head_bobbing(delta: float) -> void:
 
 	head_bob_offset = head_bob_offset.lerp(
 		target,
-		1.0 - exp(-head_bob_speed * delta)
+		smooth_weight(head_bob_speed, delta)
 	)
 
 	camera.position = (
 		camera_initial_position
 		+ head_bob_offset
-		+ Vector3(0, landing_offset, 0)
+		+ Vector3(0.0, landing_offset, 0.0)
 	)
 
 
+# ==================================================
 # CAMERA TILT
+# ==================================================
 
 func handle_camera_tilt(delta: float) -> void:
 	var local_velocity = (
@@ -148,13 +217,17 @@ func handle_camera_tilt(delta: float) -> void:
 	)
 
 	var lateral_movement = clampf(
-		local_velocity.x / maxf(player.normal_speed, 0.001),
+		local_velocity.x / maxf(
+			player.normal_speed,
+			0.001
+		),
 		-1.0,
 		1.0
 	)
 
 	var target_tilt = (
-		-lateral_movement * deg_to_rad(tilt_amount)
+		-lateral_movement
+		* deg_to_rad(tilt_amount)
 	)
 
 	if not player.is_on_floor():
@@ -163,13 +236,18 @@ func handle_camera_tilt(delta: float) -> void:
 	current_tilt = lerpf(
 		current_tilt,
 		target_tilt,
-		1.0 - exp(-tilt_speed * delta)
+		smooth_weight(tilt_speed, delta)
 	)
 
-	camera.rotation.z = current_tilt
+	camera.rotation.z = (
+		camera_initial_rotation.z
+		+ current_tilt
+	)
 
 
+# ==================================================
 # LANDING
+# ==================================================
 
 func apply_landing(fall_speed: float) -> void:
 	landing_offset = -minf(
@@ -182,27 +260,107 @@ func handle_landing_recovery(delta: float) -> void:
 	landing_offset = lerpf(
 		landing_offset,
 		0.0,
-		1.0 - exp(-landing_recovery * delta)
+		smooth_weight(landing_recovery, delta)
 	)
 
 
-# RECOIL
+# ==================================================
+# RECOIL DATA
+# ==================================================
+
+func get_recoil_data() -> WeaponRecoilData:
+	if not is_instance_valid(gun):
+		return null
+
+	if not is_instance_valid(gun.recoil_controller):
+		return null
+
+	return gun.recoil_controller.recoil_data
+
+
+# ==================================================
+# CAMERA RECOIL
+# ==================================================
 
 func add_recoil() -> void:
-	recoil_target += deg_to_rad(recoil_strength)
+	var data := get_recoil_data()
+
+	var strength: float = recoil_strength
+	var max_recoil: float = recoil_max
+
+	if data != null:
+
+		strength = data.camera_recoil_strength
+		max_recoil = data.camera_recoil_max
+
+		strength *= lerpf(
+			1.0,
+			data.camera_recoil_ads_multiplier,
+			clampf(
+				weapon_holder.aim_weight,
+				0.0,
+				1.0
+			)
+		)
+
+	recoil_target += deg_to_rad(strength)
+
+	recoil_target = clampf(
+		recoil_target,
+		0.0,
+		deg_to_rad(maxf(max_recoil, 0.0))
+	)
 
 
 func handle_recoil(delta: float) -> void:
+	var data := get_recoil_data()
+
+	var speed: float = recoil_speed
+	var recovery: float = recoil_recovery
+
+	if data != null:
+		speed = data.camera_recoil_speed
+		recovery = data.camera_recoil_recovery
+
 	recoil_target = lerpf(
 		recoil_target,
 		0.0,
-		1.0 - exp(-recoil_recovery * delta)
+		smooth_weight(recovery, delta)
 	)
 
 	recoil_current = lerpf(
 		recoil_current,
 		recoil_target,
-		1.0 - exp(-recoil_speed * delta)
+		smooth_weight(speed, delta)
 	)
 
-	camera.rotation.x = recoil_current
+	camera.rotation.x = (
+		camera_initial_rotation.x
+		+ recoil_current
+	)
+
+
+# ==================================================
+# RECOIL RESET
+# ==================================================
+
+func reset_recoil() -> void:
+	recoil_target = 0.0
+	recoil_current = 0.0
+
+	if is_instance_valid(camera):
+		camera.rotation.x = camera_initial_rotation.x
+
+
+# ==================================================
+# SMOOTHING
+# ==================================================
+
+func smooth_weight(
+	speed: float,
+	delta: float
+) -> float:
+
+	return 1.0 - exp(
+		-maxf(speed, 0.0) * delta
+	)

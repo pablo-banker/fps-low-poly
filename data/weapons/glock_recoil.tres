@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WeaponRecoilData" format=3 uid="uid://dtwaxaykomhhu"]
+
+[ext_resource type="Script" uid="uid://ddyd6k01v22q6" path="res://scripts/weapons/weapon_recoil_data.gd" id="1_g53po"]
+
+[resource]
+script = ExtResource("1_g53po")
+recoil_pattern = PackedVector2Array(0, 0, 0.1, 0.4, -0.1, 0.8, 0.2, 1.2, 0.3, 1.5, -0.2, 1.8, -0.4, 2, 0.1, 2.2)
+metadata/_custom_type_script = "uid://ddyd6k01v22q6"

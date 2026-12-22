@@ -7,7 +7,7 @@
 [node name="BottleModel" parent="." unique_id=523715514 instance=ExtResource("1_lf0gr")]
 
 [node name="Grip_R" type="Marker3D" parent="." unique_id=1794623121]
-transform = Transform3D(-0.17363346, 0.8109118, -0.5588149, 0.793066, -0.22127855, -0.56752264, -0.58386433, -0.54171795, -0.60468525, 0.07735046, 0.04553163, 0.058883667)
+transform = Transform3D(-0.59759265, 0.34082666, 0.7257549, 0.022916606, 0.912048, -0.40944317, -0.8014721, -0.22804843, -0.55284375, 0.11388922, -0.029200286, -0.1777957)
 metadata/_edit_lock_ = true
 
 [editable path="BottleModel"]

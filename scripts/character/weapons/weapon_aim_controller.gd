@@ -3,25 +3,28 @@ extends Node
 
 @export_category("ADS")
 @export var ads_position: Vector3 = Vector3(
-	0.055, -0.32, -0.45
+	-0.15, 0.115, 0.28
 )
 
 @export var ads_speed: float = 12.0
 @export var ads_fov: float = 65.0
 
-@export_range(0.0, 1.0) var ads_sway_multiplier: float = 0.2
-@export_range(0.0, 1.0) var ads_bob_multiplier: float = 0.15
-@export_range(0.0, 1.0) var ads_movement_multiplier: float = 0.15
-@export_range(0.0, 1.0) var ads_tilt_multiplier: float = 0.1
+@export_range(0.0, 1.0) var ads_sway_multiplier: float = 0.15
+@export_range(0.0, 1.0) var ads_bob_multiplier: float = 0.10
+@export_range(0.0, 1.0) var ads_movement_multiplier: float = 0.10
+@export_range(0.0, 1.0) var ads_tilt_multiplier: float = 0.05
 @export_range(0.0, 1.0) var ads_vertical_multiplier: float = 0.25
-@export_range(0.0, 1.0) var ads_crouch_multiplier: float = 0.1
-
+@export_range(0.0, 1.0) var ads_crouch_multiplier: float = 0
 
 @export_category("Item Aim")
 
 @export var item_aim_zoom: float = 10.0
 @export var item_aim_speed: float = 10.0
 
+
+@export_category("References")
+
+@export var crosshair: GameCrosshair
 
 var default_fov: float
 var is_aiming: bool = false
@@ -45,10 +48,16 @@ func update_aim(delta: float, gun: Gun) -> void:
 	handle_ads(delta, gun)
 	update_equipment_fov(delta)
 
+	if is_instance_valid(crosshair):
+		crosshair.aim_weight = aim_weight
+
 
 func reset_weapon_aim() -> void:
 	is_aiming = false
 	aim_weight = 0.0
+
+	if is_instance_valid(crosshair):
+		crosshair.aim_weight = 0.0
 
 
 # ==================================================
@@ -58,6 +67,7 @@ func reset_weapon_aim() -> void:
 func handle_ads(delta: float, gun: Gun) -> void:
 	is_aiming = (
 		is_instance_valid(gun)
+		and not _player.is_dead
 		and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 		and Input.is_action_pressed("aim")
 		and not gun.is_reloading
