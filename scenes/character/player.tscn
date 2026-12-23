@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bddjmbiypcwm5" path="res://ui/health/health.tscn" id="6_iqsei"]
 [ext_resource type="AudioStream" uid="uid://c2sgnce2sikrh" path="res://audio/landing-ground.mp3" id="7_6cv16"]
 [ext_resource type="Script" uid="uid://dqrpicg841ufy" path="res://scripts/character/weapons/weapon_motion_controller.gd" id="7_eff70"]
-[ext_resource type="PackedScene" uid="uid://dm6bl3c3qim6r" path="res://scenes/character/model/view_model_v2.tscn" id="7_s1cdg"]
+[ext_resource type="PackedScene" uid="uid://dm6bl3c3qim6r" path="res://scenes/character/model/view_model.tscn" id="7_s1cdg"]
 [ext_resource type="Script" uid="uid://c6tx2xle4uyvq" path="res://scripts/character/components/combat_component.gd" id="8_j4nxn"]
 [ext_resource type="PackedScene" uid="uid://ds65xrjftuba4" path="res://scenes/bullet_impact/BulletImpact.tscn" id="9_28m0y"]
 [ext_resource type="Shader" uid="uid://c00kuv26ufqtw" path="res://assets/shaders/ShaderDamageVignette.gdshader" id="9_tffgl"]

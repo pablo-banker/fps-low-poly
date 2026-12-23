@@ -24,7 +24,7 @@ extends Node
 @export var auto_equip_next_item: bool = true
 
 @export var pickup_cooldown: float = 0.5
-@export var collision_immunity_duration: float = 0.25
+@export var collision_immunity_duration: float = 1.0
 
 
 @export_category("Drop")
