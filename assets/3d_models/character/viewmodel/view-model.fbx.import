@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://laj7c1yyjao3"
-path="res://.godot/imported/view-model.fbx-27654e81eedc2016fd5dee9b35eb814d.scn"
+path="res://.godot/imported/view-model.fbx-0e40b6c0b0ccecd289f8f6c03b011b16.scn"
 
 [deps]
 
-source_file="res://assets/3d_models/character/viewmodel/new-character/view-model.fbx"
-dest_files=["res://.godot/imported/view-model.fbx-27654e81eedc2016fd5dee9b35eb814d.scn"]
+source_file="res://assets/3d_models/character/viewmodel/view-model.fbx"
+dest_files=["res://.godot/imported/view-model.fbx-0e40b6c0b0ccecd289f8f6c03b011b16.scn"]
 
 [params]
 
