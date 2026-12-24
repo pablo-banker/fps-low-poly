@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://4kirvuc5ihkc"]
+
+[ext_resource type="Script" uid="uid://dehm71smahax5" path="res://scripts/environment/door_controller.gd" id="1_iu420"]
+[ext_resource type="PackedScene" uid="uid://dly0thpioxe61" path="res://assets/3d_models/environment/Doors/Door_110cm.fbx" id="1_ream6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ibv3c"]
+size = Vector3(1.09, 2.14, 0.4)
+
+[node name="Door110Cm" type="Node3D" unique_id=1706797314 node_paths=PackedStringArray("hinge", "handle")]
+script = ExtResource("1_iu420")
+hinge = NodePath("Hinge")
+handle = NodePath("Hinge/Door_110cm/Door_110cm/HandleMesh")
+
+[node name="Hinge" type="AnimatableBody3D" parent="." unique_id=933856484]
+
+[node name="Door_110cm" parent="Hinge" unique_id=663814849 instance=ExtResource("1_ream6")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge" unique_id=1521365699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.075, 0)
+shape = SubResource("BoxShape3D_ibv3c")
+
+[node name="InteractionPoint" type="Marker3D" parent="Hinge" unique_id=2040686735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.15, 0)
+
+[editable path="Hinge/Door_110cm"]

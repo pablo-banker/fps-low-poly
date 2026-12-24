@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d3bmls6ja86lf"]
+
+[ext_resource type="PackedScene" uid="uid://c5cmeamfcr7jo" path="res://assets/3d_models/environment/Lighting/Light_Fluorescent_120cm.fbx" id="1_trdpw"]
+
+[node name="Light_Fluorescent_120Cm" type="Node3D" unique_id=1626829797]
+
+[node name="Light_Fluorescent_120cm" parent="." unique_id=1419417855 instance=ExtResource("1_trdpw")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1936754833]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.09, 0)
+light_color = Color(0.9529412, 0.9490196, 0.87058824, 1)
+light_energy = 1.5
+spot_range = 7.0
+spot_angle = 65.0

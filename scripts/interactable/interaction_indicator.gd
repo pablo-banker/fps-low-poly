@@ -69,6 +69,9 @@ func _ready() -> void:
 	sprite.texture = ui_viewport.get_texture()
 	sprite.modulate.a = 0.0
 
+	sprite.no_depth_test = true
+	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+
 	hide()
 
 	ui_viewport.render_target_update_mode = (

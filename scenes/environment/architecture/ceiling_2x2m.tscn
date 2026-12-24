@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://vaaanb7g828t"]
+
+[ext_resource type="PackedScene" uid="uid://66rl4qrpvks0" path="res://assets/3d_models/environment/Architecture/Ceiling_2x2m.fbx" id="1_t6o50"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ibv3c"]
+size = Vector3(2, 0.2, 2)
+
+[node name="Ceiling_2x2m" type="StaticBody3D" unique_id=863618606]
+
+[node name="Ceiling_2x2m" parent="." unique_id=1790242126 instance=ExtResource("1_t6o50")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=370526371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("BoxShape3D_ibv3c")

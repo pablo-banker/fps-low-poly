@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bh44jta7nbrfb"]
+
+[ext_resource type="PackedScene" uid="uid://ba7prf634l11m" path="res://assets/3d_models/environment/Architecture/Wall_Doorway_2m.fbx" id="1_kfc2o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_va1od"]
+size = Vector3(0.4, 2.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x2fh0"]
+size = Vector3(0.4, 2.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lkb4j"]
+size = Vector3(2, 1, 0.2)
+
+[node name="WallDoorway2m" type="StaticBody3D" unique_id=1434559682]
+
+[node name="Wall_Doorway_2m" parent="." unique_id=268243803 instance=ExtResource("1_kfc2o")]
+
+[node name="CollisionLeft" type="CollisionShape3D" parent="." unique_id=804707192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.1, 0)
+shape = SubResource("BoxShape3D_va1od")
+
+[node name="CollisionRight" type="CollisionShape3D" parent="." unique_id=750123528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.1, 0)
+shape = SubResource("BoxShape3D_x2fh0")
+
+[node name="CollisionTop" type="CollisionShape3D" parent="." unique_id=430769501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+shape = SubResource("BoxShape3D_lkb4j")

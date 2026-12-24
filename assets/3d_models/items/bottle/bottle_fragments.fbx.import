@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b74mveevd2c04"
-path="res://.godot/imported/bottle_fragments.fbx-f1b79cfd83401560d8aeb66fc08c48fb.scn"
+path="res://.godot/imported/bottle_fragments.fbx-536b543d2651761357cba4b4a5c5d6f1.scn"
 
 [deps]
 
-source_file="res://assets/3d_models/bottle/bottle_fragments.fbx"
-dest_files=["res://.godot/imported/bottle_fragments.fbx-f1b79cfd83401560d8aeb66fc08c48fb.scn"]
+source_file="res://assets/3d_models/items/bottle/bottle_fragments.fbx"
+dest_files=["res://.godot/imported/bottle_fragments.fbx-536b543d2651761357cba4b4a5c5d6f1.scn"]
 
 [params]
 

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bsp747lixa27k"]
+
+[ext_resource type="PackedScene" uid="uid://cs2nrfoyob7wt" path="res://assets/3d_models/environment/Architecture/Wall_2m.fbx" id="1_6lct6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ibv3c"]
+size = Vector3(2, 3.2, 0.2)
+
+[node name="Wall2m" type="StaticBody3D" unique_id=863618606]
+
+[node name="Wall_2m" parent="." unique_id=2054622131 instance=ExtResource("1_6lct6")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=370526371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("BoxShape3D_ibv3c")

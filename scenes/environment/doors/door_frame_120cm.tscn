@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ba7vrdedi2sse"]
+
+[ext_resource type="PackedScene" uid="uid://dtd61dx2fownh" path="res://assets/3d_models/environment/Doors/DoorFrame_120cm.fbx" id="1_0pixr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ibv3c"]
+size = Vector3(0.05, 2.15, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cwv70"]
+size = Vector3(0.05, 2.15, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_waunt"]
+size = Vector3(1.2, 0.05, 0.24)
+
+[node name="DoorFrame_120cm" type="StaticBody3D" unique_id=918442552]
+
+[node name="DoorFrame_120cm" parent="." unique_id=2078545308 instance=ExtResource("1_0pixr")]
+
+[node name="CollisionLeft" type="CollisionShape3D" parent="." unique_id=2030966566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.575, 1.075, 0)
+shape = SubResource("BoxShape3D_ibv3c")
+
+[node name="CollisionRight" type="CollisionShape3D" parent="." unique_id=767160805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.575, 1.075, 0)
+shape = SubResource("BoxShape3D_cwv70")
+
+[node name="CollisionTop" type="CollisionShape3D" parent="." unique_id=1062309931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.175, 0)
+shape = SubResource("BoxShape3D_waunt")

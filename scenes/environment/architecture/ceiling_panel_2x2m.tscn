@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c7rwo34cwwojo"]
+
+[ext_resource type="PackedScene" uid="uid://dapmot1cu3ucd" path="res://assets/3d_models/environment/Architecture/Ceiling_Panel_2x2m.fbx" id="1_5xprg"]
+
+[node name="CeilingPanel2x2m" type="Node3D" unique_id=2103053329]
+
+[node name="Ceiling_Panel_2x2m" parent="." unique_id=795901495 instance=ExtResource("1_5xprg")]

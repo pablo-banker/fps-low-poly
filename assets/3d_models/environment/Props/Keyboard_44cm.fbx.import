@@ -3,23 +3,23 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dcedg62imc5en"
-path="res://.godot/imported/shell.fbx-cd66f2d15ec86d026999204e7d8a56a9.scn"
+uid="uid://ccmh5l8qy26ws"
+path="res://.godot/imported/Keyboard_44cm.fbx-cb7a2c9ebfba8fbcbf79d6b60b708d60.scn"
 
 [deps]
 
-source_file="res://assets/3d_models/shell/shell.fbx"
-dest_files=["res://.godot/imported/shell.fbx-cd66f2d15ec86d026999204e7d8a56a9.scn"]
+source_file="res://assets/3d_models/environment/Props/Keyboard_44cm.fbx"
+dest_files=["res://.godot/imported/Keyboard_44cm.fbx-cb7a2c9ebfba8fbcbf79d6b60b708d60.scn"]
 
 [params]
 
-nodes/root_type="RigidBody3D"
-nodes/root_name="Shell"
+nodes/root_type=""
+nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
-nodes/root_scale=3.0
+nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
@@ -39,13 +39,7 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={
-"nodes": {
-"PATH:AnimationPlayer": {
-"import/skip_import": true
-}
-}
-}
+_subresources={}
 fbx/importer=0
 fbx/allow_geometry_helper_nodes=false
 fbx/embedded_image_handling=1

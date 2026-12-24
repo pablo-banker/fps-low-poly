@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dfb6ptu22007s"]
+
+[ext_resource type="PackedScene" uid="uid://dt5frlmnr656k" path="res://assets/3d_models/environment/Architecture/Pillar_40cm.fbx" id="1_sajnm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ibv3c"]
+size = Vector3(0.4, 3.2, 0.4)
+
+[node name="Pillar_40cm" type="StaticBody3D" unique_id=863618606]
+
+[node name="Pillar_40cm" parent="." unique_id=2006898213 instance=ExtResource("1_sajnm")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=370526371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("BoxShape3D_ibv3c")

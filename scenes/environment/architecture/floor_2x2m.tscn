@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://mksy2v2gt2a8"]
+
+[ext_resource type="PackedScene" uid="uid://6l1b8qiia5i3" path="res://assets/3d_models/environment/Architecture/Floor_2x2m.fbx" id="1_pme7w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ibv3c"]
+size = Vector3(2, 0.2, 2)
+
+[node name="Floor2x2m" type="StaticBody3D" unique_id=517217128]
+
+[node name="Floor_2x2m" parent="." unique_id=5694040 instance=ExtResource("1_pme7w")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=400890842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_ibv3c")

@@ -1,0 +1,1079 @@
+[gd_scene format=3 uid="uid://fhccpevbalv"]
+
+[ext_resource type="PackedScene" uid="uid://mksy2v2gt2a8" path="res://scenes/environment/architecture/floor_2x2m.tscn" id="1_2djvx"]
+[ext_resource type="PackedScene" uid="uid://bsp747lixa27k" path="res://scenes/environment/architecture/wall_2m.tscn" id="2_qdh5e"]
+[ext_resource type="PackedScene" uid="uid://dxfdr1yjy5rqh" path="res://scenes/environment/elevators/elevator_240cm.tscn" id="2_uvc87"]
+[ext_resource type="PackedScene" uid="uid://bh44jta7nbrfb" path="res://scenes/environment/architecture/wall_doorway_2m.tscn" id="3_uvc87"]
+[ext_resource type="PackedScene" uid="uid://dfb6ptu22007s" path="res://scenes/environment/architecture/pillar_40cm.tscn" id="4_t0hvh"]
+[ext_resource type="PackedScene" uid="uid://ba7vrdedi2sse" path="res://scenes/environment/doors/door_frame_120cm.tscn" id="5_1ey3t"]
+[ext_resource type="PackedScene" uid="uid://vaaanb7g828t" path="res://scenes/environment/architecture/ceiling_2x2m.tscn" id="5_r72dd"]
+[ext_resource type="PackedScene" uid="uid://c7rwo34cwwojo" path="res://scenes/environment/architecture/ceiling_panel_2x2m.tscn" id="6_ijn0p"]
+[ext_resource type="PackedScene" uid="uid://4kirvuc5ihkc" path="res://scenes/environment/doors/door_110cm.tscn" id="6_t0hvh"]
+[ext_resource type="PackedScene" uid="uid://d3bmls6ja86lf" path="res://scenes/environment/lighting/light_fluorescent_120cm.tscn" id="11_ijn0p"]
+[ext_resource type="PackedScene" uid="uid://j4bwq00gcb4y" path="res://scenes/character/player.tscn" id="12_tyxjt"]
+
+[sub_resource type="Environment" id="Environment_gi8m4"]
+background_mode = 1
+background_color = Color(0.09411765, 0.10980392, 0.13333334, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7490196, 0.79607844, 0.8509804, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.25
+tonemap_mode = 2
+ssao_enabled = true
+ssao_intensity = 1.5
+
+[node name="Level01" type="Node3D" unique_id=804350551]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1697595383]
+environment = SubResource("Environment_gi8m4")
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=909745407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.05, 19.4)
+
+[node name="Architecture" type="Node3D" parent="." unique_id=1138386510]
+
+[node name="Floors" type="Node3D" parent="Architecture" unique_id=1076855763]
+
+[node name="Floor_00_00" parent="Architecture/Floors" unique_id=517217128 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+
+[node name="Floor_01_00" parent="Architecture/Floors" unique_id=1810679689 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 1)
+
+[node name="Floor_02_00" parent="Architecture/Floors" unique_id=1745059660 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 1)
+
+[node name="Floor_03_00" parent="Architecture/Floors" unique_id=2109262065 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 1)
+
+[node name="Floor_04_00" parent="Architecture/Floors" unique_id=2094087652 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 1)
+
+[node name="Floor_05_00" parent="Architecture/Floors" unique_id=2098018424 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 1)
+
+[node name="Floor_06_00" parent="Architecture/Floors" unique_id=1220658164 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 1)
+
+[node name="Floor_07_00" parent="Architecture/Floors" unique_id=794448110 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 1)
+
+[node name="Floor_08_00" parent="Architecture/Floors" unique_id=1577755911 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 1)
+
+[node name="Floor_00_01" parent="Architecture/Floors" unique_id=1016257891 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 3)
+
+[node name="Floor_01_01" parent="Architecture/Floors" unique_id=164513797 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3)
+
+[node name="Floor_02_01" parent="Architecture/Floors" unique_id=49660702 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 3)
+
+[node name="Floor_03_01" parent="Architecture/Floors" unique_id=1160668453 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 3)
+
+[node name="Floor_04_01" parent="Architecture/Floors" unique_id=1992020578 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 3)
+
+[node name="Floor_05_01" parent="Architecture/Floors" unique_id=1345009508 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 3)
+
+[node name="Floor_06_01" parent="Architecture/Floors" unique_id=903804277 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 3)
+
+[node name="Floor_07_01" parent="Architecture/Floors" unique_id=1843435847 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 3)
+
+[node name="Floor_08_01" parent="Architecture/Floors" unique_id=507307201 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 3)
+
+[node name="Floor_00_02" parent="Architecture/Floors" unique_id=607249550 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 5)
+
+[node name="Floor_01_02" parent="Architecture/Floors" unique_id=674764504 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 5)
+
+[node name="Floor_02_02" parent="Architecture/Floors" unique_id=500786210 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
+
+[node name="Floor_03_02" parent="Architecture/Floors" unique_id=614474199 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 5)
+
+[node name="Floor_04_02" parent="Architecture/Floors" unique_id=530387772 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 5)
+
+[node name="Floor_05_02" parent="Architecture/Floors" unique_id=1936931500 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 5)
+
+[node name="Floor_06_02" parent="Architecture/Floors" unique_id=606714365 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 5)
+
+[node name="Floor_07_02" parent="Architecture/Floors" unique_id=445817563 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 5)
+
+[node name="Floor_08_02" parent="Architecture/Floors" unique_id=150343889 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 5)
+
+[node name="Floor_00_03" parent="Architecture/Floors" unique_id=89864329 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 7)
+
+[node name="Floor_01_03" parent="Architecture/Floors" unique_id=1429857323 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 7)
+
+[node name="Floor_02_03" parent="Architecture/Floors" unique_id=2136726034 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 7)
+
+[node name="Floor_03_03" parent="Architecture/Floors" unique_id=16575319 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 7)
+
+[node name="Floor_04_03" parent="Architecture/Floors" unique_id=1576435977 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 7)
+
+[node name="Floor_05_03" parent="Architecture/Floors" unique_id=762340511 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 7)
+
+[node name="Floor_06_03" parent="Architecture/Floors" unique_id=703619614 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 7)
+
+[node name="Floor_07_03" parent="Architecture/Floors" unique_id=1749889867 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 7)
+
+[node name="Floor_08_03" parent="Architecture/Floors" unique_id=1027272597 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 7)
+
+[node name="Floor_00_04" parent="Architecture/Floors" unique_id=1080785028 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 9)
+
+[node name="Floor_01_04" parent="Architecture/Floors" unique_id=1021623515 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 9)
+
+[node name="Floor_02_04" parent="Architecture/Floors" unique_id=2060206487 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 9)
+
+[node name="Floor_03_04" parent="Architecture/Floors" unique_id=1780279882 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 9)
+
+[node name="Floor_04_04" parent="Architecture/Floors" unique_id=315735142 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 9)
+
+[node name="Floor_05_04" parent="Architecture/Floors" unique_id=1600107970 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 9)
+
+[node name="Floor_06_04" parent="Architecture/Floors" unique_id=303733492 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 9)
+
+[node name="Floor_07_04" parent="Architecture/Floors" unique_id=258653301 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 9)
+
+[node name="Floor_08_04" parent="Architecture/Floors" unique_id=1407927564 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 9)
+
+[node name="Floor_00_05" parent="Architecture/Floors" unique_id=447187428 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 11)
+
+[node name="Floor_01_05" parent="Architecture/Floors" unique_id=297201520 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 11)
+
+[node name="Floor_02_05" parent="Architecture/Floors" unique_id=917947416 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 11)
+
+[node name="Floor_03_05" parent="Architecture/Floors" unique_id=1700176998 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 11)
+
+[node name="Floor_04_05" parent="Architecture/Floors" unique_id=718878928 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 11)
+
+[node name="Floor_05_05" parent="Architecture/Floors" unique_id=281343924 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 11)
+
+[node name="Floor_06_05" parent="Architecture/Floors" unique_id=1620170059 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 11)
+
+[node name="Floor_07_05" parent="Architecture/Floors" unique_id=1668156921 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 11)
+
+[node name="Floor_08_05" parent="Architecture/Floors" unique_id=512892896 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 11)
+
+[node name="Floor_00_06" parent="Architecture/Floors" unique_id=1256081359 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 13)
+
+[node name="Floor_01_06" parent="Architecture/Floors" unique_id=439216891 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 13)
+
+[node name="Floor_02_06" parent="Architecture/Floors" unique_id=1283083336 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 13)
+
+[node name="Floor_03_06" parent="Architecture/Floors" unique_id=1530058571 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 13)
+
+[node name="Floor_04_06" parent="Architecture/Floors" unique_id=93438729 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 13)
+
+[node name="Floor_05_06" parent="Architecture/Floors" unique_id=2115000822 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 13)
+
+[node name="Floor_06_06" parent="Architecture/Floors" unique_id=1318993195 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 13)
+
+[node name="Floor_07_06" parent="Architecture/Floors" unique_id=879651233 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 13)
+
+[node name="Floor_08_06" parent="Architecture/Floors" unique_id=184034640 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 13)
+
+[node name="Floor_00_07" parent="Architecture/Floors" unique_id=418692223 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 15)
+
+[node name="Floor_01_07" parent="Architecture/Floors" unique_id=23943907 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 15)
+
+[node name="Floor_02_07" parent="Architecture/Floors" unique_id=412446440 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 15)
+
+[node name="Floor_03_07" parent="Architecture/Floors" unique_id=1618263620 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 15)
+
+[node name="Floor_04_07" parent="Architecture/Floors" unique_id=597370450 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 15)
+
+[node name="Floor_05_07" parent="Architecture/Floors" unique_id=1453524843 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 15)
+
+[node name="Floor_06_07" parent="Architecture/Floors" unique_id=966195259 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 15)
+
+[node name="Floor_07_07" parent="Architecture/Floors" unique_id=1690586628 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 15)
+
+[node name="Floor_08_07" parent="Architecture/Floors" unique_id=498564772 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 15)
+
+[node name="Floor_00_08" parent="Architecture/Floors" unique_id=954148730 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 17)
+
+[node name="Floor_01_08" parent="Architecture/Floors" unique_id=2122631246 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 17)
+
+[node name="Floor_02_08" parent="Architecture/Floors" unique_id=768967167 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 17)
+
+[node name="Floor_03_08" parent="Architecture/Floors" unique_id=1388271874 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 17)
+
+[node name="Floor_04_08" parent="Architecture/Floors" unique_id=1093710129 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 17)
+
+[node name="Floor_05_08" parent="Architecture/Floors" unique_id=2131799251 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 17)
+
+[node name="Floor_06_08" parent="Architecture/Floors" unique_id=471204499 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 17)
+
+[node name="Floor_07_08" parent="Architecture/Floors" unique_id=2046426470 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 17)
+
+[node name="Floor_08_08" parent="Architecture/Floors" unique_id=689193188 instance=ExtResource("1_2djvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 17)
+
+[node name="WallsExterior" type="Node3D" parent="Architecture" unique_id=736442122]
+
+[node name="North_00" parent="Architecture/WallsExterior" unique_id=863618606 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="North_01" parent="Architecture/WallsExterior" unique_id=876533547 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="North_02" parent="Architecture/WallsExterior" unique_id=1714029445 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="North_03" parent="Architecture/WallsExterior" unique_id=1901192742 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+
+[node name="North_04" parent="Architecture/WallsExterior" unique_id=888818778 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+
+[node name="North_05" parent="Architecture/WallsExterior" unique_id=1030045210 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 0)
+
+[node name="North_06" parent="Architecture/WallsExterior" unique_id=1335041113 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 0)
+
+[node name="North_07" parent="Architecture/WallsExterior" unique_id=314693398 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
+
+[node name="North_08" parent="Architecture/WallsExterior" unique_id=2127253193 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 0)
+
+[node name="South_02" parent="Architecture/WallsExterior" unique_id=1961000494 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 0, 18)
+
+[node name="South_03" parent="Architecture/WallsExterior" unique_id=1942819075 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7, 0, 18)
+
+[node name="South_04" parent="Architecture/WallsExterior" unique_id=906846326 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 0, 18)
+
+[node name="South_05" parent="Architecture/WallsExterior" unique_id=466550817 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11, 0, 18)
+
+[node name="South_06" parent="Architecture/WallsExterior" unique_id=373312923 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13, 0, 18)
+
+[node name="South_07" parent="Architecture/WallsExterior" unique_id=614770622 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15, 0, 18)
+
+[node name="South_08" parent="Architecture/WallsExterior" unique_id=894255566 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17, 0, 18)
+
+[node name="West_00" parent="Architecture/WallsExterior" unique_id=1414998168 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1)
+
+[node name="West_01" parent="Architecture/WallsExterior" unique_id=1102335035 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 3)
+
+[node name="West_02" parent="Architecture/WallsExterior" unique_id=1111788701 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 5)
+
+[node name="West_03" parent="Architecture/WallsExterior" unique_id=1778691513 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 7)
+
+[node name="West_04" parent="Architecture/WallsExterior" unique_id=630282434 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 9)
+
+[node name="West_05" parent="Architecture/WallsExterior" unique_id=2126439072 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 11)
+
+[node name="West_06" parent="Architecture/WallsExterior" unique_id=2032757345 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 13)
+
+[node name="West_07" parent="Architecture/WallsExterior" unique_id=993543212 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 15)
+
+[node name="West_08" parent="Architecture/WallsExterior" unique_id=298408251 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 17)
+
+[node name="East_00" parent="Architecture/WallsExterior" unique_id=1685968111 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18, 0, 1)
+
+[node name="East_01" parent="Architecture/WallsExterior" unique_id=429423540 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18, 0, 3)
+
+[node name="East_02" parent="Architecture/WallsExterior" unique_id=431055883 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18, 0, 5)
+
+[node name="East_03" parent="Architecture/WallsExterior" unique_id=308317550 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18, 0, 7)
+
+[node name="East_04" parent="Architecture/WallsExterior" unique_id=1386895740 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18, 0, 9)
+
+[node name="East_05" parent="Architecture/WallsExterior" unique_id=155086197 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18, 0, 11)
+
+[node name="East_06" parent="Architecture/WallsExterior" unique_id=184497234 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18, 0, 13)
+
+[node name="East_07" parent="Architecture/WallsExterior" unique_id=533138454 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18, 0, 15)
+
+[node name="East_08" parent="Architecture/WallsExterior" unique_id=783726702 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18, 0, 17)
+
+[node name="WallsInterior" type="Node3D" parent="Architecture" unique_id=1783685831]
+
+[node name="H_01_06" parent="Architecture/WallsInterior" unique_id=922142886 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 6)
+
+[node name="H_03_06_Doorway" parent="Architecture/WallsInterior" unique_id=1434559682 instance=ExtResource("3_uvc87")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 6)
+
+[node name="H_05_06" parent="Architecture/WallsInterior" unique_id=1539911837 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 6)
+
+[node name="H_07_06" parent="Architecture/WallsInterior" unique_id=1978282873 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 6)
+
+[node name="H_09_06_Doorway" parent="Architecture/WallsInterior" unique_id=346568803 instance=ExtResource("3_uvc87")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 6)
+
+[node name="H_11_06" parent="Architecture/WallsInterior" unique_id=1281809117 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 6)
+
+[node name="H_13_06" parent="Architecture/WallsInterior" unique_id=519785159 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 6)
+
+[node name="H_15_06" parent="Architecture/WallsInterior" unique_id=786240277 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 6)
+
+[node name="H_17_06_Doorway" parent="Architecture/WallsInterior" unique_id=1974379501 instance=ExtResource("3_uvc87")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 6)
+
+[node name="H_01_12" parent="Architecture/WallsInterior" unique_id=41765772 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 12)
+
+[node name="H_03_12_Doorway" parent="Architecture/WallsInterior" unique_id=1353664002 instance=ExtResource("3_uvc87")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 12)
+
+[node name="H_05_12" parent="Architecture/WallsInterior" unique_id=1086050462 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 12)
+
+[node name="H_07_12" parent="Architecture/WallsInterior" unique_id=1699574429 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 12)
+
+[node name="H_09_12_Doorway" parent="Architecture/WallsInterior" unique_id=874968658 instance=ExtResource("3_uvc87")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 12)
+
+[node name="H_11_12" parent="Architecture/WallsInterior" unique_id=1822891994 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 12)
+
+[node name="H_13_12" parent="Architecture/WallsInterior" unique_id=1103460565 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 12)
+
+[node name="H_15_12" parent="Architecture/WallsInterior" unique_id=1997702371 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 12)
+
+[node name="H_17_12_Doorway" parent="Architecture/WallsInterior" unique_id=750942502 instance=ExtResource("3_uvc87")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 12)
+
+[node name="V_06_01" parent="Architecture/WallsInterior" unique_id=1186877768 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0, 1)
+
+[node name="V_06_03" parent="Architecture/WallsInterior" unique_id=1312129137 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0, 3)
+
+[node name="V_06_05" parent="Architecture/WallsInterior" unique_id=190804547 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0, 5)
+
+[node name="V_12_01" parent="Architecture/WallsInterior" unique_id=1860313329 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12, 0, 1)
+
+[node name="V_12_03" parent="Architecture/WallsInterior" unique_id=465456464 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12, 0, 3)
+
+[node name="V_12_05" parent="Architecture/WallsInterior" unique_id=32155113 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12, 0, 5)
+
+[node name="V_04_07" parent="Architecture/WallsInterior" unique_id=1854420810 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, 7)
+
+[node name="V_04_09_Doorway" parent="Architecture/WallsInterior" unique_id=528363790 instance=ExtResource("3_uvc87")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, 9)
+
+[node name="V_04_11" parent="Architecture/WallsInterior" unique_id=214344933 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, 11)
+
+[node name="V_14_07" parent="Architecture/WallsInterior" unique_id=564476177 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 0, 7)
+
+[node name="V_14_09_Doorway" parent="Architecture/WallsInterior" unique_id=154223382 instance=ExtResource("3_uvc87")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 0, 9)
+
+[node name="V_14_11" parent="Architecture/WallsInterior" unique_id=222577592 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 0, 11)
+
+[node name="V_04_13" parent="Architecture/WallsInterior" unique_id=744875410 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, 13)
+
+[node name="V_04_15_Doorway" parent="Architecture/WallsInterior" unique_id=1289814170 instance=ExtResource("3_uvc87")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, 15)
+
+[node name="V_04_17" parent="Architecture/WallsInterior" unique_id=364516526 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, 17)
+
+[node name="V_12_13" parent="Architecture/WallsInterior" unique_id=1079925257 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12, 0, 13)
+
+[node name="V_12_15_Doorway" parent="Architecture/WallsInterior" unique_id=825251063 instance=ExtResource("3_uvc87")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12, 0, 15)
+
+[node name="V_12_17" parent="Architecture/WallsInterior" unique_id=1399419472 instance=ExtResource("2_qdh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12, 0, 17)
+
+[node name="Pillars" type="Node3D" parent="Architecture" unique_id=1924157684]
+
+[node name="CommonAreaPillar" parent="Architecture/Pillars" unique_id=1415802370 instance=ExtResource("4_t0hvh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 9)
+
+[node name="Ceilings" type="Node3D" parent="Architecture" unique_id=176433102]
+
+[node name="Structural" type="Node3D" parent="Architecture/Ceilings" unique_id=297942629]
+
+[node name="Ceiling_00_00" parent="Architecture/Ceilings/Structural" unique_id=1425742337 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 1)
+
+[node name="Ceiling_01_00" parent="Architecture/Ceilings/Structural" unique_id=755756863 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 1)
+
+[node name="Ceiling_02_00" parent="Architecture/Ceilings/Structural" unique_id=879206307 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 1)
+
+[node name="Ceiling_03_00" parent="Architecture/Ceilings/Structural" unique_id=397925680 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 1)
+
+[node name="Ceiling_04_00" parent="Architecture/Ceilings/Structural" unique_id=594300677 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 1)
+
+[node name="Ceiling_05_00" parent="Architecture/Ceilings/Structural" unique_id=727918648 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 1)
+
+[node name="Ceiling_06_00" parent="Architecture/Ceilings/Structural" unique_id=1827320504 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 1)
+
+[node name="Ceiling_07_00" parent="Architecture/Ceilings/Structural" unique_id=801310596 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 1)
+
+[node name="Ceiling_08_00" parent="Architecture/Ceilings/Structural" unique_id=830216238 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 1)
+
+[node name="Ceiling_00_01" parent="Architecture/Ceilings/Structural" unique_id=1533984250 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 3)
+
+[node name="Ceiling_01_01" parent="Architecture/Ceilings/Structural" unique_id=1839407962 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 3)
+
+[node name="Ceiling_02_01" parent="Architecture/Ceilings/Structural" unique_id=308036422 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 3)
+
+[node name="Ceiling_03_01" parent="Architecture/Ceilings/Structural" unique_id=1843858150 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 3)
+
+[node name="Ceiling_04_01" parent="Architecture/Ceilings/Structural" unique_id=126378435 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 3)
+
+[node name="Ceiling_05_01" parent="Architecture/Ceilings/Structural" unique_id=535779341 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 3)
+
+[node name="Ceiling_06_01" parent="Architecture/Ceilings/Structural" unique_id=418739864 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 3)
+
+[node name="Ceiling_07_01" parent="Architecture/Ceilings/Structural" unique_id=622006516 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 3)
+
+[node name="Ceiling_08_01" parent="Architecture/Ceilings/Structural" unique_id=1189210786 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 3)
+
+[node name="Ceiling_00_02" parent="Architecture/Ceilings/Structural" unique_id=1424416341 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 5)
+
+[node name="Ceiling_01_02" parent="Architecture/Ceilings/Structural" unique_id=707115210 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 5)
+
+[node name="Ceiling_02_02" parent="Architecture/Ceilings/Structural" unique_id=73715372 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 5)
+
+[node name="Ceiling_03_02" parent="Architecture/Ceilings/Structural" unique_id=1632341612 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 5)
+
+[node name="Ceiling_04_02" parent="Architecture/Ceilings/Structural" unique_id=1224807476 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 5)
+
+[node name="Ceiling_05_02" parent="Architecture/Ceilings/Structural" unique_id=711631543 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 5)
+
+[node name="Ceiling_06_02" parent="Architecture/Ceilings/Structural" unique_id=316013803 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 5)
+
+[node name="Ceiling_07_02" parent="Architecture/Ceilings/Structural" unique_id=452274242 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 5)
+
+[node name="Ceiling_08_02" parent="Architecture/Ceilings/Structural" unique_id=608728234 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 5)
+
+[node name="Ceiling_00_03" parent="Architecture/Ceilings/Structural" unique_id=466383296 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 7)
+
+[node name="Ceiling_01_03" parent="Architecture/Ceilings/Structural" unique_id=363904116 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 7)
+
+[node name="Ceiling_02_03" parent="Architecture/Ceilings/Structural" unique_id=1363293684 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 7)
+
+[node name="Ceiling_03_03" parent="Architecture/Ceilings/Structural" unique_id=1682130298 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 7)
+
+[node name="Ceiling_04_03" parent="Architecture/Ceilings/Structural" unique_id=2058144283 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 7)
+
+[node name="Ceiling_05_03" parent="Architecture/Ceilings/Structural" unique_id=1564158455 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 7)
+
+[node name="Ceiling_06_03" parent="Architecture/Ceilings/Structural" unique_id=1417898942 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 7)
+
+[node name="Ceiling_07_03" parent="Architecture/Ceilings/Structural" unique_id=1502912047 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 7)
+
+[node name="Ceiling_08_03" parent="Architecture/Ceilings/Structural" unique_id=1207203767 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 7)
+
+[node name="Ceiling_00_04" parent="Architecture/Ceilings/Structural" unique_id=56016366 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 9)
+
+[node name="Ceiling_01_04" parent="Architecture/Ceilings/Structural" unique_id=999932931 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 9)
+
+[node name="Ceiling_02_04" parent="Architecture/Ceilings/Structural" unique_id=1193176906 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 9)
+
+[node name="Ceiling_03_04" parent="Architecture/Ceilings/Structural" unique_id=987489399 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 9)
+
+[node name="Ceiling_04_04" parent="Architecture/Ceilings/Structural" unique_id=637116008 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 9)
+
+[node name="Ceiling_05_04" parent="Architecture/Ceilings/Structural" unique_id=855442099 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 9)
+
+[node name="Ceiling_06_04" parent="Architecture/Ceilings/Structural" unique_id=321384803 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 9)
+
+[node name="Ceiling_07_04" parent="Architecture/Ceilings/Structural" unique_id=1434894567 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 9)
+
+[node name="Ceiling_08_04" parent="Architecture/Ceilings/Structural" unique_id=1828652004 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 9)
+
+[node name="Ceiling_00_05" parent="Architecture/Ceilings/Structural" unique_id=339849642 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 11)
+
+[node name="Ceiling_01_05" parent="Architecture/Ceilings/Structural" unique_id=205714687 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 11)
+
+[node name="Ceiling_02_05" parent="Architecture/Ceilings/Structural" unique_id=529521142 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 11)
+
+[node name="Ceiling_03_05" parent="Architecture/Ceilings/Structural" unique_id=1377008197 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 11)
+
+[node name="Ceiling_04_05" parent="Architecture/Ceilings/Structural" unique_id=28765602 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 11)
+
+[node name="Ceiling_05_05" parent="Architecture/Ceilings/Structural" unique_id=1295199644 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 11)
+
+[node name="Ceiling_06_05" parent="Architecture/Ceilings/Structural" unique_id=935909427 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 11)
+
+[node name="Ceiling_07_05" parent="Architecture/Ceilings/Structural" unique_id=350216692 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 11)
+
+[node name="Ceiling_08_05" parent="Architecture/Ceilings/Structural" unique_id=1597506973 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 11)
+
+[node name="Ceiling_00_06" parent="Architecture/Ceilings/Structural" unique_id=1496390074 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 13)
+
+[node name="Ceiling_01_06" parent="Architecture/Ceilings/Structural" unique_id=2035253954 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 13)
+
+[node name="Ceiling_02_06" parent="Architecture/Ceilings/Structural" unique_id=1931958482 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 13)
+
+[node name="Ceiling_03_06" parent="Architecture/Ceilings/Structural" unique_id=811875009 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 13)
+
+[node name="Ceiling_04_06" parent="Architecture/Ceilings/Structural" unique_id=125688374 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 13)
+
+[node name="Ceiling_05_06" parent="Architecture/Ceilings/Structural" unique_id=1241873101 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 13)
+
+[node name="Ceiling_06_06" parent="Architecture/Ceilings/Structural" unique_id=663029453 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 13)
+
+[node name="Ceiling_07_06" parent="Architecture/Ceilings/Structural" unique_id=291780871 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 13)
+
+[node name="Ceiling_08_06" parent="Architecture/Ceilings/Structural" unique_id=1458985187 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 13)
+
+[node name="Ceiling_00_07" parent="Architecture/Ceilings/Structural" unique_id=213052353 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 15)
+
+[node name="Ceiling_01_07" parent="Architecture/Ceilings/Structural" unique_id=404796456 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 15)
+
+[node name="Ceiling_02_07" parent="Architecture/Ceilings/Structural" unique_id=1461564442 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 15)
+
+[node name="Ceiling_03_07" parent="Architecture/Ceilings/Structural" unique_id=1007705824 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 15)
+
+[node name="Ceiling_04_07" parent="Architecture/Ceilings/Structural" unique_id=40627115 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 15)
+
+[node name="Ceiling_05_07" parent="Architecture/Ceilings/Structural" unique_id=1450809706 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 15)
+
+[node name="Ceiling_06_07" parent="Architecture/Ceilings/Structural" unique_id=2090768510 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 15)
+
+[node name="Ceiling_07_07" parent="Architecture/Ceilings/Structural" unique_id=577733321 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 15)
+
+[node name="Ceiling_08_07" parent="Architecture/Ceilings/Structural" unique_id=1708990656 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 15)
+
+[node name="Ceiling_00_08" parent="Architecture/Ceilings/Structural" unique_id=645521461 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 17)
+
+[node name="Ceiling_01_08" parent="Architecture/Ceilings/Structural" unique_id=1493126555 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 17)
+
+[node name="Ceiling_02_08" parent="Architecture/Ceilings/Structural" unique_id=1735018619 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 17)
+
+[node name="Ceiling_03_08" parent="Architecture/Ceilings/Structural" unique_id=474393553 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 17)
+
+[node name="Ceiling_04_08" parent="Architecture/Ceilings/Structural" unique_id=2004370538 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 17)
+
+[node name="Ceiling_05_08" parent="Architecture/Ceilings/Structural" unique_id=1784390383 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 17)
+
+[node name="Ceiling_06_08" parent="Architecture/Ceilings/Structural" unique_id=174996001 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 17)
+
+[node name="Ceiling_07_08" parent="Architecture/Ceilings/Structural" unique_id=2002039896 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 17)
+
+[node name="Ceiling_08_08" parent="Architecture/Ceilings/Structural" unique_id=1744283271 instance=ExtResource("5_r72dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 17)
+
+[node name="Panels" type="Node3D" parent="Architecture/Ceilings" unique_id=1814479549]
+
+[node name="Panel_00_00" parent="Architecture/Ceilings/Panels" unique_id=2103053329 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 1)
+
+[node name="Panel_01_00" parent="Architecture/Ceilings/Panels" unique_id=1342766409 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 1)
+
+[node name="Panel_02_00" parent="Architecture/Ceilings/Panels" unique_id=1333453786 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 1)
+
+[node name="Panel_03_00" parent="Architecture/Ceilings/Panels" unique_id=1035749628 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 1)
+
+[node name="Panel_04_00" parent="Architecture/Ceilings/Panels" unique_id=444435150 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 1)
+
+[node name="Panel_05_00" parent="Architecture/Ceilings/Panels" unique_id=1176487000 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 1)
+
+[node name="Panel_06_00" parent="Architecture/Ceilings/Panels" unique_id=917360004 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 1)
+
+[node name="Panel_07_00" parent="Architecture/Ceilings/Panels" unique_id=36451134 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 1)
+
+[node name="Panel_08_00" parent="Architecture/Ceilings/Panels" unique_id=783696327 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 1)
+
+[node name="Panel_00_01" parent="Architecture/Ceilings/Panels" unique_id=807379387 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 3)
+
+[node name="Panel_01_01" parent="Architecture/Ceilings/Panels" unique_id=1926043328 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 3)
+
+[node name="Panel_02_01" parent="Architecture/Ceilings/Panels" unique_id=1419852670 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 3)
+
+[node name="Panel_03_01" parent="Architecture/Ceilings/Panels" unique_id=399582462 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 3)
+
+[node name="Panel_04_01" parent="Architecture/Ceilings/Panels" unique_id=240043353 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 3)
+
+[node name="Panel_05_01" parent="Architecture/Ceilings/Panels" unique_id=1853468848 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 3)
+
+[node name="Panel_06_01" parent="Architecture/Ceilings/Panels" unique_id=575156003 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 3)
+
+[node name="Panel_07_01" parent="Architecture/Ceilings/Panels" unique_id=1127200779 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 3)
+
+[node name="Panel_08_01" parent="Architecture/Ceilings/Panels" unique_id=559137513 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 3)
+
+[node name="Panel_00_02" parent="Architecture/Ceilings/Panels" unique_id=1096086859 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 5)
+
+[node name="Panel_01_02" parent="Architecture/Ceilings/Panels" unique_id=870483318 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 5)
+
+[node name="Panel_02_02" parent="Architecture/Ceilings/Panels" unique_id=1730645928 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 5)
+
+[node name="Panel_03_02" parent="Architecture/Ceilings/Panels" unique_id=322765079 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 5)
+
+[node name="Panel_04_02" parent="Architecture/Ceilings/Panels" unique_id=315727712 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 5)
+
+[node name="Panel_05_02" parent="Architecture/Ceilings/Panels" unique_id=1681851242 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 5)
+
+[node name="Panel_06_02" parent="Architecture/Ceilings/Panels" unique_id=1756454603 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 5)
+
+[node name="Panel_07_02" parent="Architecture/Ceilings/Panels" unique_id=650465047 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 5)
+
+[node name="Panel_08_02" parent="Architecture/Ceilings/Panels" unique_id=1567969388 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 5)
+
+[node name="Panel_00_03" parent="Architecture/Ceilings/Panels" unique_id=24107091 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 7)
+
+[node name="Panel_01_03" parent="Architecture/Ceilings/Panels" unique_id=637706971 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 7)
+
+[node name="Panel_02_03" parent="Architecture/Ceilings/Panels" unique_id=1159654183 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 7)
+
+[node name="Panel_03_03" parent="Architecture/Ceilings/Panels" unique_id=821510984 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 7)
+
+[node name="Panel_04_03" parent="Architecture/Ceilings/Panels" unique_id=1423350829 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 7)
+
+[node name="Panel_05_03" parent="Architecture/Ceilings/Panels" unique_id=1877381552 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 7)
+
+[node name="Panel_06_03" parent="Architecture/Ceilings/Panels" unique_id=1575832671 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 7)
+
+[node name="Panel_07_03" parent="Architecture/Ceilings/Panels" unique_id=1637497419 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 7)
+
+[node name="Panel_08_03" parent="Architecture/Ceilings/Panels" unique_id=53604529 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 7)
+
+[node name="Panel_00_04" parent="Architecture/Ceilings/Panels" unique_id=966710681 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 9)
+
+[node name="Panel_01_04" parent="Architecture/Ceilings/Panels" unique_id=367473951 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 9)
+
+[node name="Panel_02_04" parent="Architecture/Ceilings/Panels" unique_id=2122677296 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 9)
+
+[node name="Panel_03_04" parent="Architecture/Ceilings/Panels" unique_id=528855797 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 9)
+
+[node name="Panel_04_04" parent="Architecture/Ceilings/Panels" unique_id=1770270543 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 9)
+
+[node name="Panel_05_04" parent="Architecture/Ceilings/Panels" unique_id=1810469113 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 9)
+
+[node name="Panel_06_04" parent="Architecture/Ceilings/Panels" unique_id=253811208 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 9)
+
+[node name="Panel_07_04" parent="Architecture/Ceilings/Panels" unique_id=1547861626 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 9)
+
+[node name="Panel_08_04" parent="Architecture/Ceilings/Panels" unique_id=137678259 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 9)
+
+[node name="Panel_00_05" parent="Architecture/Ceilings/Panels" unique_id=734648713 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 11)
+
+[node name="Panel_01_05" parent="Architecture/Ceilings/Panels" unique_id=1814883686 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 11)
+
+[node name="Panel_02_05" parent="Architecture/Ceilings/Panels" unique_id=1960328174 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 11)
+
+[node name="Panel_03_05" parent="Architecture/Ceilings/Panels" unique_id=1210647209 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 11)
+
+[node name="Panel_04_05" parent="Architecture/Ceilings/Panels" unique_id=949834651 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 11)
+
+[node name="Panel_05_05" parent="Architecture/Ceilings/Panels" unique_id=700124897 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 11)
+
+[node name="Panel_06_05" parent="Architecture/Ceilings/Panels" unique_id=2053995693 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 11)
+
+[node name="Panel_07_05" parent="Architecture/Ceilings/Panels" unique_id=1506853848 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 11)
+
+[node name="Panel_08_05" parent="Architecture/Ceilings/Panels" unique_id=1875431667 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 11)
+
+[node name="Panel_00_06" parent="Architecture/Ceilings/Panels" unique_id=699322055 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 13)
+
+[node name="Panel_01_06" parent="Architecture/Ceilings/Panels" unique_id=1755551411 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 13)
+
+[node name="Panel_02_06" parent="Architecture/Ceilings/Panels" unique_id=817450124 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 13)
+
+[node name="Panel_03_06" parent="Architecture/Ceilings/Panels" unique_id=1916452681 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 13)
+
+[node name="Panel_04_06" parent="Architecture/Ceilings/Panels" unique_id=393058432 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 13)
+
+[node name="Panel_05_06" parent="Architecture/Ceilings/Panels" unique_id=1278442447 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 13)
+
+[node name="Panel_06_06" parent="Architecture/Ceilings/Panels" unique_id=1852923359 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 13)
+
+[node name="Panel_07_06" parent="Architecture/Ceilings/Panels" unique_id=183412066 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 13)
+
+[node name="Panel_08_06" parent="Architecture/Ceilings/Panels" unique_id=312165153 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 13)
+
+[node name="Panel_00_07" parent="Architecture/Ceilings/Panels" unique_id=124426829 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 15)
+
+[node name="Panel_01_07" parent="Architecture/Ceilings/Panels" unique_id=1147661089 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 15)
+
+[node name="Panel_02_07" parent="Architecture/Ceilings/Panels" unique_id=2131660460 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 15)
+
+[node name="Panel_03_07" parent="Architecture/Ceilings/Panels" unique_id=1476562320 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 15)
+
+[node name="Panel_04_07" parent="Architecture/Ceilings/Panels" unique_id=616086597 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 15)
+
+[node name="Panel_05_07" parent="Architecture/Ceilings/Panels" unique_id=210630667 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 15)
+
+[node name="Panel_06_07" parent="Architecture/Ceilings/Panels" unique_id=1514754351 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 15)
+
+[node name="Panel_07_07" parent="Architecture/Ceilings/Panels" unique_id=214513534 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 15)
+
+[node name="Panel_08_07" parent="Architecture/Ceilings/Panels" unique_id=1525266246 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 15)
+
+[node name="Panel_00_08" parent="Architecture/Ceilings/Panels" unique_id=25619676 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.2, 17)
+
+[node name="Panel_01_08" parent="Architecture/Ceilings/Panels" unique_id=68245778 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.2, 17)
+
+[node name="Panel_02_08" parent="Architecture/Ceilings/Panels" unique_id=1154246527 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, 17)
+
+[node name="Panel_03_08" parent="Architecture/Ceilings/Panels" unique_id=1175441710 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.2, 17)
+
+[node name="Panel_04_08" parent="Architecture/Ceilings/Panels" unique_id=1317194080 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, 17)
+
+[node name="Panel_05_08" parent="Architecture/Ceilings/Panels" unique_id=1514557716 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3.2, 17)
+
+[node name="Panel_06_08" parent="Architecture/Ceilings/Panels" unique_id=90119528 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.2, 17)
+
+[node name="Panel_07_08" parent="Architecture/Ceilings/Panels" unique_id=1712168018 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.2, 17)
+
+[node name="Panel_08_08" parent="Architecture/Ceilings/Panels" unique_id=1370839739 instance=ExtResource("6_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.2, 17)
+
+[node name="Elevator" parent="." unique_id=1039729945 instance=ExtResource("2_uvc87")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, 18.17)
+open_on_start = true
+
+[node name="Doors" type="Node3D" parent="." unique_id=969623841]
+
+[node name="Office" type="Node3D" parent="Doors" unique_id=1583746978]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3, 0, 6)
+
+[node name="Frame" parent="Doors/Office" unique_id=918442552 instance=ExtResource("5_1ey3t")]
+
+[node name="Door" parent="Doors/Office" unique_id=1706797314 instance=ExtResource("6_t0hvh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 0)
+locked = false
+
+[node name="TechnicalRoom" type="Node3D" parent="Doors" unique_id=1958155153]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 0, 6)
+
+[node name="Frame" parent="Doors/TechnicalRoom" unique_id=297433997 instance=ExtResource("5_1ey3t")]
+
+[node name="Door" parent="Doors/TechnicalRoom" unique_id=341330380 instance=ExtResource("6_t0hvh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 0)
+locked = false
+
+[node name="Storage" type="Node3D" parent="Doors" unique_id=668572438]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17, 0, 6)
+
+[node name="Frame" parent="Doors/Storage" unique_id=1935716919 instance=ExtResource("5_1ey3t")]
+
+[node name="Door" parent="Doors/Storage" unique_id=526675701 instance=ExtResource("6_t0hvh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 0)
+locked = false
+
+[node name="KitchenCorridor" type="Node3D" parent="Doors" unique_id=1877449683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 12)
+
+[node name="Frame" parent="Doors/KitchenCorridor" unique_id=1210296815 instance=ExtResource("5_1ey3t")]
+
+[node name="Door" parent="Doors/KitchenCorridor" unique_id=1550535425 instance=ExtResource("6_t0hvh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 0)
+locked = false
+
+[node name="KitchenReception" type="Node3D" parent="Doors" unique_id=1152723486]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12, 0, 15)
+
+[node name="Frame" parent="Doors/KitchenReception" unique_id=192566629 instance=ExtResource("5_1ey3t")]
+
+[node name="Door" parent="Doors/KitchenReception" unique_id=1266584852 instance=ExtResource("6_t0hvh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 0)
+locked = false
+
+[node name="Lighting" type="Node3D" parent="." unique_id=1152672824]
+
+[node name="Office" parent="Lighting" unique_id=1626829797 instance=ExtResource("11_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.16, 3)
+
+[node name="Technical" parent="Lighting" unique_id=1005304279 instance=ExtResource("11_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.16, 3)
+
+[node name="Storage" parent="Lighting" unique_id=1526054669 instance=ExtResource("11_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.16, 3)
+
+[node name="CorridorWest" parent="Lighting" unique_id=2123137618 instance=ExtResource("11_ijn0p")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 3.16, 9)
+
+[node name="CorridorEast" parent="Lighting" unique_id=398063553 instance=ExtResource("11_ijn0p")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16, 3.16, 9)
+
+[node name="CommonArea_01" parent="Lighting" unique_id=821182895 instance=ExtResource("11_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.16, 9)
+
+[node name="CommonArea_02" parent="Lighting" unique_id=1064623728 instance=ExtResource("11_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.16, 9)
+
+[node name="ElevatorHall" parent="Lighting" unique_id=1439317516 instance=ExtResource("11_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.16, 15)
+
+[node name="Reception_01" parent="Lighting" unique_id=230886110 instance=ExtResource("11_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.16, 15)
+
+[node name="Reception_02" parent="Lighting" unique_id=991911005 instance=ExtResource("11_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.16, 15)
+
+[node name="Kitchen" parent="Lighting" unique_id=351972318 instance=ExtResource("11_ijn0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.16, 15)
+
+[node name="Player" parent="." unique_id=1723173031 instance=ExtResource("12_tyxjt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.05, 19.4)

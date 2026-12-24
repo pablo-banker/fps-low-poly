@@ -3,23 +3,23 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dxgass0lib1iv"
-path="res://.godot/imported/bottle.fbx-c3c17f076241ad57afa1c37463f17a9b.scn"
+uid="uid://dtd61dx2fownh"
+path="res://.godot/imported/DoorFrame_120cm.fbx-d31f1ba448d1503a98bad06af74c37d8.scn"
 
 [deps]
 
-source_file="res://assets/3d_models/bottle/bottle.fbx"
-dest_files=["res://.godot/imported/bottle.fbx-c3c17f076241ad57afa1c37463f17a9b.scn"]
+source_file="res://assets/3d_models/environment/Doors/DoorFrame_120cm.fbx"
+dest_files=["res://.godot/imported/DoorFrame_120cm.fbx-d31f1ba448d1503a98bad06af74c37d8.scn"]
 
 [params]
 
-nodes/root_type="Node3D"
-nodes/root_name="Bottle"
+nodes/root_type=""
+nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
-nodes/root_scale=7.0
+nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
@@ -39,13 +39,7 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={
-"nodes": {
-"PATH:AnimationPlayer": {
-"import/skip_import": true
-}
-}
-}
+_subresources={}
 fbx/importer=0
 fbx/allow_geometry_helper_nodes=false
 fbx/embedded_image_handling=1
