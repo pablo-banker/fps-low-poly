@@ -134,7 +134,7 @@ script = ExtResource("6_eff70")
 
 [node name="HUD" type="CanvasLayer" parent="Head" unique_id=1255872497]
 
-[node name="ViewModelRenderer" type="TextureRect" parent="Head/HUD" unique_id=714700550 node_paths=PackedStringArray("world_camera", "view_model")]
+[node name="ViewModelRenderer" type="TextureRect" parent="Head/HUD" unique_id=714700550 node_paths=PackedStringArray("view_model")]
 texture_filter = 2
 anchors_preset = 15
 anchor_right = 1.0
@@ -144,7 +144,6 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("ViewportTexture_s1cdg")
 script = ExtResource("8_1okrc")
-world_camera = NodePath("../../Camera3D")
 view_model = NodePath("../../Camera3D/WeaponHolder/ViewModel")
 
 [node name="SubViewport" type="SubViewport" parent="Head/HUD/ViewModelRenderer" unique_id=249044351]
