@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://c2sgnce2sikrh" path="res://audio/landing-ground.mp3" id="7_6cv16"]
 [ext_resource type="Script" uid="uid://dqrpicg841ufy" path="res://scripts/character/weapons/weapon_motion_controller.gd" id="7_eff70"]
 [ext_resource type="PackedScene" uid="uid://dm6bl3c3qim6r" path="res://scenes/character/model/view_model.tscn" id="7_s1cdg"]
+[ext_resource type="Script" uid="uid://c71ses5f8s3qw" path="res://scripts/weapons/view_model_renderer.gd" id="8_1okrc"]
 [ext_resource type="Script" uid="uid://c6tx2xle4uyvq" path="res://scripts/character/components/combat_component.gd" id="8_j4nxn"]
 [ext_resource type="PackedScene" uid="uid://ds65xrjftuba4" path="res://scenes/bullet_impact/BulletImpact.tscn" id="9_28m0y"]
 [ext_resource type="Shader" uid="uid://c00kuv26ufqtw" path="res://assets/shaders/ShaderDamageVignette.gdshader" id="9_tffgl"]
@@ -43,9 +44,10 @@
 [ext_resource type="Script" uid="uid://de6kk3s76vkdh" path="res://scripts/character/components/item_inventory_component.gd" id="32_1ce5c"]
 [ext_resource type="Script" uid="uid://bm7x12eye8qux" path="res://scripts/character/components/grab_component.gd" id="33_tcyh3"]
 [ext_resource type="PackedScene" uid="uid://dq70hnub8i5ys" path="res://scenes/interactable/interaction_indicator.tscn" id="39_1ce5c"]
+[ext_resource type="Script" uid="uid://k8d4en8brbir" path="res://scripts/character/components/view_model_collision_component.gd" id="44_s1cdg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wr5hl"]
-radius = 0.35
+radius = 0.42
 height = 1.8
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_wr5hl"]
@@ -55,6 +57,9 @@ height = 1.8
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_4kuee"]
 height = 0.7
 radius = 0.35
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_s1cdg"]
+viewport_path = NodePath("Head/HUD/ViewModelRenderer/SubViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iqsei"]
 shader = ExtResource("9_tffgl")
@@ -128,6 +133,39 @@ metadata/_custom_type_script = "uid://dqrpicg841ufy"
 script = ExtResource("6_eff70")
 
 [node name="HUD" type="CanvasLayer" parent="Head" unique_id=1255872497]
+
+[node name="ViewModelRenderer" type="TextureRect" parent="Head/HUD" unique_id=714700550 node_paths=PackedStringArray("world_camera", "view_model")]
+texture_filter = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("ViewportTexture_s1cdg")
+script = ExtResource("8_1okrc")
+world_camera = NodePath("../../Camera3D")
+view_model = NodePath("../../Camera3D/WeaponHolder/ViewModel")
+
+[node name="SubViewport" type="SubViewport" parent="Head/HUD/ViewModelRenderer" unique_id=249044351]
+transparent_bg = true
+msaa_3d = 2
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="ViewModelCamera" type="Camera3D" parent="Head/HUD/ViewModelRenderer/SubViewport" unique_id=1370993923]
+cull_mask = 524288
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Head/HUD/ViewModelRenderer/SubViewport/ViewModelCamera" unique_id=323773464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.45)
+layers = 524288
+light_color = Color(1, 0.95686275, 0.9019608, 1)
+light_energy = 0.5
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_specular = 0.25
+light_cull_mask = 4294443008
+omni_range = 3.0
 
 [node name="DamageVignette" type="ColorRect" parent="Head/HUD" unique_id=330897396 node_paths=PackedStringArray("health_component")]
 material = SubResource("ShaderMaterial_iqsei")
@@ -303,6 +341,13 @@ script = ExtResource("33_tcyh3")
 player = NodePath("../..")
 weapon_holder = NodePath("../../Head/Camera3D/WeaponHolder")
 camera = NodePath("../../Head/Camera3D")
+
+[node name="ViewModelCollisionComponent" type="Node" parent="Components" unique_id=1037761510 node_paths=PackedStringArray("player", "camera", "view_model")]
+script = ExtResource("44_s1cdg")
+player = NodePath("../..")
+camera = NodePath("../../Head/Camera3D")
+view_model = NodePath("../../Head/Camera3D/WeaponHolder/ViewModel")
+metadata/_custom_type_script = "uid://k8d4en8brbir"
 
 [node name="StateMachine" type="Node" parent="." unique_id=1834772581 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("14_5mf0n")

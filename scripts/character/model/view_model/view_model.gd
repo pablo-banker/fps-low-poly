@@ -24,6 +24,8 @@ var is_switching: bool = false
 var item_model: Node3D
 var equipped_item: ItemInstance
 
+var weapon_obstruction_delta: Transform3D = Transform3D.IDENTITY
+
 func _ready() -> void:
 	clean_weapon_pivot()
 	clean_item_pivot()
@@ -54,8 +56,7 @@ func clean_item_pivot() -> void:
 # ==================================================
 
 func set_gun(new_gun: Gun) -> void:
-
-	# Clear previous grips and weights.
+	clear_weapon_obstruction()
 
 	hand_target_r.clear_grips()
 	hand_target_l.clear_grips()
@@ -256,7 +257,66 @@ func notify_item_throw_aim() -> void:
 
 	item_throw_aim_requested.emit()
 
+# ==================================================
+# WEAPON OBSTRUCTION
+# ==================================================
 
+# ==================================================
+# WEAPON OBSTRUCTION
+# ==================================================
+
+func get_weapon_neutral_transform() -> Transform3D:
+
+	if not is_instance_valid(gun):
+		return Transform3D.IDENTITY
+
+	var parent := gun.get_parent() as Node3D
+
+	var neutral_local := (
+		weapon_obstruction_delta.affine_inverse()
+		* gun.transform
+	)
+
+	return parent.global_transform * neutral_local
+
+
+func set_weapon_obstruction_pose(
+	world_pose: Transform3D
+) -> void:
+
+	if not is_instance_valid(gun):
+		return
+
+	var parent := gun.get_parent() as Node3D
+
+	var neutral_local := (
+		weapon_obstruction_delta.affine_inverse()
+		* gun.transform
+	)
+
+	var desired_local := (
+		parent.global_transform.affine_inverse()
+		* world_pose
+	)
+
+	weapon_obstruction_delta = (
+		desired_local
+		* neutral_local.affine_inverse()
+	)
+
+	gun.transform = desired_local
+
+
+func clear_weapon_obstruction() -> void:
+
+	if is_instance_valid(gun):
+
+		gun.transform = (
+			weapon_obstruction_delta.affine_inverse()
+			* gun.transform
+		)
+
+	weapon_obstruction_delta = Transform3D.IDENTITY
 
 # ==================================================
 # ANIMATIONS

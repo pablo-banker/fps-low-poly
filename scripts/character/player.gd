@@ -9,6 +9,7 @@ class_name Player
 @onready var inventory: InventoryComponent = $Components/InventoryComponent
 @onready var health: HealthComponent = $Components/HealthComponent
 @onready var item_inventory: ItemInventoryComponent = $Components/ItemInventoryComponent
+@onready var view_model_collision: ViewModelCollisionComponent = $Components/ViewModelCollisionComponent
 
 @onready var weapon_holder: WeaponHolder = $Head/Camera3D/WeaponHolder
 @onready var state_machine: StateMachine = $StateMachine
@@ -148,6 +149,8 @@ func _physics_process(delta: float) -> void:
 
 	state_machine.physics_update(delta)
 
+	# ViewModel collision constraint.
+
 	movement.prepare_physics()
 
 	move_and_slide()
@@ -159,7 +162,7 @@ func _physics_process(delta: float) -> void:
 	camera_controller.update_camera(delta)
 
 	audio.update_audio()
-
+	
 # ==================================================
 # EVENTS
 # ==================================================

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dm6bl3c3qim6r"]
 
-[ext_resource type="PackedScene" uid="uid://laj7c1yyjao3" path="res://assets/3d_models/character/viewmodel/new-character/view-model.fbx" id="1_twr5n"]
+[ext_resource type="PackedScene" uid="uid://laj7c1yyjao3" path="res://assets/3d_models/character/viewmodel/view-model.fbx" id="1_twr5n"]
 [ext_resource type="Script" uid="uid://crqu3slh2wh5x" path="res://scripts/character/model/view_model/view_model.gd" id="2_6wvhe"]
 [ext_resource type="Script" uid="uid://cbkoqhueflgub" path="res://scripts/character/model/view_model/shoulder_width_modifier.gd" id="3_aqlga"]
 [ext_resource type="Script" uid="uid://bkr2jwnatwab3" path="res://scripts/character/model/view_model/hand_rotation_modifier.gd" id="3_scggc"]
@@ -13,6 +13,28 @@
 [ext_resource type="AnimationLibrary" uid="uid://dvnqsj60clbuu" path="res://data/animations/viewmodels/pistol_glock-anim.res" id="8_b38j3"]
 [ext_resource type="AnimationLibrary" uid="uid://dhdrhow1q61xy" path="res://data/animations/viewmodels/unarmed-anim.res" id="9_lll1i"]
 [ext_resource type="AnimationLibrary" uid="uid://djwtwqbdysw04" path="res://data/animations/viewmodels/item_bottle-anim.res" id="9_scggc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_twr5n"]
+radius = 0.08447801
+height = 0.6124656
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_aqlga"]
+radius = 0.06988093
+height = 0.652222
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3li1d"]
+size = Vector3(0.35620564, 0.3011411, 0.17233513)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b38j3"]
+radius = 0.08447791
+height = 0.61246485
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lll1i"]
+radius = 0.06988084
+height = 0.6522212
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8yqvx"]
+size = Vector3(0.35620567, 0.30114102, 0.17233506)
 
 [sub_resource type="Animation" id="Animation_kbsiw"]
 length = 0.001
@@ -397,7 +419,7 @@ _data = {
 [node name="ViewModelV2" unique_id=263123410 instance=ExtResource("1_twr5n")]
 script = ExtResource("2_6wvhe")
 
-[node name="Skeleton3D" parent="." index="0" unique_id=1913755095]
+[node name="Skeleton3D" parent="." index="0" unique_id=500078206]
 bones/2/position = Vector3(0.2592763, -3.469447e-17, -7.8062556e-17)
 bones/3/position = Vector3(0.5279876, -1.0408341e-16, 1.0408341e-16)
 bones/4/position = Vector3(0.5823411, 1.7347235e-17, -1.3877788e-16)
@@ -637,6 +659,84 @@ pinky_02_rotation = Vector3(0, -90, 0)
 pinky_03_rotation = Vector3(0, -60, 0)
 metadata/_custom_type_script = "uid://b577lawdmanar"
 
+[node name="UpperArmCollision_L" type="BoneAttachment3D" parent="Skeleton3D" index="17" unique_id=353716017]
+transform = Transform3D(0.13265088, 0.040038526, -0.99035364, -0.2889582, 0.9573416, 9.313226e-10, 0.9481069, 0.28617084, 0.13856162, 0.16052559, 0.0854327, 0.601678)
+bone_name = "UpperArm_L"
+bone_idx = 2
+
+[node name="Probe" type="Area3D" parent="Skeleton3D/UpperArmCollision_L" index="0" unique_id=2020923791]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/UpperArmCollision_L/Probe" index="0" unique_id=451726976]
+transform = Transform3D(0, 1, -1.9713231e-16, -1, 0, -1.9713231e-16, -1.9713231e-16, 1.9713231e-16, 1, 0.2639938, -5.2041704e-17, 5.2041704e-17)
+shape = SubResource("CapsuleShape3D_twr5n")
+
+[node name="ForearmCollision_L" type="BoneAttachment3D" parent="Skeleton3D" index="18" unique_id=1060876757]
+transform = Transform3D(-0.026558489, 0.0012252377, -0.99964637, 0.046084642, 0.99893737, 1.5819744e-08, 0.99858433, -0.04606831, -0.026586816, 0.23056361, -0.06713364, 1.1022667)
+bone_name = "Forearm_L"
+bone_idx = 3
+
+[node name="Probe" type="Area3D" parent="Skeleton3D/ForearmCollision_L" index="0" unique_id=1518411036]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/ForearmCollision_L/Probe" index="0" unique_id=1369857848]
+transform = Transform3D(0, 1, 2.3831034e-16, -1, 0, 2.3831034e-16, 2.3831034e-16, -2.3831034e-16, 1, 0.29117054, 8.673617e-18, -6.938894e-17)
+shape = SubResource("CapsuleShape3D_aqlga")
+
+[node name="HandCollision_L" type="BoneAttachment3D" parent="Skeleton3D" index="19" unique_id=1208399082]
+transform = Transform3D(0.04916724, 0.0015478025, -0.9987892, -0.03146518, 0.9995046, -2.1536426e-09, 0.9982947, 0.031427134, 0.049191527, 0.21509752, -0.040296663, 1.6837833)
+bone_name = "Hand_L"
+bone_idx = 4
+
+[node name="Probe" type="Area3D" parent="Skeleton3D/HandCollision_L" index="0" unique_id=1465024997]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/HandCollision_L/Probe" index="0" unique_id=2105088203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14607406, 0.025102295, 0.04830834)
+shape = SubResource("BoxShape3D_3li1d")
+
+[node name="UpperArmCollision_R" type="BoneAttachment3D" parent="Skeleton3D" index="20" unique_id=1711382009]
+transform = Transform3D(-0.1326507, -0.04003849, 0.99035364, 0.28895816, -0.95734143, -8.348872e-09, 0.9481069, 0.28617084, 0.13856162, 0.16052555, 0.085432604, -0.601678)
+bone_name = "UpperArm_R"
+bone_idx = 26
+
+[node name="Probe" type="Area3D" parent="Skeleton3D/UpperArmCollision_R" index="0" unique_id=1059979984]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/UpperArmCollision_R/Probe" index="0" unique_id=1287614524]
+transform = Transform3D(3.5762787e-07, -0.99999994, 8.5499687e-07, 0.99999994, 3.5762787e-07, -8.5499715e-07, 8.5499687e-07, 8.5499715e-07, 1, -0.26399347, 1.0812797e-07, 2.2571368e-07)
+shape = SubResource("CapsuleShape3D_b38j3")
+
+[node name="ForearmCollision_R" type="BoneAttachment3D" parent="Skeleton3D" index="21" unique_id=1242646012]
+transform = Transform3D(0.026558578, -0.0012252652, 0.9996463, -0.046084642, -0.9989372, -2.3135819e-08, 0.99858433, -0.04606834, -0.026586711, 0.23056382, -0.06713374, -1.102266)
+bone_name = "Forearm_R"
+bone_idx = 27
+
+[node name="Probe" type="Area3D" parent="Skeleton3D/ForearmCollision_R" index="0" unique_id=1312312721]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/ForearmCollision_R/Probe" index="0" unique_id=1836986549]
+transform = Transform3D(0, -1, -2.0344775e-08, 1, 0, 2.0344775e-08, -2.0344775e-08, -2.0344775e-08, 1, -0.29117018, -1.2683744e-08, -5.9237912e-09)
+shape = SubResource("CapsuleShape3D_lll1i")
+
+[node name="HandCollision_R" type="BoneAttachment3D" parent="Skeleton3D" index="22" unique_id=1116079849]
+transform = Transform3D(-0.049167126, -0.00154782, 0.99878913, 0.03146527, -0.99950445, 9.1217345e-10, 0.9982948, 0.0314272, 0.04919161, 0.21509768, -0.040296767, -1.6837819)
+bone_name = "Hand_R"
+bone_idx = 28
+
+[node name="Probe" type="Area3D" parent="Skeleton3D/HandCollision_R" index="0" unique_id=1013128179]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/HandCollision_R/Probe" index="0" unique_id=510961430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14607412, -0.0251024, -0.04830883)
+shape = SubResource("BoxShape3D_8yqvx")
+
 [node name="ClavicleTarget_R" type="Marker3D" parent="." index="1" unique_id=1678339438 node_paths=PackedStringArray("snap_skeleton")]
 transform = Transform3D(0.99999946, 0, 0, 0, 0.9999993, 0, 0, 0, 0.9999998, 0.1007558, 0.103683606, -0.350046)
 script = ExtResource("6_3li1d")
@@ -687,10 +787,10 @@ visible = false
 [node name="Glock" parent="WeaponPivot" index="0" unique_id=553257364 instance=ExtResource("6_aqlga")]
 transform = Transform3D(-4.371139e-08, 0, -1.0000001, 0, 1.0000001, 0, 1, 0, -4.3711392e-08, 0.19423485, -0.0061569214, -0.08105087)
 
-[node name="Gun" parent="WeaponPivot/Glock" index="0" unique_id=1494012181]
+[node name="Gun" parent="WeaponPivot/Glock" index="0" unique_id=319448824]
 transform = Transform3D(-4.371139e-08, 0, 0.99999845, 0, 0.9999984, 0, -1, 0, -4.371132e-08, 0.1705715, 0.045113154, 0.03684704)
 
-[node name="Magazine" parent="WeaponPivot/Glock/Gun" index="3" unique_id=2136320201]
+[node name="Magazine" parent="WeaponPivot/Glock/Gun" index="3" unique_id=880575041]
 transform = Transform3D(1.0000024, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000005, 0.033721607, 0.07269978, -0.06394185)
 
 [node name="MaganizeGrip" parent="WeaponPivot/Glock/Gun/Magazine" index="0" unique_id=1883812317]

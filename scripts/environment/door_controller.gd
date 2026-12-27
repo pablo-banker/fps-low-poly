@@ -68,7 +68,7 @@ var close_duration: float = 0.65
 @export var handle_rotation_offset := Vector3(
 	0.0,
 	0.0,
-	-45.0
+	45.0
 )
 
 @export_range(0.01, 1.0, 0.01)
