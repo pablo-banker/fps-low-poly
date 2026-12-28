@@ -109,13 +109,6 @@ func _ready() -> void:
 # INPUT
 # ==================================================
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
-	if event is InputEventMouseButton:
-		if event.pressed:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 
 func _unhandled_key_input(event: InputEvent) -> void:

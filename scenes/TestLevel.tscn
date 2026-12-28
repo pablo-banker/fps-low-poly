@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://dwqihf4j8jlbj" path="res://scenes/character/enemy.tscn" id="1_1fpmp"]
 [ext_resource type="PackedScene" uid="uid://j4bwq00gcb4y" path="res://scenes/character/player.tscn" id="1_dojpo"]
 [ext_resource type="PackedScene" uid="uid://isdljatdugfd" path="res://scenes/items/bottle/bottle.tscn" id="2_df0lk"]
-[ext_resource type="PackedScene" uid="uid://4kirvuc5ihkc" path="res://scenes/environment/doors/door_110cm.tscn" id="4_i6x8u"]
-[ext_resource type="PackedScene" uid="uid://dxfdr1yjy5rqh" path="res://scenes/environment/elevators/elevator_240cm.tscn" id="5_8xg12"]
+[ext_resource type="PackedScene" uid="uid://4kirvuc5ihkc" path="res://scenes/environment/doors/door.tscn" id="4_i6x8u"]
+[ext_resource type="PackedScene" uid="uid://dxfdr1yjy5rqh" path="res://scenes/environment/elevators/elevator.tscn" id="5_8xg12"]
 
 [sub_resource type="Environment" id="Environment_dojpo"]
 background_mode = 1

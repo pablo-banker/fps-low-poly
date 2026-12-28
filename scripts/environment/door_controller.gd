@@ -41,6 +41,7 @@ enum DoorState {
 
 @export var locked: bool = false
 @export var bidirectional: bool = true
+@export var fixed_open_direction: float = -1.0
 
 
 # ==================================================
@@ -104,6 +105,9 @@ var door_tween: Tween
 # ==================================================
 
 func _ready() -> void:
+
+	if not is_instance_valid(hinge):
+		hinge = get_node_or_null(".") as AnimatableBody3D
 
 	if not is_instance_valid(hinge):
 		push_error("DoorController: Hinge missing.")
@@ -173,7 +177,7 @@ func resolve_opening_direction(
 ) -> float:
 
 	if not bidirectional:
-		return -1.0
+		return 1.0 if fixed_open_direction > 0.0 else -1.0
 
 	if not is_instance_valid(interactor):
 		return -1.0

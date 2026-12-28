@@ -1,0 +1,317 @@
+[gd_scene format=3 uid="uid://70hrjh7ymm8x"]
+
+[ext_resource type="Script" uid="uid://bprs86dmjrl4a" path="res://ui/theme/controls/themed_color_rect.gd" id="2_umsyg"]
+[ext_resource type="FontFile" uid="uid://1aeolef8w0js" path="res://assets/font/Rajdhani/Rajdhani-Bold.ttf" id="3_ihaig"]
+[ext_resource type="FontFile" uid="uid://krrpcrk4uqah" path="res://assets/font/Rajdhani/Rajdhani-SemiBold.ttf" id="5_umsyg"]
+[ext_resource type="Script" uid="uid://d06quypvs2ufv" path="res://ui/theme/controls/themed_button.gd" id="button"]
+[ext_resource type="Script" uid="uid://cv6v3mjyd07ns" path="res://ui/theme/controls/themed_label.gd" id="label"]
+[ext_resource type="Script" uid="uid://ck6feyl7jgk7c" path="res://ui/pause_menu/pause_menu.gd" id="pause"]
+[ext_resource type="PackedScene" uid="uid://cfbkut08vfkab" path="res://ui/settings/settings_menu.tscn" id="settings"]
+[ext_resource type="Script" uid="uid://4dciq3uq3q1c" path="res://ui/theme/resources/themed_style_box_flat.gd" id="style"]
+
+[sub_resource type="StyleBoxFlat" id="PauseCard"]
+content_margin_left = 30.0
+content_margin_top = 25.0
+content_margin_right = 30.0
+content_margin_bottom = 25.0
+bg_color = Color(0.10980392, 0.13725491, 0.16862746, 0.94)
+skew = Vector2(0.05, 0)
+border_width_left = 3
+border_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+script = ExtResource("style")
+background_alpha = 0.94
+border_source = 1
+
+[sub_resource type="StyleBoxFlat" id="Dialog"]
+content_margin_left = 30.0
+content_margin_top = 25.0
+content_margin_right = 30.0
+content_margin_bottom = 25.0
+bg_color = Color(0.10980392, 0.13725491, 0.16862746, 1)
+border_width_left = 3
+border_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+script = ExtResource("style")
+border_source = 1
+
+[node name="PauseMenu" type="Control" unique_id=201220853]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("pause")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=661228483]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06666667, 0.09019608, 0.10980392, 0.69)
+script = ExtResource("2_umsyg")
+color_source = 3
+color_alpha = 0.69
+metadata/_custom_type_script = "uid://bprs86dmjrl4a"
+
+[node name="PausePage" type="Control" parent="." unique_id=1594232673]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Bg" type="Panel" parent="PausePage" unique_id=93000405]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 100.0
+offset_top = -255.0
+offset_right = 600.0
+offset_bottom = 255.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PauseCard")
+
+[node name="Menu" type="VBoxContainer" parent="PausePage" unique_id=164474124]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 148.0
+offset_top = -213.0
+offset_right = 552.0
+offset_bottom = 210.0
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="PausePage/Menu" unique_id=419823986]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("3_ihaig")
+theme_override_font_sizes/font_size = 57
+text = "JOGO PAUSADO"
+script = ExtResource("label")
+typeface_source = 4
+
+[node name="Accent" type="ColorRect" parent="PausePage/Menu" unique_id=868630726]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+script = ExtResource("2_umsyg")
+color_source = 1
+metadata/_custom_type_script = "uid://bprs86dmjrl4a"
+
+[node name="Space" type="Control" parent="PausePage/Menu" unique_id=276465169]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Resume" type="Button" parent="PausePage/Menu" unique_id=1687633596]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/font_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_colors/icon_normal_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/icon_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_fonts/font = ExtResource("5_umsyg")
+theme_override_font_sizes/font_size = 32
+text = "CONTINUAR"
+script = ExtResource("button")
+normal_source = 1
+
+[node name="Settings" type="Button" parent="PausePage/Menu" unique_id=1720683293]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/font_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_colors/icon_normal_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/icon_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/icon_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_fonts/font = ExtResource("5_umsyg")
+theme_override_font_sizes/font_size = 32
+text = "CONFIGURAÇÕES"
+script = ExtResource("button")
+
+[node name="Quit" type="Button" parent="PausePage/Menu" unique_id=1939543714]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/font_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_colors/icon_normal_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/icon_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/icon_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_fonts/font = ExtResource("5_umsyg")
+theme_override_font_sizes/font_size = 32
+text = "SAIR DO JOGO"
+script = ExtResource("button")
+
+[node name="Hint" type="Label" parent="PausePage/Menu" unique_id=139871633]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49019608, 0.53333336, 0.5803922, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("5_umsyg")
+theme_override_font_sizes/font_size = 23
+text = "ESC  ·  CONTINUAR"
+script = ExtResource("label")
+color_source = 7
+typeface_source = 3
+
+[node name="SettingsMenu" parent="." unique_id=1472192470 instance=ExtResource("settings")]
+visible = false
+layout_mode = 1
+
+[node name="ExitConfirm" type="Control" parent="." unique_id=68780010]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scrim" type="ColorRect" parent="ExitConfirm" unique_id=1214205282]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06666667, 0.09019608, 0.10980392, 0.7)
+script = ExtResource("2_umsyg")
+color_source = 3
+color_alpha = 0.7
+metadata/_custom_type_script = "uid://bprs86dmjrl4a"
+
+[node name="Center" type="CenterContainer" parent="ExitConfirm" unique_id=80624360]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="ExitConfirm/Center" unique_id=157395859]
+custom_minimum_size = Vector2(660, 250)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Dialog")
+
+[node name="Content" type="VBoxContainer" parent="ExitConfirm/Center/Panel" unique_id=186865881]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="ExitConfirm/Center/Panel/Content" unique_id=468004639]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("3_ihaig")
+theme_override_font_sizes/font_size = 38
+text = "SAIR DO JOGO?"
+script = ExtResource("label")
+color_source = 1
+typeface_source = 4
+
+[node name="Message" type="Label" parent="ExitConfirm/Center/Panel/Content" unique_id=554643345]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("5_umsyg")
+theme_override_font_sizes/font_size = 26
+text = "O progresso deste andar será perdido."
+autowrap_mode = 3
+script = ExtResource("label")
+typeface_source = 3
+
+[node name="Buttons" type="HBoxContainer" parent="ExitConfirm/Center/Panel/Content" unique_id=791120185]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 2
+
+[node name="Cancel" type="Button" parent="ExitConfirm/Center/Panel/Content/Buttons" unique_id=1943436944]
+custom_minimum_size = Vector2(155, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/font_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_colors/icon_normal_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/icon_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/icon_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_fonts/font = ExtResource("5_umsyg")
+theme_override_font_sizes/font_size = 25
+text = "CANCELAR"
+script = ExtResource("button")
+
+[node name="Yes" type="Button" parent="ExitConfirm/Center/Panel/Content/Buttons" unique_id=1354184613]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.27058825, 0.27058825, 1)
+theme_override_colors/font_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/font_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.27058825, 0.27058825, 1)
+theme_override_colors/icon_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/icon_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_fonts/font = ExtResource("5_umsyg")
+theme_override_font_sizes/font_size = 25
+text = "SAIR"
+script = ExtResource("button")
+normal_source = 9

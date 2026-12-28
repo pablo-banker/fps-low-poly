@@ -35,13 +35,26 @@ var item_aim_weight: float = 0.0
 var _camera: Camera3D
 var _player: Player
 var _view_model: ViewModel
+var _game_settings: GameSettingsStore
+var _fov_multiplier: float = 1.0
 
 
 func setup(camera: Camera3D, player: Player, view_model: ViewModel) -> void:
+	var previous_camera := _camera
 	_camera = camera
 	_player = player
 	_view_model = view_model
-	default_fov = _camera.fov
+
+	if previous_camera != camera or default_fov <= 0.0:
+		default_fov = _camera.fov
+
+	_game_settings = get_node_or_null("/root/GameSettings") as GameSettingsStore
+
+	if is_instance_valid(_game_settings):
+		if not _game_settings.settings_applied.is_connected(_apply_game_settings):
+			_game_settings.settings_applied.connect(_apply_game_settings)
+
+		_apply_game_settings()
 
 
 func update_aim(delta: float, gun: Gun) -> void:
@@ -100,14 +113,19 @@ func update_equipment_fov(delta: float) -> void:
 		1.0 - exp(-item_aim_speed * delta)
 	)
 
+	# Scale both hip-fire and ADS from their original Inspector values.
+	# The view-model camera and weapon positions are not modified.
+	var base_fov := clampf(default_fov * _fov_multiplier, 1.0, 179.0)
+	var target_ads_fov := clampf(ads_fov * _fov_multiplier, 1.0, base_fov)
+
 	var weapon_fov := lerpf(
-		default_fov,
-		ads_fov,
+		base_fov,
+		target_ads_fov,
 		aim_weight
 	)
 
 	var item_fov := clampf(
-		default_fov - item_aim_zoom,
+		(default_fov - item_aim_zoom) * _fov_multiplier,
 		1.0,
 		179.0
 	)
@@ -121,3 +139,8 @@ func update_equipment_fov(delta: float) -> void:
 
 func smooth_weight(speed: float, delta: float) -> float:
 	return 1.0 - exp(-maxf(speed, 0.0) * delta)
+
+
+func _apply_game_settings() -> void:
+	if is_instance_valid(_game_settings):
+		_fov_multiplier = float(_game_settings.get_setting("gameplay", "fov", 1.0))

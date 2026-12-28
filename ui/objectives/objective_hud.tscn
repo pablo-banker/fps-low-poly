@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://d3fwdj3e22aoa"]
+
+[ext_resource type="Script" uid="uid://4dciq3uq3q1c" path="res://ui/theme/resources/themed_style_box_flat.gd" id="1_2njii"]
+[ext_resource type="Script" uid="uid://cr2657as04o2u" path="res://ui/objectives/objective_hud.gd" id="1_clmep"]
+[ext_resource type="Script" uid="uid://c2ouco5udjtkg" path="res://ui/theme/controls/themed_texture_rect.gd" id="2_clmep"]
+[ext_resource type="FontFile" uid="uid://krrpcrk4uqah" path="res://assets/font/Rajdhani/Rajdhani-SemiBold.ttf" id="3_rgbur"]
+[ext_resource type="Script" uid="uid://cv6v3mjyd07ns" path="res://ui/theme/controls/themed_label.gd" id="4_53jqn"]
+[ext_resource type="PackedScene" uid="uid://btmu8uc5lwokm" path="res://ui/objectives/objective_row.tscn" id="5_qu8g6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6av38"]
+bg_color = Color(0.10980392, 0.13725491, 0.16862746, 0.8)
+skew = Vector2(0.2, 0)
+border_color = Color(0.1882353, 0.21960784, 0.25882354, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+script = ExtResource("1_2njii")
+background_alpha = 0.8
+metadata/_custom_type_script = "uid://4dciq3uq3q1c"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pp4qh"]
+bg_color = Color(0.10980392, 0.13725491, 0.16862746, 1)
+draw_center = false
+skew = Vector2(0.2, 0)
+border_width_left = 6
+border_width_bottom = 6
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+script = ExtResource("1_2njii")
+border_source = 0
+metadata/_custom_type_script = "uid://4dciq3uq3q1c"
+
+[sub_resource type="Gradient" id="Gradient_w40b0"]
+offsets = PackedFloat32Array(0.3735119, 0.84375)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hb3dw"]
+gradient = SubResource("Gradient_w40b0")
+width = 40
+height = 46
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_pp4qh"]
+offsets = PackedFloat32Array(0, 0.5833333, 0.84375)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pp4qh"]
+gradient = SubResource("Gradient_pp4qh")
+width = 389
+height = 46
+
+[node name="ObjectiveHUD" type="Control" unique_id=1051629767]
+custom_minimum_size = Vector2(440, 118)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 32.0
+offset_top = 30.0
+offset_right = 472.0
+offset_bottom = 148.0
+script = ExtResource("1_clmep")
+objective_row_scene = ExtResource("5_qu8g6")
+
+[node name="Bg" type="Panel" parent="." unique_id=215940271]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6av38")
+
+[node name="Border" type="Panel" parent="." unique_id=1170589473]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pp4qh")
+
+[node name="Side" type="TextureRect" parent="Border" unique_id=39658855]
+self_modulate = Color(0.19607843, 0.8901961, 0.41568628, 1)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -8.8
+offset_top = -65.0
+offset_right = 14.7
+offset_bottom = 1.0
+grow_vertical = 0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_hb3dw")
+expand_mode = 1
+script = ExtResource("2_clmep")
+color_source = 1
+metadata/_custom_type_script = "uid://c2ouco5udjtkg"
+
+[node name="Bottom" type="TextureRect" parent="Border" unique_id=1191107500]
+self_modulate = Color(0.19607843, 0.8901961, 0.41568628, 1)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.8
+offset_top = -10.0
+offset_right = -23.8
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_pp4qh")
+expand_mode = 1
+script = ExtResource("2_clmep")
+color_source = 1
+metadata/_custom_type_script = "uid://c2ouco5udjtkg"
+
+[node name="Container" type="VBoxContainer" parent="." unique_id=456664617]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 15.0
+offset_right = -32.0
+offset_bottom = 105.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Header" type="HBoxContainer" parent="Container" unique_id=558645959]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Container/Header" unique_id=578978950]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("3_rgbur")
+theme_override_font_sizes/font_size = 25
+text = "OBJETIVOS · ANDAR 01"
+text_overrun_behavior = 3
+script = ExtResource("4_53jqn")
+typeface_source = 3
+metadata/_custom_type_script = "uid://cv6v3mjyd07ns"
+
+[node name="Progress" type="Label" parent="Container/Header" unique_id=1058652039]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("3_rgbur")
+theme_override_font_sizes/font_size = 25
+text = "0/2"
+horizontal_alignment = 2
+script = ExtResource("4_53jqn")
+color_source = 1
+typeface_source = 3
+metadata/_custom_type_script = "uid://cv6v3mjyd07ns"
+
+[node name="Divider" type="ColorRect" parent="Container" unique_id=527231827]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.49019608, 0.53333336, 0.5803922, 0.35)
+
+[node name="ObjectiveList" type="VBoxContainer" parent="Container" unique_id=1474735575]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="PreviewRow" parent="Container/ObjectiveList" unique_id=1747225059 instance=ExtResource("5_qu8g6")]
+layout_mode = 2
+
+[node name="Remaining" type="Label" parent="Container" unique_id=240587521]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49019608, 0.53333336, 0.5803922, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("3_rgbur")
+theme_override_font_sizes/font_size = 19
+text = "+ 2 objetivos restantes"
+script = ExtResource("4_53jqn")
+color_source = 7
+typeface_source = 3
+metadata/_custom_type_script = "uid://cv6v3mjyd07ns"

@@ -28,6 +28,7 @@
 [ext_resource type="Script" uid="uid://df3d7o2rd085" path="res://scripts/weapons/weapon_data.gd" id="15_ioxgp"]
 [ext_resource type="Script" uid="uid://dd0o50mw01k3f" path="res://scripts/character/states/run_state.gd" id="16_bbmj2"]
 [ext_resource type="Resource" uid="uid://c8k6idtu7lbdd" path="res://data/weapons/glock.tres" id="16_cnsyf"]
+[ext_resource type="PackedScene" uid="uid://70hrjh7ymm8x" path="res://ui/pause_menu/pause_menu.tscn" id="16_ngmvu"]
 [ext_resource type="Script" uid="uid://trwtavbgyu13" path="res://scripts/character/states/walk_state.gd" id="17_kxw46"]
 [ext_resource type="Script" uid="uid://bkx3l8ks5u3e8" path="res://scripts/character/states/crouch_state.gd" id="18_8qxvo"]
 [ext_resource type="Script" uid="uid://bqygsjkyiu6ow" path="res://scripts/character/states/jump_state.gd" id="19_5q8fn"]
@@ -123,6 +124,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 [node name="AimController" type="Node" parent="Head/Camera3D/WeaponHolder" unique_id=1677131706 node_paths=PackedStringArray("crosshair")]
 script = ExtResource("6_7jfl7")
 ads_position = Vector3(-0.15, 0.165, 0.28)
+ads_speed = null
+ads_fov = null
+ads_sway_multiplier = null
+ads_bob_multiplier = null
+ads_movement_multiplier = null
+ads_tilt_multiplier = null
+ads_vertical_multiplier = null
+ads_crouch_multiplier = null
+item_aim_zoom = null
+item_aim_speed = null
 crosshair = NodePath("../../../HUD/Crosshair")
 
 [node name="MotionController" type="Node" parent="Head/Camera3D/WeaponHolder" unique_id=750344443]
@@ -133,8 +144,9 @@ metadata/_custom_type_script = "uid://dqrpicg841ufy"
 script = ExtResource("6_eff70")
 
 [node name="HUD" type="CanvasLayer" parent="Head" unique_id=1255872497]
+layer = 100
 
-[node name="ViewModelRenderer" type="TextureRect" parent="Head/HUD" unique_id=714700550 node_paths=PackedStringArray("view_model")]
+[node name="ViewModelRenderer" type="TextureRect" parent="Head/HUD" unique_id=714700550 node_paths=PackedStringArray("world_camera", "view_model")]
 texture_filter = 2
 anchors_preset = 15
 anchor_right = 1.0
@@ -144,6 +156,7 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("ViewportTexture_s1cdg")
 script = ExtResource("8_1okrc")
+world_camera = NodePath("../../Camera3D")
 view_model = NodePath("../../Camera3D/WeaponHolder/ViewModel")
 
 [node name="SubViewport" type="SubViewport" parent="Head/HUD/ViewModelRenderer" unique_id=249044351]
@@ -237,6 +250,8 @@ size_flags_vertical = 4
 inventory = NodePath("../../../../../Components/ItemInventoryComponent")
 weapon_holder = NodePath("../../../../Camera3D/WeaponHolder")
 
+[node name="PauseMenu" parent="Head/HUD" unique_id=201220853 instance=ExtResource("16_ngmvu")]
+
 [node name="Audios" type="Node3D" parent="." unique_id=1864249977]
 
 [node name="FootstepSound" type="AudioStreamPlayer3D" parent="Audios" unique_id=148337766]
@@ -280,6 +295,19 @@ player = NodePath("../..")
 head = NodePath("../../Head")
 camera = NodePath("../../Head/Camera3D")
 weapon_holder = NodePath("../../Head/Camera3D/WeaponHolder")
+mouse_sensitivity = null
+head_bob_frequency = null
+head_bob_amount = null
+head_bob_speed = null
+tilt_amount = null
+tilt_speed = null
+landing_intensity = null
+landing_recovery = null
+landing_max_offset = null
+recoil_strength = null
+recoil_speed = null
+recoil_recovery = null
+recoil_max = null
 
 [node name="MovementComponent" type="Node" parent="Components" unique_id=58181917 node_paths=PackedStringArray("player", "head", "collision", "crouch_check")]
 script = ExtResource("13_pk8ii")

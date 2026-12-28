@@ -1,0 +1,335 @@
+[gd_scene format=3 uid="uid://cfbkut08vfkab"]
+
+[ext_resource type="FontFile" uid="uid://1aeolef8w0js" path="res://assets/font/Rajdhani/Rajdhani-Bold.ttf" id="3_id1gn"]
+[ext_resource type="FontFile" uid="uid://krrpcrk4uqah" path="res://assets/font/Rajdhani/Rajdhani-SemiBold.ttf" id="5_fjvxm"]
+[ext_resource type="Script" uid="uid://bprs86dmjrl4a" path="res://ui/theme/controls/themed_color_rect.gd" id="7_fjvxm"]
+[ext_resource type="Script" uid="uid://d06quypvs2ufv" path="res://ui/theme/controls/themed_button.gd" id="button"]
+[ext_resource type="Script" uid="uid://cv6v3mjyd07ns" path="res://ui/theme/controls/themed_label.gd" id="label"]
+[ext_resource type="Script" uid="uid://dm5p5xda6gppd" path="res://ui/settings/settings_menu.gd" id="menu"]
+[ext_resource type="Script" uid="uid://4dciq3uq3q1c" path="res://ui/theme/resources/themed_style_box_flat.gd" id="style"]
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+content_margin_left = 30.0
+content_margin_top = 25.0
+content_margin_right = 30.0
+content_margin_bottom = 25.0
+bg_color = Color(0.10980392, 0.13725491, 0.16862746, 0.97)
+border_width_left = 3
+border_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+script = ExtResource("style")
+background_alpha = 0.97
+border_source = 1
+
+[sub_resource type="StyleBoxFlat" id="Dialog"]
+content_margin_left = 30.0
+content_margin_top = 25.0
+content_margin_right = 30.0
+content_margin_bottom = 25.0
+bg_color = Color(0.10980392, 0.13725491, 0.16862746, 1)
+border_width_left = 3
+border_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+script = ExtResource("style")
+border_source = 1
+
+[node name="SettingsMenu" type="Control" unique_id=1219975327]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("menu")
+
+[node name="Layout" type="MarginContainer" parent="." unique_id=131085316]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 80
+
+[node name="Card" type="PanelContainer" parent="Layout" unique_id=942557657]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Content" type="VBoxContainer" parent="Layout/Card" unique_id=1329952156]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Layout/Card/Content" unique_id=1799853104]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("3_id1gn")
+theme_override_font_sizes/font_size = 52
+text = "CONFIGURAÇÕES"
+script = ExtResource("label")
+typeface_source = 4
+
+[node name="Line" type="ColorRect" parent="Layout/Card/Content" unique_id=1041895109]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("7_fjvxm")
+metadata/_custom_type_script = "uid://bprs86dmjrl4a"
+
+[node name="Body" type="HBoxContainer" parent="Layout/Card/Content" unique_id=2088152459]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 27
+
+[node name="Tabs" type="VBoxContainer" parent="Layout/Card/Content/Body" unique_id=429200248]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Separator" type="VSeparator" parent="Layout/Card/Content/Body" unique_id=1931450978]
+layout_mode = 2
+
+[node name="Main" type="VBoxContainer" parent="Layout/Card/Content/Body" unique_id=1178004084]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="CategoryTitle" type="Label" parent="Layout/Card/Content/Body/Main" unique_id=1777090325]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("3_id1gn")
+theme_override_font_sizes/font_size = 34
+text = "VÍDEO"
+script = ExtResource("label")
+color_source = 1
+typeface_source = 4
+
+[node name="Scroll" type="ScrollContainer" parent="Layout/Card/Content/Body/Main" unique_id=398026207]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Layout/Card/Content/Body/Main/Scroll" unique_id=1956459815]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="FooterLine" type="HSeparator" parent="Layout/Card/Content" unique_id=1464290485]
+layout_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="Layout/Card/Content" unique_id=156811842]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Status" type="Label" parent="Layout/Card/Content/Footer" unique_id=236400461]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.49019608, 0.53333336, 0.5803922, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("5_fjvxm")
+theme_override_font_sizes/font_size = 23
+text = "Configurações salvas"
+vertical_alignment = 1
+script = ExtResource("label")
+color_source = 7
+typeface_source = 3
+
+[node name="Restore" type="Button" parent="Layout/Card/Content/Footer" unique_id=115496379]
+custom_minimum_size = Vector2(235, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/font_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_colors/icon_normal_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/icon_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/icon_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_fonts/font = ExtResource("5_fjvxm")
+theme_override_font_sizes/font_size = 25
+text = "RESTAURAR PADRÕES"
+script = ExtResource("button")
+
+[node name="Back" type="Button" parent="Layout/Card/Content/Footer" unique_id=2039151889]
+custom_minimum_size = Vector2(135, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/font_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_colors/icon_normal_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/icon_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/icon_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_fonts/font = ExtResource("5_fjvxm")
+theme_override_font_sizes/font_size = 25
+text = "VOLTAR"
+script = ExtResource("button")
+
+[node name="Apply" type="Button" parent="Layout/Card/Content/Footer" unique_id=1532551094]
+custom_minimum_size = Vector2(150, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/font_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_colors/icon_normal_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/icon_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_fonts/font = ExtResource("5_fjvxm")
+theme_override_font_sizes/font_size = 25
+text = "APLICAR"
+script = ExtResource("button")
+normal_source = 1
+
+[node name="Confirm" type="Control" parent="." unique_id=2115041797]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scrim" type="ColorRect" parent="Confirm" unique_id=1149834440]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06666667, 0.09019608, 0.10980392, 0.7)
+script = ExtResource("7_fjvxm")
+color_source = 3
+color_alpha = 0.7
+metadata/_custom_type_script = "uid://bprs86dmjrl4a"
+
+[node name="Center" type="CenterContainer" parent="Confirm" unique_id=765251347]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Confirm/Center" unique_id=1735628481]
+custom_minimum_size = Vector2(660, 255)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Dialog")
+
+[node name="Content" type="VBoxContainer" parent="Confirm/Center/Panel" unique_id=1524160993]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Confirm/Center/Panel/Content" unique_id=196345298]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("3_id1gn")
+theme_override_font_sizes/font_size = 36
+text = "MANTER ALTERAÇÕES?"
+script = ExtResource("label")
+color_source = 1
+typeface_source = 4
+
+[node name="Message" type="Label" parent="Confirm/Center/Panel/Content" unique_id=1703599080]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("5_fjvxm")
+theme_override_font_sizes/font_size = 26
+text = "A resolução anterior será restaurada em 12 segundos."
+autowrap_mode = 3
+script = ExtResource("label")
+typeface_source = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Confirm/Center/Panel/Content" unique_id=1747880967]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 2
+
+[node name="Cancel" type="Button" parent="Confirm/Center/Panel/Content/Buttons" unique_id=1793383248]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/font_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_colors/icon_normal_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/icon_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/icon_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_fonts/font = ExtResource("5_fjvxm")
+theme_override_font_sizes/font_size = 25
+text = "REVERTER"
+script = ExtResource("button")
+
+[node name="Confirm" type="Button" parent="Confirm/Center/Panel/Content/Buttons" unique_id=301565417]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/font_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_colors/icon_normal_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_focus_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_pressed_color = Color(0.14509805, 0.6509804, 0.3254902, 1)
+theme_override_colors/icon_hover_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/icon_disabled_color = Color(0.49019608, 0.53333336, 0.5803922, 0.5)
+theme_override_fonts/font = ExtResource("5_fjvxm")
+theme_override_font_sizes/font_size = 25
+text = "MANTER"
+script = ExtResource("button")
+normal_source = 1

@@ -85,6 +85,14 @@ var recoil_current: float = 0.0
 
 var gun: Gun
 
+var _sensitivity_multiplier: float = 1.0
+var _ads_sensitivity_multiplier: float = 1.0
+var _invert_y: bool = false
+var _head_bob_multiplier: float = 1.0
+var _camera_tilt_multiplier: float = 1.0
+
+var _game_settings: GameSettingsStore
+
 
 # ==================================================
 # INITIALIZATION
@@ -99,6 +107,12 @@ func _ready() -> void:
 	)
 
 	on_weapon_changed(weapon_holder.gun)
+
+	_game_settings = get_node_or_null("/root/GameSettings") as GameSettingsStore
+
+	if is_instance_valid(_game_settings):
+		_game_settings.settings_applied.connect(_apply_game_settings)
+		_apply_game_settings()
 
 
 # ==================================================
@@ -147,13 +161,17 @@ func handle_mouse_look(
 	event: InputEventMouseMotion
 ) -> void:
 
-	player.rotate_y(
-		-event.relative.x * mouse_sensitivity
+	var aim_multiplier := lerpf(
+		1.0,
+		_ads_sensitivity_multiplier,
+		clampf(weapon_holder.aim_weight, 0.0, 1.0)
 	)
 
-	head.rotate_x(
-		-event.relative.y * mouse_sensitivity
-	)
+	var sensitivity := mouse_sensitivity * _sensitivity_multiplier * aim_multiplier
+	var vertical_direction := 1.0 if _invert_y else -1.0
+
+	player.rotate_y(-event.relative.x * sensitivity)
+	head.rotate_x(vertical_direction * event.relative.y * sensitivity)
 
 	head.rotation.x = clampf(
 		head.rotation.x,
@@ -192,7 +210,7 @@ func handle_head_bobbing(delta: float) -> void:
 		target.x = sin(head_bob_time * 0.5)
 		target.y = sin(head_bob_time)
 
-		target *= head_bob_amount * multiplier
+		target *= head_bob_amount * multiplier * _head_bob_multiplier
 
 	head_bob_offset = head_bob_offset.lerp(
 		target,
@@ -227,7 +245,7 @@ func handle_camera_tilt(delta: float) -> void:
 
 	var target_tilt = (
 		-lateral_movement
-		* deg_to_rad(tilt_amount)
+		* deg_to_rad(tilt_amount) * _camera_tilt_multiplier
 	)
 
 	if not player.is_on_floor():
@@ -364,3 +382,18 @@ func smooth_weight(
 	return 1.0 - exp(
 		-maxf(speed, 0.0) * delta
 	)
+
+
+# ==================================================
+# GAME SETTINGS
+# ==================================================
+
+func _apply_game_settings() -> void:
+	if not is_instance_valid(_game_settings):
+		return
+
+	_sensitivity_multiplier = float(_game_settings.get_setting("mouse", "sensitivity", 1.0))
+	_ads_sensitivity_multiplier = float(_game_settings.get_setting("mouse", "ads_sensitivity", 1.0))
+	_invert_y = bool(_game_settings.get_setting("mouse", "invert_y", false))
+	_head_bob_multiplier = float(_game_settings.get_setting("gameplay", "head_bob", 1.0))
+	_camera_tilt_multiplier = float(_game_settings.get_setting("gameplay", "camera_tilt", 1.0))
