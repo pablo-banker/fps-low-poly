@@ -59,6 +59,7 @@ var _recent_completed: Dictionary = {}
 var _completion_serial: int = 0
 var _floor_number: int = 1
 var _fit_queued: bool = false
+var _row_pool: Array[ObjectiveRow] = []
 
 
 # ==================================================
@@ -71,8 +72,16 @@ func _ready() -> void:
 
 	_update_layout()
 
-	# Discard the editor-only example row.
-	_clear_rows()
+	# Reuse the preview row as the first runtime row when present.
+	for child in objective_list.get_children():
+		var row := child as ObjectiveRow
+		if row != null:
+			_prepare_row(row)
+			row.hide()
+			_row_pool.append(row)
+		else:
+			objective_list.remove_child(child)
+			child.queue_free()
 
 	if not is_instance_valid(objective_controller):
 		var parent := get_parent()
@@ -228,8 +237,6 @@ func _rebuild() -> void:
 	candidates.append_array(recent)
 	candidates.append_array(pending)
 
-	_clear_rows()
-
 	var visible_count := mini(max_visible_objectives, candidates.size())
 
 	if objective_row_scene == null:
@@ -237,19 +244,24 @@ func _rebuild() -> void:
 		self.hide()
 		return
 
-	for index in range(visible_count):
-		var row := objective_row_scene.instantiate() as ObjectiveRow
+	# Reuse existing rows instead of destroying and recreating controls.
+	# In particular, their wrapping widths and minimum sizes stay stable.
+	_ensure_row_pool(visible_count)
+	visible_count = mini(visible_count, _row_pool.size())
 
-		if row == null:
-			continue
-
-		objective_list.add_child(row)
-		row.set_entry(candidates[index])
+	for index in range(_row_pool.size()):
+		var row := _row_pool[index]
+		if index < visible_count:
+			row.set_entry(candidates[index])
+			row.show()
+		else:
+			row.hide()
 
 	var hidden_count: int = 0
 
 	for index in range(visible_count, candidates.size()):
-		if str(candidates[index]["state"]) != "completed":
+		var entry := candidates[index]
+		if str(entry["state"]) != "completed" and bool(entry.get("counts_toward_total", true)):
 			hidden_count += 1
 
 	remaining_label.text = (
@@ -258,15 +270,37 @@ func _rebuild() -> void:
 	)
 
 	remaining_label.visible = hidden_count > 0
+	objective_list.visible = visible_count > 0
 	self.visible = not candidates.is_empty()
 
+	objective_list.queue_sort()
+	content.queue_sort()
 	_queue_fit()
 
 
-func _clear_rows() -> void:
-	for child in objective_list.get_children():
-		objective_list.remove_child(child)
-		child.queue_free()
+func _prepare_row(row: ObjectiveRow) -> void:
+	# This is a compact tracker, so each objective uses a single line.
+	# Trimming long descriptions avoids wrapped text briefly enlarging
+	# the minimum size when containers are sorting their children.
+	var description := row.get_node_or_null("Description") as Label
+	if description != null:
+		description.autowrap_mode = TextServer.AUTOWRAP_OFF
+		description.max_lines_visible = 1
+		description.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+
+
+func _ensure_row_pool(count: int) -> void:
+	while _row_pool.size() < count:
+		var instance := objective_row_scene.instantiate()
+		var row := instance as ObjectiveRow
+		if row == null:
+			instance.free()
+			push_error("ObjectiveHUD: Invalid objective row scene.")
+			return
+		_prepare_row(row)
+		row.hide()
+		objective_list.add_child(row)
+		_row_pool.append(row)
 
 
 # ==================================================
@@ -292,18 +326,52 @@ func _queue_fit() -> void:
 		return
 
 	_fit_queued = true
-	_fit_panel.call_deferred()
+	_fit_after_layout.call_deferred()
+
+
+func _fit_after_layout() -> void:
+	# Apply the width before measuring. A deferred sort and the next
+	# process frame give Labels and nested Containers time to settle.
+	self.size.x = panel_width
+	content.size.x = panel_width - 64.0
+	await get_tree().process_frame
+
+	if not is_inside_tree():
+		return
+
+	_fit_queued = false
+	_fit_panel()
 
 
 func _fit_panel() -> void:
-	_fit_queued = false
+	# Measure only visible controls, not the previous container size.
+	# Rows hidden in the pool and the hidden footer contribute nothing.
+	var content_height: float = 0.0
+	var visible_children: int = 0
 
-	# The VBox controls the height. The background and clipped border
-	# follow the panel's size through their full-rect anchors.
-	self.size.x = panel_width
-	content.size.x = panel_width - 64.0
+	for child in content.get_children():
+		var control := child as Control
+		if control == null or not control.visible:
+			continue
 
-	var content_height := content.get_combined_minimum_size().y
+		var child_height: float
+		if control == objective_list:
+			var row_count := 0
+			child_height = 0.0
+			for row in _row_pool:
+				if row.visible:
+					child_height += row.get_combined_minimum_size().y
+					row_count += 1
+			child_height += maxf(0.0, row_count - 1) * objective_list.get_theme_constant("separation")
+		else:
+			child_height = control.get_combined_minimum_size().y
+
+		content_height += child_height
+		visible_children += 1
+
+	content_height += maxf(0.0, visible_children - 1) * content.get_theme_constant("separation")
+	content_height = ceilf(content_height)
+
 	content.size.y = content_height
 	self.size.y = content.position.y + content_height + BOTTOM_PADDING
 

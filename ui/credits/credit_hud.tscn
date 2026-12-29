@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://dqahxvec84yc1"]
+
+[ext_resource type="Script" uid="uid://bvuf56ponfskt" path="res://ui/credits/credit_hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://4dciq3uq3q1c" path="res://ui/theme/resources/themed_style_box_flat.gd" id="2_style"]
+[ext_resource type="Script" uid="uid://cv6v3mjyd07ns" path="res://ui/theme/controls/themed_label.gd" id="3_label"]
+[ext_resource type="FontFile" uid="uid://krrpcrk4uqah" path="res://assets/font/Rajdhani/Rajdhani-SemiBold.ttf" id="4_k2n86"]
+[ext_resource type="Script" uid="uid://c2ouco5udjtkg" path="res://ui/theme/controls/themed_texture_rect.gd" id="4_texture"]
+[ext_resource type="FontFile" uid="uid://1aeolef8w0js" path="res://assets/font/Rajdhani/Rajdhani-Bold.ttf" id="6_saefh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.10980392, 0.13725491, 0.16862746, 0.8)
+skew = Vector2(0.2, 0)
+border_color = Color(0.1882353, 0.21960784, 0.25882354, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+script = ExtResource("2_style")
+custom_background = Color(0.10980392, 0.13725491, 0.16862746, 1)
+background_alpha = 0.8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_border"]
+bg_color = Color(0.10980392, 0.13725491, 0.16862746, 1)
+draw_center = false
+skew = Vector2(0.2, 0)
+border_width_left = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+script = ExtResource("2_style")
+border_source = 0
+
+[sub_resource type="Gradient" id="Gradient_side"]
+offsets = PackedFloat32Array(0.32, 0.84)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_side"]
+gradient = SubResource("Gradient_side")
+width = 30
+height = 42
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_bottom"]
+offsets = PackedFloat32Array(0, 0.58, 0.88)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bottom"]
+gradient = SubResource("Gradient_bottom")
+width = 304
+height = 24
+
+[node name="CreditHUD" type="Control" unique_id=939059871]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="Panel" type="Control" parent="." unique_id=671922279]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -336.0
+offset_top = 30.0
+offset_right = -32.0
+offset_bottom = 110.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Bg" type="Panel" parent="Panel" unique_id=909893727]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="Border" type="Panel" parent="Panel" unique_id=1488490283]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_border")
+
+[node name="Side" type="TextureRect" parent="Panel/Border" unique_id=202451815]
+self_modulate = Color(0.19607843, 0.8901961, 0.41568628, 1)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -55.0
+offset_right = 16.0
+offset_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_side")
+expand_mode = 1
+script = ExtResource("4_texture")
+color_source = 1
+custom_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+
+[node name="Bottom" type="TextureRect" parent="Panel/Border" unique_id=1046603432]
+self_modulate = Color(0.19607843, 0.8901961, 0.41568628, 1)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -9.0
+offset_top = -9.0
+offset_right = -20.0
+offset_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_bottom")
+expand_mode = 1
+script = ExtResource("4_texture")
+color_source = 1
+custom_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+
+[node name="Content" type="HBoxContainer" parent="Panel" unique_id=147736246]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 9.0
+offset_right = -26.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Labels" type="VBoxContainer" parent="Panel/Content" unique_id=555136815]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/Content/Labels" unique_id=1594713358]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("4_k2n86")
+theme_override_font_sizes/font_size = 22
+text = "CRÉDITOS"
+script = ExtResource("3_label")
+custom_color = Color(0.9411765, 0.95686275, 0.9490196, 1)
+typeface_source = 3
+
+[node name="Delta" type="Label" parent="Panel/Content/Labels" unique_id=1411056896]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("4_k2n86")
+theme_override_font_sizes/font_size = 20
+text = "+25"
+script = ExtResource("3_label")
+color_source = 1
+custom_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+typeface_source = 3
+
+[node name="Balance" type="Label" parent="Panel/Content" unique_id=1870559377]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+theme_override_colors/font_shadow_color = Color(0.06666667, 0.09019608, 0.10980392, 0)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.09019608, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("6_saefh")
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 2
+text_overrun_behavior = 3
+script = ExtResource("3_label")
+color_source = 1
+custom_color = Color(0.19607843, 0.8901961, 0.41568628, 1)
+typeface_source = 4

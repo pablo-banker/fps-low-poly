@@ -58,10 +58,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.06666667, 0.09019608, 0.10980392, 0.69)
+color = Color(0.06666667, 0.09019608, 0.10980392, 0.8)
 script = ExtResource("2_umsyg")
 color_source = 3
-color_alpha = 0.69
+color_alpha = 0.8
 metadata/_custom_type_script = "uid://bprs86dmjrl4a"
 
 [node name="PausePage" type="Control" parent="." unique_id=1594232673]

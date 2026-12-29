@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ciwkh5r7i36xi"]
+
+[ext_resource type="PackedScene" uid="uid://cuismdl8gt8nx" path="res://assets/3d_models/items/objective/ValuableCase_45cm.fbx" id="1_f0gxl"]
+[ext_resource type="Script" uid="uid://b0chtdd7dr4ks" path="res://scripts/items/objectives/valuable_case_controller.gd" id="1_t420x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f0gxl"]
+size = Vector3(0.45, 0.14, 0.32)
+
+[node name="ValuableCase" type="StaticBody3D" unique_id=464127772]
+script = ExtResource("1_t420x")
+
+[node name="ValuableCase_45cm" parent="." unique_id=891714652 instance=ExtResource("1_f0gxl")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1284293894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+shape = SubResource("BoxShape3D_f0gxl")
+
+[node name="InteractionPoint" type="Marker3D" parent="." unique_id=1518299265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)

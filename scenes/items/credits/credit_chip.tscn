@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://xwx04lpyt0l8"]
+
+[ext_resource type="Script" uid="uid://bvo8fwugvglb0" path="res://scripts/items/credits/credit_pickup.gd" id="1_g8h6j"]
+[ext_resource type="PackedScene" uid="uid://ks53gnatjqmq" path="res://assets/3d_models/items/credits/CreditChip_8cm.fbx" id="2_8r6ng"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b1vns"]
+size = Vector3(0.08, 0.012, 0.05)
+
+[node name="CreditChip" type="StaticBody3D" unique_id=2128909915]
+script = ExtResource("1_g8h6j")
+
+[node name="CreditChip_8cm" parent="." unique_id=235230265 instance=ExtResource("2_8r6ng")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=660768485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+shape = SubResource("BoxShape3D_b1vns")
+
+[node name="InteractionPoint" type="Marker3D" parent="." unique_id=1929788499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)

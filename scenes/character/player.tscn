@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://dd0o50mw01k3f" path="res://scripts/character/states/run_state.gd" id="16_bbmj2"]
 [ext_resource type="Resource" uid="uid://c8k6idtu7lbdd" path="res://data/weapons/glock.tres" id="16_cnsyf"]
 [ext_resource type="PackedScene" uid="uid://70hrjh7ymm8x" path="res://ui/pause_menu/pause_menu.tscn" id="16_ngmvu"]
+[ext_resource type="PackedScene" uid="uid://dqahxvec84yc1" path="res://ui/credits/credit_hud.tscn" id="16_q7uxc"]
 [ext_resource type="Script" uid="uid://trwtavbgyu13" path="res://scripts/character/states/walk_state.gd" id="17_kxw46"]
 [ext_resource type="Script" uid="uid://bkx3l8ks5u3e8" path="res://scripts/character/states/crouch_state.gd" id="18_8qxvo"]
 [ext_resource type="Script" uid="uid://bqygsjkyiu6ow" path="res://scripts/character/states/jump_state.gd" id="19_5q8fn"]
@@ -45,6 +46,7 @@
 [ext_resource type="Script" uid="uid://de6kk3s76vkdh" path="res://scripts/character/components/item_inventory_component.gd" id="32_1ce5c"]
 [ext_resource type="Script" uid="uid://bm7x12eye8qux" path="res://scripts/character/components/grab_component.gd" id="33_tcyh3"]
 [ext_resource type="PackedScene" uid="uid://dq70hnub8i5ys" path="res://scenes/interactable/interaction_indicator.tscn" id="39_1ce5c"]
+[ext_resource type="Script" uid="uid://ihj2603sbfus" path="res://scripts/character/components/credit_component.gd" id="40_jskvw"]
 [ext_resource type="Script" uid="uid://k8d4en8brbir" path="res://scripts/character/components/view_model_collision_component.gd" id="44_s1cdg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wr5hl"]
@@ -201,17 +203,16 @@ mouse_filter = 2
 script = ExtResource("3_yj68g")
 
 [node name="WeaponContainer" type="HBoxContainer" parent="Head/HUD" unique_id=1750515584]
-anchors_preset = 7
-anchor_left = 0.5
+custom_minimum_size = Vector2(2209.9998, 405)
+anchors_preset = 12
 anchor_top = 1.0
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -911.625
-offset_top = -325.0
-offset_right = 911.625
-offset_bottom = -40.0
+offset_top = -405.0
 grow_horizontal = 2
 grow_vertical = 0
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(1105, 202.5)
 
 [node name="Left" type="VBoxContainer" parent="Head/HUD/WeaponContainer" unique_id=1349118311]
 layout_mode = 2
@@ -250,7 +251,10 @@ size_flags_vertical = 4
 inventory = NodePath("../../../../../Components/ItemInventoryComponent")
 weapon_holder = NodePath("../../../../Camera3D/WeaponHolder")
 
+[node name="CreditHUD" parent="Head/HUD" unique_id=939059871 instance=ExtResource("16_q7uxc")]
+
 [node name="PauseMenu" parent="Head/HUD" unique_id=201220853 instance=ExtResource("16_ngmvu")]
+visible = false
 
 [node name="Audios" type="Node3D" parent="." unique_id=1864249977]
 
@@ -375,6 +379,9 @@ player = NodePath("../..")
 camera = NodePath("../../Head/Camera3D")
 view_model = NodePath("../../Head/Camera3D/WeaponHolder/ViewModel")
 metadata/_custom_type_script = "uid://k8d4en8brbir"
+
+[node name="CreditComponent" type="Node" parent="Components" unique_id=194422565]
+script = ExtResource("40_jskvw")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1834772581 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("14_5mf0n")

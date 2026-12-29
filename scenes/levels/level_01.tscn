@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://vaaanb7g828t" path="res://scenes/environment/architecture/ceiling.tscn" id="5_r72dd"]
 [ext_resource type="PackedScene" uid="uid://c7rwo34cwwojo" path="res://scenes/environment/architecture/ceiling_panel.tscn" id="6_ijn0p"]
 [ext_resource type="PackedScene" uid="uid://4kirvuc5ihkc" path="res://scenes/environment/doors/door.tscn" id="6_t0hvh"]
+[ext_resource type="PackedScene" uid="uid://j2r72wp8x23h" path="res://scenes/environment/elevators/elevator_delivery_zone.tscn" id="9_qy4h0"]
 [ext_resource type="PackedScene" uid="uid://d3bmls6ja86lf" path="res://scenes/environment/lighting/light_fluorescent.tscn" id="11_ijn0p"]
 [ext_resource type="PackedScene" uid="uid://bq0nt4tfkde1g" path="res://scenes/environment/furniture/desk.tscn" id="11_tyxjt"]
 [ext_resource type="PackedScene" uid="uid://b5bvjao1f0pwh" path="res://scenes/environment/furniture/office_chair.tscn" id="12_07lms"]
@@ -21,11 +22,13 @@
 [ext_resource type="PackedScene" uid="uid://isdljatdugfd" path="res://scenes/items/bottle/bottle.tscn" id="19_1b0o8"]
 [ext_resource type="PackedScene" uid="uid://0xk1egpyr5pi" path="res://scenes/environment/furniture/metal_shelf.tscn" id="19_cywot"]
 [ext_resource type="PackedScene" uid="uid://dp6ljnhexxmpp" path="res://scenes/environment/furniture/cabinet.tscn" id="20_vrcmr"]
+[ext_resource type="PackedScene" uid="uid://ciwkh5r7i36xi" path="res://scenes/items/objective/valuable_case.tscn" id="24_3t34l"]
 [ext_resource type="PackedScene" uid="uid://cdduxmuwd3k6g" path="res://scenes/environment/devices/electrical_panel.tscn" id="24_mhiu8"]
 [ext_resource type="PackedScene" uid="uid://cldpyl0oq66ne" path="res://scenes/environment/devices/objective_terminal.tscn" id="25_lswbx"]
 [ext_resource type="Script" uid="uid://bwwx0nsli7t3r" path="res://scripts/levels/level_objective_controller.gd" id="25_mhiu8"]
 [ext_resource type="PackedScene" uid="uid://cyq5e2to7q3wc" path="res://scenes/environment/props/containers/crate.tscn" id="26_lswbx"]
 [ext_resource type="PackedScene" uid="uid://d3fwdj3e22aoa" path="res://ui/objectives/objective_hud.tscn" id="26_uujh0"]
+[ext_resource type="PackedScene" uid="uid://xwx04lpyt0l8" path="res://scenes/items/credits/credit_chip.tscn" id="27_uujh0"]
 
 [sub_resource type="Environment" id="Environment_gi8m4"]
 background_mode = 1
@@ -1012,6 +1015,10 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0
 travel_unlocked = false
 open_on_start = true
 
+[node name="DeliveryZone" parent="Elevator" unique_id=189998062 node_paths=PackedStringArray("objective_controller") instance=ExtResource("9_qy4h0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.1651897)
+objective_controller = NodePath("../../LevelObjectiveController")
+
 [node name="Doors" type="Node3D" parent="." unique_id=969623841]
 
 [node name="Office" type="Node3D" parent="Doors" unique_id=1583746978]
@@ -1207,6 +1214,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.0500001, 0.23)
 [node name="ObjectiveTerminal" parent="Devices/TechnicalRoom" unique_id=920046038 instance=ExtResource("25_lswbx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.55, 0, 2)
 
+[node name="ValuableCase" parent="Devices/TechnicalRoom" unique_id=464127772 instance=ExtResource("24_3t34l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.875454, 0, 1.7605999)
+
 [node name="Props" type="Node3D" parent="." unique_id=1623006458]
 
 [node name="Storage" type="Node3D" parent="Props" unique_id=1099471927]
@@ -1220,11 +1230,60 @@ transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.9902
 [node name="Crate_03" parent="Props/Storage" unique_id=100882815 instance=ExtResource("26_lswbx")]
 transform = Transform3D(0.9961947, 0, -0.08715574, 0, 1, 0, 0.08715574, 0, 0.9961947, 16.45, 0, 2.15)
 
-[node name="LevelObjectiveController" type="Node" parent="." unique_id=1072465778 node_paths=PackedStringArray("power_panels", "terminal", "elevator")]
+[node name="Items" type="Node3D" parent="." unique_id=363193190]
+
+[node name="Credits" type="Node3D" parent="Items" unique_id=578814061]
+
+[node name="Office_01" parent="Items/Credits" unique_id=2128909915 instance=ExtResource("27_uujh0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3999999, 0.753, 2.6999998)
+amount = 25
+
+[node name="Office_02" parent="Items/Credits" unique_id=202366078 instance=ExtResource("27_uujh0")]
+transform = Transform3D(0.79863554, 0, 0.601815, 0, 1, 0, -0.601815, 0, 0.79863554, 4.7, 0.003, 4.4)
+
+[node name="Technical_01" parent="Items/Credits" unique_id=1212116075 instance=ExtResource("27_uujh0")]
+transform = Transform3D(0.2756374, 0, 0.9612617, 0, 1, 0, -0.9612617, 0, 0.2756374, 7.5, 0.003, 3.7)
+
+[node name="Technical_02" parent="Items/Credits" unique_id=570774004 instance=ExtResource("27_uujh0")]
+transform = Transform3D(-0.35836795, 0, 0.93358046, 0, 1, 0, -0.93358046, 0, -0.35836795, 10.6, 0.003, 4.3)
+amount = 25
+
+[node name="Storage_01" parent="Items/Credits" unique_id=604860188 instance=ExtResource("27_uujh0")]
+transform = Transform3D(-0.84804803, 0, 0.5299193, 0, 1, 0, -0.5299193, 0, -0.84804803, 17.050001, 0.60300004, 1.9500002)
+amount = 50
+
+[node name="Storage_02" parent="Items/Credits" unique_id=124590719 instance=ExtResource("27_uujh0")]
+transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, 17.011168, 0.60300004, 2.8111675)
+amount = 25
+
+[node name="Storage_03" parent="Items/Credits" unique_id=1604356532 instance=ExtResource("27_uujh0")]
+transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 13.5, 0.003, 4.2)
+
+[node name="Reception_01" parent="Items/Credits" unique_id=1520322623 instance=ExtResource("27_uujh0")]
+transform = Transform3D(0.19080894, 0, 0.98162717, 0, 1, 0, -0.98162717, 0, 0.19080894, 7.65, 0.753, 15.500001)
+amount = 25
+
+[node name="Reception_02" parent="Items/Credits" unique_id=1495092391 instance=ExtResource("27_uujh0")]
+transform = Transform3D(-0.43837112, 0, 0.89879405, 0, 1, 0, -0.89879405, 0, -0.43837112, 10.2, 0.003, 13.7)
+
+[node name="Reception_03" parent="Items/Credits" unique_id=84108595 instance=ExtResource("27_uujh0")]
+transform = Transform3D(-0.89100647, 0, 0.45399058, 0, 1, 0, -0.45399058, 0, -0.89100647, 10.6, 0.003, 16.15)
+amount = 25
+
+[node name="Kitchen_01" parent="Items/Credits" unique_id=1752587574 instance=ExtResource("27_uujh0")]
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, 14.400001, 0.753, 15.5)
+amount = 25
+
+[node name="Kitchen_02" parent="Items/Credits" unique_id=1750264745 instance=ExtResource("27_uujh0")]
+transform = Transform3D(0.6819984, 0, 0.7313537, 0, 1, 0, -0.7313537, 0, 0.6819984, 16.5, 0.003, 14.4)
+
+[node name="LevelObjectiveController" type="Node" parent="." unique_id=1072465778 node_paths=PackedStringArray("power_panels", "terminal", "elevator", "valuable_cases")]
 script = ExtResource("25_mhiu8")
+mission_type = 2
 power_panels = [NodePath("../Devices/TechnicalRoom/ElectricalPanel")]
 terminal = NodePath("../Devices/TechnicalRoom/ObjectiveTerminal")
 elevator = NodePath("../Elevator")
+valuable_cases = [NodePath("../Devices/TechnicalRoom/ValuableCase")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1186521309]
 
