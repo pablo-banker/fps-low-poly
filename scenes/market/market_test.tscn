@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://hjnvs00vh4qp"]
+
+[ext_resource type="Script" uid="uid://dm6jt5g1paiat" path="res://scripts/market/market_test.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/market/market.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://j4bwq00gcb4y" path="res://scenes/character/player.tscn" id="3"]
+
+[node name="MarketTest" type="Node3D" unique_id=1823719724]
+script = ExtResource("1")
+
+[node name="Market" parent="." unique_id=56699905 instance=ExtResource("2")]
+
+[node name="Player" parent="." unique_id=1004969028 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.05, 9.4)

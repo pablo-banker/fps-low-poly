@@ -24,6 +24,10 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	# Ignore Escape while another modal (e.g. MarketMenu) owns the pause.
+	if get_tree().paused and not _paused_by_menu:
+		return
+
 	if _paused_by_menu and settings.visible and settings.handle_capture(event):
 		get_viewport().set_input_as_handled()
 		return

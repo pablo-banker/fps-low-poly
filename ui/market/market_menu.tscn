@@ -1,0 +1,212 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://ui/market/market_menu.gd" id="1"]
+[ext_resource type="Script" path="res://ui/theme/controls/themed_label.gd" id="2"]
+[ext_resource type="Script" path="res://ui/theme/controls/themed_button.gd" id="3"]
+[ext_resource type="Script" path="res://ui/theme/resources/themed_style_box_flat.gd" id="4"]
+[ext_resource type="Script" path="res://ui/theme/controls/themed_color_rect.gd" id="5"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+content_margin_left = 34.0
+content_margin_top = 28.0
+content_margin_right = 34.0
+content_margin_bottom = 28.0
+bg_color = Color(0.0666667, 0.0901961, 0.109804, 0.97)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.196078, 0.890196, 0.415686, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+script = ExtResource("4")
+background_source = 3
+background_alpha = 0.97
+border_source = 1
+
+[node name="MarketMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 110
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5")
+color_source = 3
+color_alpha = 0.76
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(1120, 620)
+layout_mode = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Content" type="VBoxContainer" parent="Root/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Header" type="HBoxContainer" parent="Root/Center/Panel/Content"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/Center/Panel/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 42
+text = "MERCADO"
+script = ExtResource("2")
+typeface_source = 4
+
+[node name="Balance" type="Label" parent="Root/Center/Panel/Content/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "CRÉDITOS  0"
+horizontal_alignment = 2
+script = ExtResource("2")
+color_source = 1
+typeface_source = 4
+
+[node name="Divider" type="ColorRect" parent="Root/Center/Panel/Content"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("5")
+color_source = 5
+
+[node name="Body" type="HBoxContainer" parent="Root/Center/Panel/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 28
+
+[node name="List" type="VBoxContainer" parent="Root/Center/Panel/Content/Body"]
+custom_minimum_size = Vector2(465, 390)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Root/Center/Panel/Content/Body/List"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "PRODUTOS"
+script = ExtResource("2")
+color_source = 7
+typeface_source = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Root/Center/Panel/Content/Body/List"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Products" type="VBoxContainer" parent="Root/Center/Panel/Content/Body/List/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="VerticalDivider" type="ColorRect" parent="Root/Center/Panel/Content/Body"]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("5")
+color_source = 5
+
+[node name="Detail" type="VBoxContainer" parent="Root/Center/Panel/Content/Body"]
+custom_minimum_size = Vector2(465, 390)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="Category" type="Label" parent="Root/Center/Panel/Content/Body/Detail"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "MUNIÇÃO"
+script = ExtResource("2")
+color_source = 1
+typeface_source = 3
+
+[node name="ProductName" type="Label" parent="Root/Center/Panel/Content/Body/Detail"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Carregador de pistola"
+autowrap_mode = 2
+script = ExtResource("2")
+typeface_source = 4
+
+[node name="Description" type="Label" parent="Root/Center/Panel/Content/Body/Detail"]
+custom_minimum_size = Vector2(0, 108)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 24
+text = "Adiciona um carregador cheio."
+autowrap_mode = 2
+script = ExtResource("2")
+color_source = 7
+typeface_source = 1
+
+[node name="Price" type="Label" parent="Root/Center/Panel/Content/Body/Detail"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "25 CR"
+script = ExtResource("2")
+typeface_source = 4
+
+[node name="Availability" type="Label" parent="Root/Center/Panel/Content/Body/Detail"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Disponível para compra"
+autowrap_mode = 2
+script = ExtResource("2")
+color_source = 1
+
+[node name="Buy" type="Button" parent="Root/Center/Panel/Content/Body/Detail"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "COMPRAR · 25 CR"
+script = ExtResource("3")
+normal_source = 1
+typeface_source = 4
+
+[node name="Footer" type="HBoxContainer" parent="Root/Center/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Feedback" type="Label" parent="Root/Center/Panel/Content/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 23
+autowrap_mode = 2
+script = ExtResource("2")
+color_source = 1
+
+[node name="Close" type="Button" parent="Root/Center/Panel/Content/Footer"]
+custom_minimum_size = Vector2(210, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "VOLTAR (ESC)"
+script = ExtResource("3")
+typeface_source = 3

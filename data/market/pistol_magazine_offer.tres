@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MarketProduct" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/market/market_product.gd" id="1"]
+[ext_resource type="Resource" path="res://data/weapons/pistol_magazine.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+product_id = &"pistol_magazine"
+display_name = "Carregador de pistola"
+description = "Adiciona um carregador cheio à Glock. No limite de 5 carregadores, troca somente uma reserva vazia. Preserva os demais."
+kind = 1
+price = 25
+magazine_template = ExtResource("2")
+compatible_weapon_id = &"pistol_glock"
+max_total_magazines = 5
