@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://brriam4sag07l"]
+
+[ext_resource type="Script" uid="uid://cdjtf7irjttx7" path="res://scripts/run/run_start.gd" id="1"]
+
+[node name="RunStart" type="Node" unique_id=504435474]
+script = ExtResource("1")

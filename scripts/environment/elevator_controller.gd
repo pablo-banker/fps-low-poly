@@ -39,6 +39,8 @@ enum ElevatorDestination {
 
 @export var debug_reopen_after_travel: bool = true
 
+@export var market_destination_enabled: bool = true
+
 @export_category("Settings")
 
 @export_range(1, 9999, 1) var floor_number: int = 1
@@ -74,6 +76,10 @@ var pending_destination: ElevatorDestination = (
 )
 
 var startup_pending: bool = false
+
+# Optional run manager hook. Standalone scenes keep the old debug behavior.
+var travel_validator: Callable
+var _travel_committed: bool = false
 
 
 # ==================================================
@@ -152,26 +158,40 @@ func _on_call_pressed(_interactor: Node3D) -> void:
 			close_doors()
 
 
-func _on_market_pressed(_interactor: Node3D) -> void:
-	request_travel(ElevatorDestination.MARKET)
+func _on_market_pressed(interactor: Node3D) -> void:
+	request_travel(ElevatorDestination.MARKET, interactor)
 
 
-func _on_next_floor_pressed(_interactor: Node3D) -> void:
-	request_travel(ElevatorDestination.NEXT_FLOOR)
+func _on_next_floor_pressed(interactor: Node3D) -> void:
+	request_travel(ElevatorDestination.NEXT_FLOOR, interactor)
 
 
 # ==================================================
 # TRAVEL
 # ==================================================
 
-func request_travel(destination: ElevatorDestination) -> void:
-	if not travel_unlocked or is_busy() or startup_pending:
+func request_travel(
+	destination: ElevatorDestination,
+	interactor: Node3D = null
+) -> void:
+	if destination != ElevatorDestination.MARKET and destination != ElevatorDestination.NEXT_FLOOR:
+		return
+
+	if destination == ElevatorDestination.MARKET and not market_destination_enabled:
+		return
+
+	if not travel_unlocked or is_busy() or startup_pending or _travel_committed:
 		return
 
 	if pending_destination != ElevatorDestination.NONE:
 		return
 
+	if travel_validator.is_valid():
+		if not bool(travel_validator.call(destination, interactor)):
+			return
+
 	pending_destination = destination
+	update_buttons()
 
 	if state == ElevatorState.OPEN:
 		close_doors()
@@ -186,6 +206,8 @@ func complete_travel() -> void:
 	var destination := pending_destination
 
 	pending_destination = ElevatorDestination.NONE
+	_travel_committed = travel_validator.is_valid()
+	update_buttons()
 
 	print(
 		"Elevator destination: ",
@@ -194,8 +216,17 @@ func complete_travel() -> void:
 
 	travel_requested.emit(destination)
 	
-	if debug_reopen_after_travel:
+	if debug_reopen_after_travel and not _travel_committed:
 		open_doors.call_deferred()
+
+
+# Called only on a failed managed transition; the old scene stays alive.
+func reopen_after_failed_travel() -> void:
+	pending_destination = ElevatorDestination.NONE
+	_travel_committed = false
+	update_buttons()
+	if state == ElevatorState.CLOSED:
+		open_doors()
 
 
 func set_travel_unlocked(value: bool) -> void:
@@ -211,12 +242,14 @@ func update_buttons() -> void:
 	var available := (
 		not is_busy()
 		and not startup_pending
+		and not _travel_committed
+		and pending_destination == ElevatorDestination.NONE
 	)
 
 	call_button.set_interaction_enabled(available)
 
 	market_button.set_interaction_enabled(
-		available and travel_unlocked
+		available and travel_unlocked and market_destination_enabled
 	)
 
 	next_floor_button.set_interaction_enabled(
