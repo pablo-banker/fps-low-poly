@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="MarketCatalog" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="MarketCatalog" format=3 uid="uid://ofmccnu0068w"]
 
-[ext_resource type="Script" path="res://scripts/market/market_catalog.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/market/market_product.gd" id="2"]
+[ext_resource type="Script" uid="uid://cj3pk3rgs3o0s" path="res://scripts/market/market_catalog.gd" id="1"]
+[ext_resource type="Script" uid="uid://mj2vl8hcx8k4" path="res://scripts/market/market_product.gd" id="2"]
 [ext_resource type="Resource" path="res://data/market/pistol_magazine_offer.tres" id="3"]
 [ext_resource type="Resource" path="res://data/market/glock_offer.tres" id="4"]
+[ext_resource type="Resource" path="res://data/market/medkit_offer.tres" id="5"]
 
 [resource]
 script = ExtResource("1")
-products = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
+products = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5")])

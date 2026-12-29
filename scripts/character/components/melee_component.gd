@@ -80,6 +80,10 @@ var current_attack: StringName = &""
 var current_damage: float = 0.0
 var impact_consumed: bool = false
 
+# A held input from another equipment must not start a punch.
+var _left_requires_release: bool = false
+var _right_requires_release: bool = false
+
 
 # ==================================================
 # INITIALIZATION
@@ -129,6 +133,11 @@ func initialize() -> void:
 # ==================================================
 
 func _process(_delta: float) -> void:
+	if not is_instance_valid(view_model):
+		return
+
+	_update_attack_input_locks()
+
 	if view_model.is_switching or view_model.is_armed():
 		cancel_attack()
 		return
@@ -157,11 +166,39 @@ func _process(_delta: float) -> void:
 			right_attack_action
 		)
 
-	if left_pressed:
+	if left_pressed and not _left_requires_release:
 		attack(left_animation, left_damage)
 
-	elif right_pressed:
+	elif right_pressed and not _right_requires_release:
 		attack(right_animation, right_damage)
+
+
+# Also observe release events so a quick release/repress between frames
+# can safely rearm the corresponding action.
+func _input(event: InputEvent) -> void:
+	if event.is_action_released(left_attack_action) and not Input.is_action_pressed(left_attack_action):
+		_left_requires_release = false
+	if event.is_action_released(right_attack_action) and not Input.is_action_pressed(right_attack_action):
+		_right_requires_release = false
+
+
+func _update_attack_input_locks() -> void:
+	var other_equipment := (
+		view_model.has_item()
+		or view_model.is_armed()
+		or view_model.is_switching
+		or view_model.current_library != &"unarmed"
+	)
+
+	if not Input.is_action_pressed(left_attack_action):
+		_left_requires_release = false
+	elif other_equipment:
+		_left_requires_release = true
+
+	if not Input.is_action_pressed(right_attack_action):
+		_right_requires_release = false
+	elif other_equipment:
+		_right_requires_release = true
 
 
 # ==================================================
@@ -169,10 +206,10 @@ func _process(_delta: float) -> void:
 # ==================================================
 
 func can_attack() -> bool:
-	if view_model.has_item():
-		return false
-	
 	if not is_instance_valid(view_model):
+		return false
+
+	if view_model.has_item():
 		return false
 
 	if view_model.is_switching:
@@ -366,6 +403,10 @@ func finish_attack(animation_name: StringName) -> void:
 # ==================================================
 
 func on_weapon_changed(_new_gun: Gun) -> void:
+	# Instant transitions (including a consumed Medkit) can happen
+	# between _process calls. Capture the held actions before rearming.
+	_left_requires_release = Input.is_action_pressed(left_attack_action)
+	_right_requires_release = Input.is_action_pressed(right_attack_action)
 	cancel_attack()
 
 

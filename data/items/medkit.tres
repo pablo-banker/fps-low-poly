@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ConsumableItemData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/consumable_item_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/medkit/medkit_view_model.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/icons/medkit.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+item_id = &"medkit"
+display_name = "Medkit"
+icon = ExtResource("3")
+world_scene_path = "res://scenes/items/medkit/medkit.tscn"
+view_model_scene = ExtResource("2")
+animation_library = &"item_medkit"
+throwable = false
+impact_damage_enabled = false
+breakable = false
+spawn_clearance_radius = 0.15
+heal_amount = 40.0
+use_animation = &"use"

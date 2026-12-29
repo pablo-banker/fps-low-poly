@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/3d_models/items/medkit/Medkit_22cm.fbx" id="1"]
+
+[node name="MedkitViewModel" type="Node3D"]
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="MedkitModel" parent="." instance=ExtResource("1")]
+position = Vector3(0, -0.10, 0)
+scale = Vector3(2, 2, 2)
+
+[node name="Grip_R" type="Marker3D" parent="."]
+position = Vector3(0.2645, 0.0024, 0.16986)
+rotation = Vector3(-0.248877, -0.128089, -0.290744)
+
+[node name="Grip_L" type="Marker3D" parent="."]
+position = Vector3(-0.2645, 0.0024, 0.16986)
+rotation = Vector3(-0.314531, 3.105236, -1.968442)

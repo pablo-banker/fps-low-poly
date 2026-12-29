@@ -13,6 +13,7 @@
 [ext_resource type="AnimationLibrary" uid="uid://dvnqsj60clbuu" path="res://data/animations/viewmodels/pistol_glock-anim.res" id="8_b38j3"]
 [ext_resource type="AnimationLibrary" uid="uid://dhdrhow1q61xy" path="res://data/animations/viewmodels/unarmed-anim.res" id="9_lll1i"]
 [ext_resource type="AnimationLibrary" uid="uid://djwtwqbdysw04" path="res://data/animations/viewmodels/item_bottle-anim.res" id="9_scggc"]
+[ext_resource type="AnimationLibrary" uid="uid://dl7iin08htkc6" path="res://data/animations/viewmodels/item_medkit-anim.tres" id="medkit_anim"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_twr5n"]
 radius = 0.08447801
@@ -818,6 +819,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="12" unique_id=1242355247]
 libraries/ = SubResource("AnimationLibrary_l0jsl")
 libraries/item_bottle = ExtResource("9_scggc")
+libraries/item_medkit = ExtResource("medkit_anim")
 libraries/pistol_glock = ExtResource("8_b38j3")
 libraries/unarmed = ExtResource("9_lll1i")
 

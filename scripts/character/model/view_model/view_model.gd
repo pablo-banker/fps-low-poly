@@ -154,6 +154,7 @@ func set_item(item: ItemInstance) -> bool:
 		return false
 
 	var grip := model.get_node_or_null("Grip_R") as Node3D
+	var grip_l := model.get_node_or_null("Grip_L") as Node3D
 
 	if grip == null:
 		model.free()
@@ -175,8 +176,8 @@ func set_item(item: ItemInstance) -> bool:
 	hand_target_r.grip = grip
 	hand_target_r.grip_weight = 1.0
 
-	hand_target_l.grip = null
-	hand_target_l.grip_weight = 0.0
+	hand_target_l.grip = grip_l
+	hand_target_l.grip_weight = 1.0 if is_instance_valid(grip_l) else 0.0
 
 	weapon_pivot.hide()
 	item_pivot.show()
@@ -451,3 +452,4 @@ func start_transition(animation_name: StringName) -> bool:
 	animation_player.advance(0.0)
 
 	return true
+

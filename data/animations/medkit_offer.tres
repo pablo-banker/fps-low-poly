@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MarketProduct" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/market/market_product.gd" id="1"]
+[ext_resource type="Resource" path="res://data/items/medkit.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/icons/medkit.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+product_id = &"medkit"
+display_name = "Medkit"
+description = "Recupera até 40 HP em 2 segundos. Ocupa um slot de item. Equipe e use o botão de ação primária. Consumido somente ao concluir a aplicação."
+kind = 2
+price = 60
+icon = ExtResource("3")
+item_data = ExtResource("2")

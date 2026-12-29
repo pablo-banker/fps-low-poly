@@ -44,6 +44,7 @@ extends Node
 
 var view_model: ViewModel
 var inventory: ItemInventoryComponent
+var consumable_use: ConsumableUseController
 
 var is_throwing: bool = false
 var item_released: bool = false
@@ -101,6 +102,11 @@ func initialize() -> void:
 		on_equipment_changed
 	)
 
+	consumable_use = ConsumableUseController.new()
+	consumable_use.name = "ConsumableUseController"
+	add_child(consumable_use)
+	consumable_use.setup(player, weapon_holder)
+
 	set_physics_process(true)
 
 
@@ -109,6 +115,22 @@ func initialize() -> void:
 # ==================================================
 
 func _physics_process(_delta: float) -> void:
+	if is_instance_valid(consumable_use) and consumable_use.is_using():
+		if player.is_dead or not player.gameplay_enabled or view_model.is_switching:
+			consumable_use.cancel(false)
+			cancel_throw()
+			return
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			consumable_use.cancel(true)
+			return
+		if Input.is_action_just_pressed(drop_action):
+			consumable_use.cancel(true)
+			if can_drop():
+				drop_item()
+			return
+		consumable_use.tick()
+		return
+
 	if view_model.is_switching:
 		cancel_throw()
 		return
@@ -164,6 +186,8 @@ func _physics_process(_delta: float) -> void:
 	# Start throw.
 
 	if Input.is_action_just_pressed(throw_action):
+		if is_instance_valid(consumable_use) and consumable_use.try_start():
+			return
 		if can_throw():
 			start_throw()
 			
@@ -786,3 +810,4 @@ func get_safe_spawn_transform(
 		data.spawn_clearance_radius,
 		body.collision_mask | spawn_obstacle_mask
 	)
+

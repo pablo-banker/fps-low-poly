@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c6ljbjry6vxbc"]
+
+[ext_resource type="Script" uid="uid://bw0sj5udgwtr8" path="res://scripts/interactable/item_pickup.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bxqjxplbot4vv" path="res://assets/3d_models/items/medkit/Medkit_22cm.fbx" id="2"]
+[ext_resource type="Resource" path="res://data/items/medkit.tres" id="3"]
+
+[sub_resource type="BoxShape3D" id="MedkitShape"]
+size = Vector3(0.22, 0.1, 0.16)
+
+[node name="Medkit" type="RigidBody3D" unique_id=1452559597]
+mass = 0.65
+continuous_cd = true
+script = ExtResource("1")
+item_data = ExtResource("3")
+
+[node name="MedkitModel" parent="." unique_id=2090867275 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1842955539]
+shape = SubResource("MedkitShape")
+
+[node name="InteractionPoint" type="Marker3D" parent="." unique_id=309131241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
